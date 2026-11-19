@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { DUMMY_MARKER, SHOW_DUMMY_BANNER } from '../data/site.js'
+import Breadcrumbs from './Breadcrumbs.jsx'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
@@ -9,6 +10,7 @@ const FERN_ROUTES = new Set(['/', '/about', '/contact', '/courses', '/doctor', '
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const isFern = FERN_ROUTES.has(pathname)
 
   // A link to a section (#cookies) is left to the page, which scrolls to that section.
   useEffect(() => {
@@ -16,7 +18,7 @@ export default function Layout() {
   }, [pathname])
 
   return (
-    <div className={`flex min-h-screen flex-col ${FERN_ROUTES.has(pathname) ? 'theme-fern' : ''}`}>
+    <div className={`flex min-h-screen flex-col ${isFern ? 'theme-fern' : ''}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:font-semibold"
@@ -29,6 +31,8 @@ export default function Layout() {
         </p>
       )}
       <Header />
+      {/* Same container as the page below it: fern pages use fern-frame, the others page-gutter */}
+      <Breadcrumbs frameClass={isFern ? 'fern-frame' : 'page-gutter'} />
       <main id="main" className="flex-1">
         <Outlet />
       </main>

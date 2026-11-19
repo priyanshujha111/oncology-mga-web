@@ -1,4 +1,5 @@
 import { useCallback, useId, useMemo, useState } from 'react'
+import { Info } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import { FilterDrawer, SearchBox, TypeFilter } from '../components/CourseFilters.jsx'
@@ -6,6 +7,7 @@ import FaqSection from '../components/FaqSection.jsx'
 import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
+import { DISCLAIMER_BODY, DISCLAIMER_LABEL } from '../constants/disclaimer.js'
 import { getCourseTypes, typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyFaqs } from '../data/oncologyFaqs.js'
 import { site } from '../data/site.js'
@@ -158,6 +160,18 @@ export default function Courses() {
       </section>
 
       <section aria-labelledby={headingId} className="py-14 md:py-20">
+        <div className="fern-frame mb-8 md:mb-10">
+          <p
+            role="note"
+            className="flex items-start gap-3 rounded-2xl border border-fern-900/15 bg-fern-50/70 px-4 py-3.5 text-sm leading-relaxed text-bark-600 sm:px-5"
+          >
+            <Info size={18} strokeWidth={2} aria-hidden="true" className="mt-0.5 shrink-0 text-coral-700" />
+            <span className="min-w-0">
+              <strong className="font-bold text-fern-900">{DISCLAIMER_LABEL}</strong> {DISCLAIMER_BODY}
+            </span>
+          </p>
+        </div>
+
         <div className={`fern-frame ${showFilters ? 'lg:grid lg:grid-cols-[17.5rem_1fr] lg:gap-10 xl:gap-14' : ''}`}>
           <h2 id={headingId} className="sr-only">
             Browse oncology courses

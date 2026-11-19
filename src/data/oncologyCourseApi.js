@@ -46,14 +46,29 @@ function toCourse(course) {
 let cachedCourses = null
 let pendingRequest = null
 
-function loadOncologyCourses() {
-  pendingRequest ??= fetch(API_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+let rawListRequest = null
+
+// The raw list of every MGA course (all specialties). One download is shared by the course pages and the About stats.
+export function loadCourseList() {
+  rawListRequest ??= fetch(API_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) })
     .then((response) => {
       if (!response.ok) throw new Error(`Course API responded with ${response.status}`)
       return response.json()
     })
     .then((list) => {
       if (!Array.isArray(list)) throw new Error('Course API did not return a list')
+      return list
+    })
+    .catch((error) => {
+      rawListRequest = null // Let a later call send a new request.
+      throw error
+    })
+  return rawListRequest
+}
+
+function loadOncologyCourses() {
+  pendingRequest ??= loadCourseList()
+    .then((list) => {
       cachedCourses = list
         .filter(isOncologyCourse)
         .map(toCourse)

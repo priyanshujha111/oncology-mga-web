@@ -64,10 +64,10 @@ const features = [
     title: 'Specialist-Led Faculty',
     description:
       'Learn from doctors who work in oncology and bring real cases and clinical judgement into their teaching.',
-    span: 'sm:col-span-2 lg:col-span-3 lg:row-span-2',
-    look: 'bg-fern-900 text-cream-50 hover:shadow-stamp-coral lg:justify-end',
-    titleLook: 'text-3xl text-cream-50 lg:text-5xl',
-    bodyLook: 'text-fern-100 lg:text-lg',
+    span: 'sm:col-span-2 lg:col-span-2',
+    look: 'bg-fern-900 text-cream-50 hover:shadow-stamp-coral',
+    titleLook: 'text-cream-50',
+    bodyLook: 'text-fern-100',
     badgeLook: 'bg-coral-500 text-fern-950',
   },
   {
@@ -75,7 +75,7 @@ const features = [
     title: 'Case-Based Learning',
     description:
       'Go beyond theory with case discussions and tumour board style sessions, from diagnosis and staging to treatment planning.',
-    span: 'lg:col-span-3',
+    span: 'lg:col-span-2',
     look: 'bg-lilac-100 hover:shadow-stamp',
   },
   {
@@ -83,7 +83,7 @@ const features = [
     title: 'Recognised Certification',
     description:
       'Receive a certificate on completion, backed by CPD accreditation and ACTD alignment, to strengthen your professional profile.',
-    span: 'lg:col-span-3',
+    span: 'lg:col-span-2',
     look: 'bg-coral-100 hover:shadow-stamp',
   },
   {
@@ -394,26 +394,31 @@ function WhyBento() {
           </Unveil>
         </div>
 
-        <div className="mt-12 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-5">
+        {/* Equal rows on desktop; below that each card hugs its content (cards side by side still match) */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:auto-rows-fr lg:grid-cols-6">
           {features.map((feature, index) => (
             <Unveil key={feature.title} effect="scale" delay={index * 70} className={feature.span}>
               <article
-                className={`group/tile relative flex h-full flex-col overflow-hidden rounded-[2rem] p-7 transition-shadow duration-300 lg:p-9 ${feature.look}`}
+                className={`group/tile relative flex h-full flex-col overflow-hidden rounded-[2rem] p-5 transition-shadow duration-300 md:p-6 lg:min-h-[220px] ${feature.look}`}
               >
                 {index === 0 && (
-                  <span aria-hidden="true" className="absolute -right-20 -top-20 hidden size-96 rounded-full border-[3.5rem] border-fern-800 lg:block" />
+                  <span aria-hidden="true" className="absolute -right-16 -top-16 hidden size-60 rounded-full border-[2.25rem] border-fern-800 lg:block" />
                 )}
                 <span
-                  className={`relative grid size-12 place-items-center rounded-full transition-transform duration-500 group-hover/tile:rotate-[18deg] motion-reduce:transition-none ${
+                  className={`relative grid size-10 place-items-center rounded-full transition-transform duration-500 group-hover/tile:rotate-[18deg] motion-reduce:transition-none ${
                     feature.badgeLook ?? 'bg-fern-900 text-cream-50'
                   }`}
                 >
-                  <Icon path={feature.icon} className="size-6" />
+                  <Icon path={feature.icon} className="size-5" />
                 </span>
-                <h3 className={`relative mt-6 font-medium leading-tight ${feature.titleLook ?? 'text-2xl text-fern-950'}`}>
+                <h3
+                  className={`relative mt-4 text-xl font-medium leading-[1.2] text-balance md:text-2xl ${feature.titleLook ?? 'text-fern-950'}`}
+                >
                   {feature.title}
                 </h3>
-                <p className={`relative mt-3 leading-relaxed ${feature.bodyLook ?? 'text-bark-600'}`}>{feature.description}</p>
+                <p className={`relative mt-3 max-w-sm text-sm leading-normal md:text-[15px] ${feature.bodyLook ?? 'text-bark-600'}`}>
+                  {feature.description}
+                </p>
               </article>
             </Unveil>
           ))}

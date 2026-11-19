@@ -76,6 +76,16 @@
   --animate-drift: drift 70s linear infinite;
   --animate-quote-in: quote-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-sheet-up: sheet-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
 
   @keyframes wipe-in {
     from {

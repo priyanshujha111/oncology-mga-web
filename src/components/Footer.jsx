@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { courseTypeLinks, legalLinks, navLinks, site, socialLinks } from '../data/site.js'
+import { DISCLAIMER_BODY, DISCLAIMER_LABEL } from '../constants/disclaimer.js'
+import CoursesButton from './CoursesButton.jsx'
 import Icon from './Icon.jsx'
 
 // Read once at load (not during render) for the copyright line
@@ -133,6 +135,11 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              {group.heading === 'Explore' && (
+                <li className="pt-2">
+                  <CoursesButton />
+                </li>
+              )}
             </ul>
           </nav>
         ))}
@@ -152,7 +159,14 @@ export default function Footer() {
               {emailDomain}
             </ContactRow>
           </ul>
+          <CoursesButton className="mt-5" />
         </div>
+      </div>
+
+      <div className="fern-frame border-t border-cream-50/10 py-5">
+        <p role="note" className="text-xs leading-relaxed text-fern-100/80">
+          <strong className="font-bold text-coral-300">{DISCLAIMER_LABEL}</strong> {DISCLAIMER_BODY}
+        </p>
       </div>
 
       <div className="relative bg-fern-950">

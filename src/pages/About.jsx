@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Accent, Kicker, LoopStrip, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
+import StatsCounter from '../components/StatsCounter.jsx'
 import ValuesSection from '../components/ValuesSection.jsx'
 
 // TODO: verify these company numbers before launch.
@@ -543,6 +544,7 @@ export default function About() {
       />
 
       <StoryIntro />
+      <StatsCounter />
       <BigNumbers />
       <WhoWeAre />
       <ValuesSection />
