@@ -184,6 +184,35 @@ const learningModes = [
   },
 ]
 
+// Eligibility groups, same degree lists as the Neurology site.
+// TODO: confirm these apply to every oncology program, or link to per-course eligibility.
+const eligibility = [
+  {
+    group: 'NMC',
+    degrees: ['MBBS', 'MD', 'MS', 'DGO', 'DCH', 'DNB', 'DM', 'MCh'],
+    // Stethoscope (same icon as the "Practicing Physicians" stat)
+    icon: 'M6 3v6a4 4 0 008 0V3 M10 13v3a5 5 0 0010 0v-2 M20 14a2 2 0 100-4 2 2 0 000 4z',
+    tint: 'bg-lilac-100',
+    disc: 'bg-fern-900 text-cream-50',
+  },
+  {
+    group: 'AYUSH',
+    degrees: ['BAMS', 'BHMS', 'BUMS'],
+    // Leaf
+    icon: 'M11 20A7 7 0 014 13c0-5 4-9 16-10-1 12-5 16-10 16z M4 21c4-4 7-7 11-11',
+    tint: 'bg-coral-100',
+    disc: 'bg-coral-500 text-fern-950',
+  },
+  {
+    group: 'Dental',
+    degrees: ['BDS', 'MDS'],
+    // Tooth
+    icon: 'M12 5.5C10.5 4 8.5 3 6.5 3.5 4 4.2 3.5 7 4 9.5c.5 2.6 1.5 4.5 2 7 .4 2 1 4 2.3 4 1.6 0 1.7-3.5 2.2-5 .3-1 .7-1.5 1.5-1.5s1.2.5 1.5 1.5c.5 1.5.6 5 2.2 5 1.3 0 1.9-2 2.3-4 .5-2.5 1.5-4.4 2-7 .5-2.5 0-5.3-2.5-6-2-.5-4 .5-5.5 2z',
+    tint: 'bg-fern-100',
+    disc: 'bg-fern-700 text-cream-50',
+  },
+]
+
 const sealLooks = [
   'bg-fern-900 text-cream-50 -rotate-6',
   'bg-coral-500 text-fern-950 rotate-3',
@@ -573,6 +602,51 @@ export default function About() {
             </div>
           </div>
           <SpecializationAccordion />
+        </div>
+      </section>
+
+      {/* Same tinted 3-card pattern as "Designed for Working Medical Professionals", with chips per card */}
+      <section aria-labelledby="eligibility-heading" className="pb-20 md:pb-28">
+        <div className="fern-frame">
+          <Unveil effect="left">
+            <SectionTitle id="eligibility-heading" kicker="Eligibility">
+              Who Can <Accent>Enroll</Accent>
+            </SectionTitle>
+          </Unveil>
+
+          <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:gap-5">
+            {eligibility.map((item, index) => (
+              <li key={item.group}>
+                <Unveil effect="scale" delay={index * 90} className="h-full">
+                  <div
+                    className={`group/elig flex h-full flex-col rounded-[2.5rem] p-8 transition-shadow duration-300 hover:shadow-stamp lg:p-10 ${item.tint}`}
+                  >
+                    <span
+                      className={`grid size-14 place-items-center rounded-full transition-transform duration-500 group-hover/elig:rotate-[18deg] motion-reduce:transition-none ${item.disc}`}
+                    >
+                      <Icon path={item.icon} className="size-6" />
+                    </span>
+                    <h3 className="mt-6 text-3xl font-medium text-fern-950">{item.group}</h3>
+                    <ul aria-label={`${item.group} degrees`} className="mt-5 flex flex-wrap gap-2">
+                      {item.degrees.map((degree) => (
+                        <li
+                          key={degree}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-fern-900"
+                        >
+                          <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-3.5 text-coral-700" strokeWidth={2.6} />
+                          {degree}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Unveil>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 text-sm text-bark-600">
+            Eligibility can vary by program. Check the course page for its specific requirements.
+          </p>
         </div>
       </section>
 
