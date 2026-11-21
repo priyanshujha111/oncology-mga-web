@@ -65,10 +65,7 @@ const features = [
     description:
       'Learn from doctors who work in oncology and bring real cases and clinical judgement into their teaching.',
     span: 'sm:col-span-2 lg:col-span-2',
-    look: 'bg-fern-900 text-cream-50 hover:shadow-stamp-coral',
-    titleLook: 'text-cream-50',
-    bodyLook: 'text-fern-100',
-    badgeLook: 'bg-coral-500 text-fern-950',
+    look: 'bg-cream-100 hover:shadow-stamp',
   },
   {
     icon: clipboardPath,
@@ -155,6 +152,8 @@ const accreditations = [
     kind: 'seal',
     place: 'order-1 -rotate-6',
     title: 'CPD Accredited Badge',
+    // The two logos open the accreditor's public listing instead of the lightbox.
+    href: 'https://directory.cpdstandards.com/providers/medical-global-academy/',
     alt: 'Accredited CPD & Training Excellence badge, PDCD1106 Dual Training & CPD Accreditation',
   },
   {
@@ -176,6 +175,7 @@ const accreditations = [
     kind: 'seal',
     place: 'order-2 rotate-6 lg:order-4',
     title: 'ACTD Member Seal',
+    href: 'https://www.actd.us/medicalglobalacademy/',
     alt: 'ACTD, American Council of Training and Development eagle seal',
   },
 ]
@@ -401,22 +401,13 @@ function WhyBento() {
               <article
                 className={`group/tile relative flex h-full flex-col overflow-hidden rounded-[2rem] p-5 transition-shadow duration-300 md:p-6 lg:min-h-[220px] ${feature.look}`}
               >
-                {index === 0 && (
-                  <span aria-hidden="true" className="absolute -right-16 -top-16 hidden size-60 rounded-full border-[2.25rem] border-fern-800 lg:block" />
-                )}
-                <span
-                  className={`relative grid size-10 place-items-center rounded-full transition-transform duration-500 group-hover/tile:rotate-[18deg] motion-reduce:transition-none ${
-                    feature.badgeLook ?? 'bg-fern-900 text-cream-50'
-                  }`}
-                >
+                <span className="relative grid size-10 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:rotate-[18deg] motion-reduce:transition-none">
                   <Icon path={feature.icon} className="size-5" />
                 </span>
-                <h3
-                  className={`relative mt-4 text-xl font-medium leading-[1.2] text-balance md:text-2xl ${feature.titleLook ?? 'text-fern-950'}`}
-                >
+                <h3 className="relative mt-4 text-xl font-medium leading-[1.2] text-balance text-fern-950 md:text-2xl">
                   {feature.title}
                 </h3>
-                <p className={`relative mt-3 max-w-sm text-sm leading-normal md:text-[15px] ${feature.bodyLook ?? 'text-bark-600'}`}>
+                <p className="relative mt-3 max-w-sm text-sm leading-normal text-bark-600 md:text-[15px]">
                   {feature.description}
                 </p>
               </article>
@@ -586,15 +577,23 @@ function PathwayTimeline() {
 
 function CertificateTile({ item, onOpen, onError }) {
   const isSeal = item.kind === 'seal'
+  // Items with an href link out to the accreditor; the rest open in the lightbox.
+  const Tile = item.href ? 'a' : 'button'
+  const action = item.href
+    ? {
+        href: item.href,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': `Verify ${item.title} on the accreditor's website (opens in a new tab)`,
+      }
+    : { type: 'button', onClick: () => onOpen(item), 'aria-label': `View ${item.title} in full size` }
 
   return (
     <div
       className={`${item.place} ${isSeal ? '' : 'w-full sm:w-auto'} transition-[rotate] duration-300 hover:z-10 hover:rotate-0 motion-reduce:transition-none`}
     >
-      <button
-        type="button"
-        onClick={() => onOpen(item)}
-        aria-label={`View ${item.title} in full size`}
+      <Tile
+        {...action}
         className={`group/paper relative block bg-white shadow-paper transition-transform duration-300 ease-out hover:scale-105 focus-visible:scale-105 motion-reduce:transition-none ${
           isSeal ? 'size-32 rounded-full p-3 sm:size-40 lg:size-36 xl:size-44' : 'aspect-[4/3] w-full rounded-lg p-2 sm:w-80 lg:w-72 xl:w-[23rem]'
         }`}
@@ -615,7 +614,7 @@ function CertificateTile({ item, onOpen, onError }) {
         >
           <Icon path="M12 5v14 M5 12h14" className="size-4" strokeWidth={2.6} />
         </span>
-      </button>
+      </Tile>
     </div>
   )
 }

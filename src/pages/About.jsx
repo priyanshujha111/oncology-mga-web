@@ -255,24 +255,25 @@ function StoryIntro() {
           <div className="motion-safe:animate-wipe-in">
             <Kicker>About Us</Kicker>
           </div>
-          <h1 className="mx-auto mt-4 text-[clamp(2.5rem,7.2vw,6.25rem)] font-medium leading-[1.04] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+          <h1 className="mx-auto mt-4 text-[clamp(2.75rem,6.4vw,5rem)] font-medium leading-[1.08] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
             <span className="block">About Medical</span>
             <Accent>Global Academy</Accent>
           </h1>
-          <p className="mt-6 font-headline text-lg italic text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms] md:text-xl">
+          <p className="mt-5 font-headline text-lg italic text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms] md:text-xl">
             Trusted · Accredited · Career focused
           </p>
         </div>
 
         {/* TODO: verify the "200 doctors" and "150 programs" figures in this story (same as the stats). */}
-        <Unveil className="mx-auto mt-12 max-w-5xl md:mt-16">
-          <div className="space-y-5 text-lg leading-relaxed text-bark-600 md:columns-2 md:gap-12 md:space-y-0 [&>p]:break-inside-avoid md:[&>p+p]:mt-5">
-            <p>
-              Medical Global Academy is a leading platform for medical education in India, trusted by more than 200
-              doctors and recognized for its commitment to excellence in healthcare training. Our courses are{' '}
-              <strong className="font-bold text-fern-900">CPD &amp; ACTD accredited</strong>, ensuring high standards
-              and credibility.
-            </p>
+        {/* The first paragraph is the lead; the other three sit in cards so the story doesn't read as one wall of text. */}
+        <Unveil className="mx-auto mt-10 max-w-5xl md:mt-14">
+          <p className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-fern-950 md:text-xl">
+            Medical Global Academy is a leading platform for medical education in India, trusted by more than 200
+            doctors and recognized for its commitment to excellence in healthcare training. Our courses are{' '}
+            <strong className="font-bold text-fern-900">CPD &amp; ACTD accredited</strong>, ensuring high standards and
+            credibility.
+          </p>
+          <div className="mt-10 grid gap-4 text-base leading-relaxed text-bark-600 lg:grid-cols-2 lg:[&>p:first-child]:row-span-2 [&>p]:rounded-[2rem] [&>p]:bg-white [&>p]:p-6 md:[&>p]:p-7">
             <p>
               We offer a diverse range of programs, including{' '}
               <strong className="font-bold text-fern-900">PG Diplomas</strong>,{' '}
@@ -298,15 +299,15 @@ function StoryIntro() {
           </div>
         </Unveil>
 
-        <div className="mt-14">
+        <div className="mx-auto mt-16 max-w-5xl md:mt-20">
           <h2 className="text-center font-headline text-xl font-normal italic text-coral-700">What we offer</h2>
-          <ul className="mt-5 grid gap-3 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-4 lg:grid-cols-3">
             {offerings.map((item, index) => (
               <li key={item.title}>
                 <Unveil effect="scale" delay={index * 90} className="h-full">
                   <Link
                     to="/courses"
-                    className="group/offer flex h-full items-center gap-4 rounded-[2.5rem] border-2 border-fern-900 bg-white py-3 pl-3 pr-6 transition-colors duration-300 hover:bg-fern-900"
+                    className="group/offer flex h-full items-center gap-4 rounded-[2rem] bg-white py-4 pl-4 pr-6 shadow-card transition-colors duration-300 hover:bg-fern-900"
                   >
                     <span className="grid size-14 shrink-0 place-items-center rounded-full bg-coral-500 text-fern-950">
                       <Icon path={item.icon} className="size-6" />
@@ -324,7 +325,7 @@ function StoryIntro() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 text-center">
+          <div className="mt-10 text-center">
             <PillLink to="/courses">Explore Courses</PillLink>
           </div>
         </div>

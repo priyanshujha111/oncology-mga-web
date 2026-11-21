@@ -268,7 +268,7 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title="Contact and Enquiry | Medical Global Academy"
+        title=" Oncology MGA"
         description="Send an enquiry to Medical Global Academy about oncology fellowships and courses for doctors after MBBS. Share your details and your question."
       />
 

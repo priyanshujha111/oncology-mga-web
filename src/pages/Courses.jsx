@@ -1,4 +1,5 @@
-import { useCallback, useId, useMemo, useState } from 'react'
+import { useCallback, useId, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Info } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
@@ -15,6 +16,8 @@ import { site } from '../data/site.js'
 const ALL = 'All'
 const CARD_STAGGER_MS = 70
 const MAX_STAGGERED_CARDS = 5
+// Cards shown at first and added by each "Load more" press.
+const PAGE_SIZE = 10
 const phonePath =
   'M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z'
 
@@ -95,6 +98,21 @@ export default function Courses() {
       (selectedType === ALL || course.type === selectedType) &&
       (!search || course.title.toLowerCase().includes(search)),
   )
+
+  // Every matching card stays in the DOM so crawlers that render the page still see all of them.
+  // "Load more" only unhides the next batch. A new filter or search starts again from the first batch.
+  const filterKey = `${selectedType}|${search}`
+  const [shown, setShown] = useState({ key: filterKey, count: PAGE_SIZE })
+  const shownCount = shown.key === filterKey ? shown.count : PAGE_SIZE
+  const displayedCount = Math.min(shownCount, visibleCourses.length)
+  const listRef = useRef(null)
+
+  function loadMore() {
+    const firstNew = shownCount
+    flushSync(() => setShown({ key: filterKey, count: shownCount + PAGE_SIZE }))
+    // Move keyboard focus to the first newly shown course, so it doesn't stay below the new cards.
+    listRef.current?.children[firstNew]?.querySelector('a, button')?.focus()
+  }
 
   function selectType(type) {
     setSearchParams(type === ALL ? {} : { type }, { replace: true })
@@ -217,7 +235,9 @@ export default function Courses() {
           <div className="min-w-0">
             <p role="status" aria-live="polite" className="min-h-7 font-headline text-lg italic text-bark-600">
               {status === 'loading' && 'Loading courses…'}
-              {ready && courses.length > 0 && `Showing ${visibleCourses.length} of ${courses.length} courses`}
+              {ready &&
+                visibleCourses.length > 0 &&
+                `Showing ${displayedCount} of ${visibleCourses.length}${activeFilterCount > 0 ? ' matching' : ''} courses`}
             </p>
 
             {activeFilterCount > 0 && (
@@ -292,17 +312,38 @@ export default function Courses() {
               {visibleCourses.length > 0 && (
                 // The key replays the entrance when the type changes. While typing in the search
                 // box, cards that stay put hold still and only returning cards animate.
-                <ul key={selectedType} className="grid gap-4">
+                // Hidden cards use display:none, so their lazy images aren't fetched until shown, and
+                // each batch replays the entrance animation when it appears.
+                <ul key={selectedType} ref={listRef} className="grid gap-4">
                   {visibleCourses.map((course, index) => (
                     <li
                       key={course.slug}
-                      style={{ animationDelay: `${Math.min(index, MAX_STAGGERED_CARDS) * CARD_STAGGER_MS}ms` }}
-                      className="motion-safe:animate-wipe-in"
+                      style={{
+                        animationDelay: `${Math.min(index % PAGE_SIZE, MAX_STAGGERED_CARDS) * CARD_STAGGER_MS}ms`,
+                      }}
+                      className={`motion-safe:animate-wipe-in ${index >= shownCount ? 'hidden' : ''}`}
                     >
                       <CourseCard course={course} />
                     </li>
                   ))}
                 </ul>
+              )}
+
+              {visibleCourses.length > PAGE_SIZE && (
+                <div className="mt-10 flex flex-col items-center gap-3 text-center">
+                  {displayedCount < visibleCourses.length ? (
+                    <button type="button" onClick={loadMore} className="pill-line w-full sm:w-auto">
+                      Load more courses
+                      <span className="sr-only">
+                        , {Math.min(PAGE_SIZE, visibleCourses.length - displayedCount)} more
+                      </span>
+                    </button>
+                  ) : (
+                    <p className="font-headline text-lg italic text-bark-600">
+                      All {visibleCourses.length} courses shown
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           </div>
