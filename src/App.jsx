@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
-import { SHOW_DOCTORS } from './data/site.js'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import CourseDetail from './pages/CourseDetail.jsx'
@@ -28,7 +27,7 @@ export default function App() {
         <Route path="courses/:slug" element={<CourseDetail />} />
         <Route path="programs" element={<Navigate to="/courses" replace />} />
         <Route path="programs/:slug" element={<ProgramRedirect />} />
-        {SHOW_DOCTORS && <Route path="doctor" element={<Doctor />} />}
+        <Route path="doctor" element={<Doctor />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />

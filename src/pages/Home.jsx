@@ -14,12 +14,6 @@ import { oncologyFaqs } from '../data/oncologyFaqs.js'
 import { courseTypeLinks } from '../data/site.js'
 import useSeenOnce from '../hooks/useSeenOnce.js'
 
-// Faculty, hospitals and reviews only show in development until they are real. Switch each to
-// true once every entry in its list has been confirmed.
-const SHOW_FACULTY = import.meta.env.DEV
-const SHOW_HOSPITALS = import.meta.env.DEV
-const SHOW_TESTIMONIALS = import.meta.env.DEV
-
 // TODO: these figures came from the surgery site. Confirm they are accurate for this site before launch.
 const stats = [
   { value: 12500, suffix: '+', label: 'Happy Students' },
@@ -194,10 +188,10 @@ const accreditationDetails = [
   },
 ]
 
-// TODO: confirm these hospitals are partners for the oncology programs, then set SHOW_HOSPITALS.
+// TODO: confirm these hospitals are partners for the oncology programs.
 const hospitals = ['Medanta', 'Fortis', 'Manipal Hospitals', 'Jeeban Suraksha Hospital', 'Max Hospital']
 
-// TODO: replace with real, consented reviews (name, role, hospital, text), then set SHOW_TESTIMONIALS.
+// TODO: replace with real, consented reviews (name, role, hospital, text).
 // The names and "Sample review:" quotes are invented text for layout only.
 const testimonials = [
   {
@@ -828,9 +822,9 @@ export default function Home() {
       <CourseCarousel />
       <PathwayTimeline />
       <CredentialsStrip />
-      {SHOW_FACULTY && <FacultyPortraits />}
-      {SHOW_HOSPITALS && <HospitalStrip />}
-      {SHOW_TESTIMONIALS && <QuoteSlider />}
+      <FacultyPortraits />
+      <HospitalStrip />
+      <QuoteSlider />
       <FaqPanel />
       <ClosingCard />
     </>

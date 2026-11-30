@@ -17,15 +17,11 @@ export const DUMMY_MARKER = 'Dummy content, live se pehle badlein'
 // Set to false once all site copy is final. This hides the banner at the top of every page.
 export const SHOW_DUMMY_BANNER = false
 
-// The Doctors page lists dummy doctors, so its route and nav link only exist in development. Switch
-// to true once the real list from the TL is in src/data/oncologyDoctors.js.
-export const SHOW_DOCTORS = import.meta.env.DEV
-
 export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/courses', label: 'Courses' },
-  ...(SHOW_DOCTORS ? [{ to: '/doctor', label: 'Doctors' }] : []),
+  { to: '/doctor', label: 'Doctors' },
   { to: '/contact', label: 'Contact Us' },
 ]
 

@@ -2,7 +2,7 @@
 
 An oncology fellowships and courses website for doctors after MBBS, built with Vite, React, React Router and Tailwind CSS. It has no backend.
 
-> **Note:** Courses are live from the course API. Faculty, hospitals and reviews on the Home page are still placeholders, so they only show during `npm run dev`. The enquiry form and Login/Sign Up do not send or save anything yet.
+> **Note:** Courses are live from the course API. Faculty, hospitals, reviews and the Doctors page still use placeholder data, and they are shown in production. The enquiry form and Login/Sign Up do not send or save anything yet.
 
 ## Setup
 
@@ -37,7 +37,7 @@ Courses load live from `https://24x7.medicalglobalacademy.com/api/course-list`. 
 
 ### Doctors page
 
-`src/data/oncologyDoctors.js` lists dummy doctors, so its route (`/doctor`) and nav link only exist during `npm run dev`. Once the real list is in that file, set `SHOW_DOCTORS` to `true` in `src/data/site.js`. Set `FACULTY_CONFIRMED` to `true` in `Doctor.jsx` to show the verified strip once the credentials are confirmed.
+`src/data/oncologyDoctors.js` lists dummy doctors. The `/doctor` route and nav link are shown in production, so replace the list in that file with the real one. Set `FACULTY_CONFIRMED` to `true` in `Doctor.jsx` to show the verified strip once the credentials are confirmed.
 
 ### Dummy marker
 
@@ -62,7 +62,7 @@ The form only validates input for now, and nothing is sent or saved. To connect 
 
 ### Home page sections
 
-Faculty, hospitals and reviews on the Home page are placeholders, so they only show during `npm run dev` and stay out of the production build. Once a list is confirmed, edit it in `src/pages/Home.jsx` and set its switch to `true`: `SHOW_FACULTY`, `SHOW_HOSPITALS` or `SHOW_TESTIMONIALS`.
+Faculty, hospitals and reviews on the Home page are placeholders and are shown in production. Replace each list in `src/pages/Home.jsx` with confirmed data.
 
 The FAQ answers are in `src/data/oncologyFaqs.js`.
 
