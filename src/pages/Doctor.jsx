@@ -170,7 +170,7 @@ export default function Doctor() {
             {departments.length > 1 && (
               <DepartmentTabs options={[ALL, ...departments]} active={department} onChange={setDepartment} />
             )}
-            <p role="status" aria-live="polite" className="font-headline text-h5 italic text-bark-600">
+            <p role="status" aria-live="polite" className="font-headline text-h6 italic text-bark-600">
               Showing {shown.length} of {oncologyDoctors.length} doctors
             </p>
           </div>

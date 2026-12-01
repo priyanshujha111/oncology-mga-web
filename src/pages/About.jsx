@@ -542,7 +542,7 @@ function SpecializationAccordion() {
                 >
                   <Icon path={item.icon} className="size-6" />
                 </span>
-                <span className="flex-1 font-headline text-h3 font-medium text-fern-950">{item.title}</span>
+                <span className="flex-1 font-headline text-h4 font-medium text-fern-950">{item.title}</span>
                 <span
                   aria-hidden="true"
                   className={`grid size-9 shrink-0 place-items-center text-fern-900 transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-45' : ''}`}

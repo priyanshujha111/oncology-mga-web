@@ -233,7 +233,7 @@ export default function Courses() {
           )}
 
           <div className="min-w-0">
-            <p role="status" aria-live="polite" className="min-h-7 font-headline text-h5 italic text-bark-600">
+            <p role="status" aria-live="polite" className="min-h-7 font-headline text-h6 italic text-bark-600">
               {status === 'loading' && 'Loading courses…'}
               {ready &&
                 visibleCourses.length > 0 &&
