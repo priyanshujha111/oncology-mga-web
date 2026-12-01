@@ -41,11 +41,14 @@
      that exist; avoid arbitrary text-[…] values and add a token here instead.                  */
   --text-*: initial;
 
-  --text-display: clamp(2.5rem, 1.25rem + 5.556vw, 6.25rem); /* 40 → 100px: home hero, big numerals */
+  --text-display: clamp(2.5rem, 1.5rem + 4.444vw, 5.5rem); /* 40 → 88px: home hero, big numerals */
   --text-display--line-height: 1.04;
-  --text-h1: clamp(2.5rem, 1.667rem + 3.704vw, 5rem); /* 40 → 80px: page titles */
+  --text-h1: clamp(2.5rem, 1.875rem + 2.778vw, 4.375rem); /* 40 → 70px: page titles */
   --text-h1--line-height: 1.04;
-  --text-h2: clamp(2rem, 1.417rem + 2.593vw, 3.75rem); /* 32 → 60px: section titles */
+  /* Between h2 and h1 at every width: an h1 that is a long name (course detail titles). */
+  --text-title: clamp(2.25rem, 1.833rem + 1.852vw, 3.5rem); /* 36 → 56px */
+  --text-title--line-height: 1.08;
+  --text-h2: clamp(2rem, 1.583rem + 1.852vw, 3.25rem); /* 32 → 52px: section titles */
   --text-h2--line-height: 1.08;
   --text-h3: clamp(1.5rem, 1.25rem + 1.111vw, 2.25rem); /* 24 → 36px: sub-sections, panels */
   --text-h3--line-height: 1.15;
@@ -68,7 +71,7 @@
   --text-button--line-height: 1.5;
 
   /* Decorative, never headings */
-  --text-stat: clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem); /* 36 → 60px: counters in a stats band */
+  --text-stat: clamp(2.25rem, 1.917rem + 1.481vw, 3.25rem); /* 36 → 52px: counters, never above h2 */
   --text-stat--line-height: 1;
   --text-quote: clamp(5.5rem, 5rem + 2.222vw, 7rem); /* 88 → 112px: the opening quotation mark */
   --text-quote--line-height: 0.8;
@@ -374,6 +377,11 @@
   text-decoration-color: var(--color-coral-500);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+/* Keep an email address in one piece rather than splitting it after the @. */
+.policy-copy a[href^='mailto:'] {
+  white-space: nowrap;
 }
 
 .policy-copy a:hover {

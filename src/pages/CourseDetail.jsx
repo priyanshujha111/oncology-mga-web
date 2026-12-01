@@ -227,7 +227,7 @@ export default function CourseDetail() {
           <p className="mt-8 text-small font-semibold uppercase tracking-widest text-accent-300">
             {typeLabel(course.type)}
           </p>
-          <h1 className="mt-4 max-w-3xl text-h1 font-semibold">{course.title}</h1>
+          <h1 className="mt-4 max-w-3xl text-title font-semibold">{course.title}</h1>
         </div>
       </section>
 
