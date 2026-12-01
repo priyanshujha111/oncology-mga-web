@@ -296,7 +296,7 @@ function Hero() {
           </span>{' '}
           {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
           <span className="block">
-            Lead with <Accent>Confidence.</Accent>
+            Lead with Confidence.
           </span>
         </h1>
         <p className="mx-auto mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
