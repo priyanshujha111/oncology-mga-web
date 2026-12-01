@@ -124,7 +124,7 @@ export function CourseCardSkeleton() {
 export function StatePanel({ title, actions, children }) {
   return (
     <div className="mx-auto max-w-xl rounded-xl border border-mist-200 bg-white p-8 text-center shadow-card md:p-10">
-      <h3 className="text-h4 font-semibold text-primary-900">{title}</h3>
+      <h3 className="text-h4 font-medium text-primary-900">{title}</h3>
       <p className="mt-3 leading-relaxed text-ink-600">{children}</p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">{actions}</div>
     </div>

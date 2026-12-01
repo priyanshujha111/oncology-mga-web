@@ -70,7 +70,7 @@ function AuthForm({ mode, onSwitchMode }) {
 
   return (
     <>
-      <h2 id="auth-modal-title" className="pr-10 text-h3 font-semibold text-primary-900">
+      <h2 id="auth-modal-title" className="pr-10 text-h3 font-medium text-primary-900">
         {config.title}
       </h2>
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">

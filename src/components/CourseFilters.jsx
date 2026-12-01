@@ -20,7 +20,7 @@ export function SearchBox({ value, onChange, disabled, className = '' }) {
         onChange={(event) => onChange(event.target.value)}
         disabled={disabled}
         placeholder="Search by course title"
-        className="h-12 w-full rounded-full border-2 border-fern-900 bg-white pl-10 pr-4 text-small text-fern-950 placeholder:text-bark-600 disabled:cursor-not-allowed disabled:border-cream-200"
+        className="h-12 w-full rounded-full border-2 border-fern-900 bg-white pl-10 pr-4 text-input text-fern-950 placeholder:text-bark-600 disabled:cursor-not-allowed disabled:border-cream-200"
       />
     </div>
   )

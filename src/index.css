@@ -1,5 +1,3 @@
-@import '@fontsource-variable/source-serif-4';
-@import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource-variable/dm-sans';
@@ -27,51 +25,56 @@
   --color-ink-900: #17211f;
   --color-ink-600: #4b5754;
 
-  --font-display: 'Source Serif 4 Variable', Georgia, serif;
-  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  /* One pair of fonts site-wide (the homepage's): Fraunces for headings, DM Sans for text. */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
 
   /* ── Type scale ─────────────────────────────────────────────────────────────────────────────
      The ONLY font sizes on the site. Each token is a utility: text-h1, text-body, text-small …
-     Headings are fluid: they grow in a straight line from a 360px screen (first value) to a
-     1440px screen (last value), so there is no jump at any breakpoint. The middle term is that
-     line: intercept + slope·vw, where slope = (max − min) / (90rem − 22.5rem).
+     Sizes are fluid: they grow in a straight line from a 390px phone (first value) to a 1440px
+     screen (last value), so there is no jump at any breakpoint; below 390px they hold the phone
+     size. The middle term is that line: intercept + slope·vw, where
+     slope = (max − min) / (1440px − 390px) and intercept = min − slope·390px.
      Every hN renders larger than every hN+1 at any width; use the matching token for each level
      (one step smaller is fine for a compact heading in a card or sidebar).
      Tailwind's own sizes (text-xs … text-9xl) are switched off below, so these are the only ones
      that exist; avoid arbitrary text-[…] values and add a token here instead.                  */
   --text-*: initial;
 
-  --text-display: clamp(2.5rem, 1.5rem + 4.444vw, 5.5rem); /* 40 → 88px: home hero, big numerals */
+  --text-display: clamp(2.375rem, 1.586rem + 3.238vw, 4.5rem); /* 38 → 72px: home hero, big numerals */
   --text-display--line-height: 1.04;
-  --text-h1: clamp(2.5rem, 1.875rem + 2.778vw, 4.375rem); /* 40 → 70px: page titles */
-  --text-h1--line-height: 1.04;
+  --text-h1: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem); /* 36 → 56px: page titles */
+  --text-h1--line-height: 1.06;
   /* Between h2 and h1 at every width: an h1 that is a long name (course detail titles). */
-  --text-title: clamp(2.25rem, 1.833rem + 1.852vw, 3.5rem); /* 36 → 56px */
-  --text-title--line-height: 1.08;
-  --text-h2: clamp(2rem, 1.583rem + 1.852vw, 3.25rem); /* 32 → 52px: section titles */
-  --text-h2--line-height: 1.08;
-  --text-h3: clamp(1.5rem, 1.25rem + 1.111vw, 2.25rem); /* 24 → 36px: sub-sections, panels */
-  --text-h3--line-height: 1.15;
-  --text-h4: clamp(1.25rem, 1.167rem + 0.37vw, 1.5rem); /* 20 → 24px: card titles */
-  --text-h4--line-height: 1.25;
-  --text-h5: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem); /* 18 → 20px: kickers, labels, small titles */
-  --text-h5--line-height: 1.35;
-  --text-h6: clamp(1rem, 0.958rem + 0.185vw, 1.125rem); /* 16 → 18px */
-  --text-h6--line-height: 1.4;
+  --text-title: clamp(2.0625rem, 1.714rem + 1.429vw, 3rem); /* 33 → 48px */
+  --text-title--line-height: 1.1;
+  --text-h2: clamp(1.875rem, 1.596rem + 1.143vw, 2.625rem); /* 30 → 42px: section titles */
+  --text-h2--line-height: 1.12;
+  --text-h3: clamp(1.3125rem, 1.15rem + 0.667vw, 1.75rem); /* 21 → 28px: sub-sections, panels */
+  --text-h3--line-height: 1.2;
+  --text-h4: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem); /* 18 → 20px: card titles */
+  --text-h4--line-height: 1.3;
+  --text-h5: clamp(1rem, 0.954rem + 0.19vw, 1.125rem); /* 16 → 18px: kickers, labels, small titles */
+  --text-h5--line-height: 1.4;
+  --text-h6: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem); /* 15 → 16px: names, status lines */
+  --text-h6--line-height: 1.45;
 
-  --text-lead: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem); /* 18 → 20px: intro and long-form paragraphs */
-  --text-lead--line-height: 1.6;
-  --text-body: 1rem; /* 16px: default text */
-  --text-body--line-height: 1.5;
+  --text-lead: clamp(1.03125rem, 0.996rem + 0.143vw, 1.125rem); /* 16.5 → 18px: intro and long-form paragraphs */
+  --text-lead--line-height: 1.65;
+  --text-body: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem); /* 15 → 16px: default text */
+  --text-body--line-height: 1.6;
   --text-small: 0.875rem; /* 14px: meta text, chips, compact buttons */
-  --text-small--line-height: 1.43;
-  --text-caption: 0.75rem; /* 12px: fine print, field captions */
-  --text-caption--line-height: 1.33;
-  --text-button: 1rem; /* 16px: primary call-to-action buttons */
+  --text-small--line-height: 1.45;
+  --text-caption: 0.75rem; /* 12px: labels, fine print */
+  --text-caption--line-height: 1.35;
+  --text-button: 0.9375rem; /* 15px: call-to-action buttons */
   --text-button--line-height: 1.5;
+  /* Form fields never go below 16px: smaller makes iPhones zoom the page when the field is tapped. */
+  --text-input: 1rem;
+  --text-input--line-height: 1.5;
 
   /* Decorative, never headings */
-  --text-stat: clamp(2.25rem, 1.917rem + 1.481vw, 3.25rem); /* 36 → 52px: counters, never above h2 */
+  --text-stat: clamp(1.875rem, 1.596rem + 1.143vw, 2.625rem); /* 30 → 42px: counters, never above h2 */
   --text-stat--line-height: 1;
 
   --shadow-card: 0 1px 3px rgb(11 58 68 / 0.08), 0 8px 24px rgb(11 58 68 / 0.06);
@@ -213,6 +216,12 @@
     @apply font-display text-balance;
   }
 
+  input,
+  textarea,
+  select {
+    @apply text-input;
+  }
+
   /* A heading with no size class still lands on the scale. */
   h1 {
     @apply text-h1;
@@ -254,11 +263,11 @@
 }
 
 @utility btn-primary {
-  @apply inline-flex items-center justify-center rounded-sm bg-accent-500 px-6 py-3 text-button font-semibold text-ink-900 transition-colors hover:bg-accent-300;
+  @apply inline-flex items-center justify-center rounded-sm bg-accent-500 px-6 py-3 text-button font-bold text-ink-900 transition-colors hover:bg-accent-300;
 }
 
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center rounded-sm border border-primary-800 px-5 py-2.5 text-button font-semibold text-primary-800 transition-colors hover:bg-primary-800 hover:text-white;
+  @apply inline-flex items-center justify-center rounded-sm border border-primary-800 px-5 py-2.5 text-button font-bold text-primary-800 transition-colors hover:bg-primary-800 hover:text-white;
 }
 
 /* Fern brand, active on the routes listed in FERN_ROUTES (see Layout). It remaps the theme tokens, so the

@@ -112,7 +112,7 @@ export default function StatsCounter() {
       <div className="fern-frame">
         <div className="text-center">
           <h2 id="stats-heading" className="font-headline text-h2 font-medium">
-            MGA at a <span className="italic text-coral-300">Glance</span>
+            MGA at a <span className="font-normal italic text-coral-300">Glance</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-lead text-fern-100">
             Live numbers from the full Medical Global Academy course catalogue, across every specialty.

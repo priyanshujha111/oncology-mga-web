@@ -7,7 +7,7 @@ import { formatFee, typeLabel, useCourseDetail, useOncologyCourses } from '../da
 import { site } from '../data/site.js'
 import NotFound from './NotFound.jsx'
 
-const headingClass = 'text-h2 font-semibold text-primary-900'
+const headingClass = 'text-h2 font-medium text-primary-900'
 const checkPath = 'M5 12.5l4.5 4.5L19 7.5'
 const counsellorHref = `tel:${site.counsellorPhone.replace(/\s/g, '')}`
 
@@ -66,7 +66,7 @@ function WhatYouLearn({ items }) {
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {items.map((item) => (
           <article key={item.id} className="rounded-xl border border-mist-200 border-t-2 border-t-accent-500 bg-white p-6 shadow-card">
-            <h3 className="text-h5 font-semibold leading-snug text-primary-900">{item.heading}</h3>
+            <h3 className="text-h5 font-medium leading-snug text-primary-900">{item.heading}</h3>
             <p className="mt-3 text-small leading-relaxed text-ink-600">{item.description}</p>
           </article>
         ))}
@@ -85,7 +85,7 @@ function Workshop({ workshop }) {
         <div className="mt-5 space-y-4 leading-relaxed text-ink-600">
           {workshop.intro.map((block) => (
             <p key={block.label || block.text}>
-              {block.label && <strong className="block font-semibold text-primary-900">{block.label}</strong>}
+              {block.label && <strong className="block font-bold text-primary-900">{block.label}</strong>}
               {block.text}
             </p>
           ))}
@@ -94,8 +94,8 @@ function Workshop({ workshop }) {
       <div className={`mt-8 grid gap-6 ${workshop.parts.length > 1 ? 'lg:grid-cols-2' : ''}`}>
         {workshop.parts.map((part, index) => (
           <article key={part.id} className="rounded-xl bg-primary-900 p-7 text-white">
-            <p className="text-caption font-semibold uppercase tracking-[0.2em] text-accent-300">Part {index + 1}</p>
-            <h3 className="mt-2 text-h4 font-semibold">{part.title}</h3>
+            <p className="text-caption font-bold uppercase tracking-[0.16em] text-accent-300">Part {index + 1}</p>
+            <h3 className="mt-2 text-h4 font-medium">{part.title}</h3>
             {part.subtitle && <p className="mt-3 text-small leading-relaxed text-primary-100">{part.subtitle}</p>}
             <ul className="mt-6 space-y-3 border-t border-white/15 pt-6">
               {part.points.map((point) => (
@@ -125,14 +125,14 @@ function Curriculum({ curriculum }) {
         {curriculum.modules.map((module, index) => (
           <details key={module.id} open={index === 0} className="group rounded-xl border border-mist-200 bg-white shadow-card">
             <summary className="flex cursor-pointer list-none items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">
-              <span aria-hidden="true" className="font-display text-h4 font-bold text-accent-700">
+              <span aria-hidden="true" className="font-display text-h4 font-medium text-accent-700">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-caption font-semibold text-ink-600">
+                <span className="block text-caption font-bold uppercase tracking-[0.16em] text-ink-600">
                   Module {index + 1} · {countLabel(module.lessons.length, 'lesson')}
                 </span>
-                <span className="mt-0.5 block font-display text-h5 font-semibold leading-snug text-primary-900">
+                <span className="mt-0.5 block font-display text-h5 font-medium leading-snug text-primary-900">
                   {module.title}
                 </span>
               </span>
@@ -146,7 +146,7 @@ function Curriculum({ curriculum }) {
             <ol className="divide-y divide-mist-100 border-t border-mist-200 px-5">
               {module.lessons.map((lesson, lessonIndex) => (
                 <li key={lessonIndex} className="flex gap-4 py-3 text-small leading-relaxed">
-                  <span className="w-9 shrink-0 font-semibold text-accent-700">
+                  <span className="w-9 shrink-0 font-bold text-accent-700">
                     {index + 1}.{lessonIndex + 1}
                   </span>
                   <span className="min-w-0">{lesson}</span>
@@ -224,10 +224,10 @@ export default function CourseDetail() {
       <section className="bg-linear-to-b from-primary-900 to-primary-800 text-white">
         <div className="page-gutter py-12 md:py-16">
           <AllCoursesLink />
-          <p className="mt-8 text-small font-semibold uppercase tracking-widest text-accent-300">
+          <p className="mt-8 text-caption font-bold uppercase tracking-[0.16em] text-accent-300">
             {typeLabel(course.type)}
           </p>
-          <h1 className="mt-4 max-w-3xl text-title font-semibold">{course.title}</h1>
+          <h1 className="mt-4 max-w-3xl text-title font-medium">{course.title}</h1>
         </div>
       </section>
 
@@ -247,7 +247,7 @@ export default function CourseDetail() {
             <h2 id="about-heading" className={headingClass}>
               About this program
             </h2>
-            <p className="mt-5 text-lead leading-8 text-ink-600">{course.description}</p>
+            <p className="mt-5 text-lead leading-relaxed text-ink-600">{course.description}</p>
           </section>
 
           {detailStatus === 'loading' && <DetailSkeleton />}
@@ -277,22 +277,22 @@ export default function CourseDetail() {
 
         <aside aria-labelledby="summary-heading" className="order-first lg:sticky lg:top-28 lg:order-none lg:self-start">
           <div className="rounded-xl border-t-4 border-accent-500 bg-white p-7 shadow-card">
-            <h2 id="summary-heading" className="text-h3 font-semibold text-primary-900">
+            <h2 id="summary-heading" className="text-h3 font-medium text-primary-900">
               Course details
             </h2>
             <dl className="mt-4 divide-y divide-mist-200 text-small">
               <div className="flex justify-between gap-4 py-3">
                 <dt className="text-ink-600">Type</dt>
-                <dd className="text-right font-semibold">{typeLabel(course.type)}</dd>
+                <dd className="text-right font-bold">{typeLabel(course.type)}</dd>
               </div>
               <div className="flex justify-between gap-4 py-3">
                 <dt className="text-ink-600">Duration</dt>
-                <dd className="text-right font-semibold">{course.durationMonths} months</dd>
+                <dd className="text-right font-bold">{course.durationMonths} months</dd>
               </div>
               {getFeeRows(course).map((row) => (
                 <div key={row.label} className="flex justify-between gap-4 py-3">
                   <dt className="text-ink-600">{row.label}</dt>
-                  <dd className="text-right font-semibold">{formatFee(row.value)}</dd>
+                  <dd className="text-right font-bold">{formatFee(row.value)}</dd>
                 </div>
               ))}
             </dl>
@@ -308,7 +308,7 @@ export default function CourseDetail() {
 
       <section aria-labelledby="enrol-heading" className="bg-primary-900 text-white">
         <div className="page-gutter py-16 text-center md:py-20">
-          <h2 id="enrol-heading" className="text-h2 font-bold tracking-tight">
+          <h2 id="enrol-heading" className="text-h2 font-medium">
             Enrol in this program
           </h2>
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-primary-100">
@@ -321,7 +321,7 @@ export default function CourseDetail() {
             </a>
             <Link
               to={`/contact?course=${course.slug}`}
-              className="inline-flex items-center justify-center rounded-sm border border-white/35 px-6 py-3 font-semibold text-white transition-colors hover:border-accent-500 hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-sm border border-white/35 px-6 py-3 text-button font-bold text-white transition-colors hover:border-accent-500 hover:bg-white/10"
             >
               Enquire Now
             </Link>
