@@ -30,6 +30,46 @@
   --font-display: 'Source Serif 4 Variable', Georgia, serif;
   --font-sans: 'Public Sans Variable', system-ui, sans-serif;
 
+  /* ── Type scale ─────────────────────────────────────────────────────────────────────────────
+     The ONLY font sizes on the site. Each token is a utility: text-h1, text-body, text-small …
+     Headings are fluid: they grow in a straight line from a 360px screen (first value) to a
+     1440px screen (last value), so there is no jump at any breakpoint. The middle term is that
+     line: intercept + slope·vw, where slope = (max − min) / (90rem − 22.5rem).
+     Every hN renders larger than every hN+1 at any width; use the matching token for each level
+     (one step smaller is fine for a compact heading in a card or sidebar).                      */
+
+  --text-display: clamp(2.5rem, 1.25rem + 5.556vw, 6.25rem); /* 40 → 100px: home hero, big numerals */
+  --text-display--line-height: 1.04;
+  --text-h1: clamp(2.5rem, 1.667rem + 3.704vw, 5rem); /* 40 → 80px: page titles */
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(2rem, 1.417rem + 2.593vw, 3.75rem); /* 32 → 60px: section titles */
+  --text-h2--line-height: 1.08;
+  --text-h3: clamp(1.5rem, 1.25rem + 1.111vw, 2.25rem); /* 24 → 36px: sub-sections, panels */
+  --text-h3--line-height: 1.15;
+  --text-h4: clamp(1.25rem, 1.167rem + 0.37vw, 1.5rem); /* 20 → 24px: card titles */
+  --text-h4--line-height: 1.25;
+  --text-h5: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem); /* 18 → 20px: kickers, labels, small titles */
+  --text-h5--line-height: 1.35;
+  --text-h6: clamp(1rem, 0.958rem + 0.185vw, 1.125rem); /* 16 → 18px */
+  --text-h6--line-height: 1.4;
+
+  --text-lead: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem); /* 18 → 20px: intro and long-form paragraphs */
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem; /* 16px: default text */
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem; /* 14px: meta text, chips, compact buttons */
+  --text-small--line-height: 1.43;
+  --text-caption: 0.75rem; /* 12px: fine print, field captions */
+  --text-caption--line-height: 1.33;
+  --text-button: 1rem; /* 16px: primary call-to-action buttons */
+  --text-button--line-height: 1.5;
+
+  /* Decorative, never headings */
+  --text-stat: clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem); /* 36 → 60px: counters in a stats band */
+  --text-stat--line-height: 1;
+  --text-quote: clamp(5.5rem, 5rem + 2.222vw, 7rem); /* 88 → 112px: the opening quotation mark */
+  --text-quote--line-height: 0.8;
+
   --shadow-card: 0 1px 3px rgb(11 58 68 / 0.08), 0 8px 24px rgb(11 58 68 / 0.06);
   --shadow-glow: 0 10px 30px rgb(224 148 58 / 0.25);
 
@@ -168,13 +208,33 @@
   }
 
   body {
-    @apply bg-mist-50 font-sans text-ink-900 antialiased;
+    @apply bg-mist-50 font-sans text-body text-ink-900 antialiased;
   }
 
   h1,
   h2,
   h3 {
     @apply font-display text-balance;
+  }
+
+  /* A heading with no size class still lands on the scale. */
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+  }
+  h4 {
+    @apply text-h4;
+  }
+  h5 {
+    @apply text-h5;
+  }
+  h6 {
+    @apply text-h6;
   }
 
   :focus-visible {
@@ -198,11 +258,11 @@
 }
 
 @utility btn-primary {
-  @apply inline-flex items-center justify-center rounded-sm bg-accent-500 px-6 py-3 font-semibold text-ink-900 transition-colors hover:bg-accent-300;
+  @apply inline-flex items-center justify-center rounded-sm bg-accent-500 px-6 py-3 text-button font-semibold text-ink-900 transition-colors hover:bg-accent-300;
 }
 
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center rounded-sm border border-primary-800 px-5 py-2.5 font-semibold text-primary-800 transition-colors hover:bg-primary-800 hover:text-white;
+  @apply inline-flex items-center justify-center rounded-sm border border-primary-800 px-5 py-2.5 text-button font-semibold text-primary-800 transition-colors hover:bg-primary-800 hover:text-white;
 }
 
 /* Fern brand, active on the routes listed in FERN_ROUTES (see Layout). It remaps the theme tokens, so the
@@ -260,14 +320,15 @@
 /* Long-form text inside a policy section. */
 .policy-copy p {
   margin-top: 1rem;
-  font-size: 1.0625rem;
+  font-size: var(--text-lead);
   line-height: 1.7;
   color: var(--color-bark-600);
 }
 
+/* Sits under a section h2 (text-h3 there), so it takes the h5 step. */
 .policy-copy h3 {
   margin-top: 1.5rem;
-  font-size: 1.25rem;
+  font-size: var(--text-h5);
   font-weight: 500;
   color: var(--color-fern-950);
 }
@@ -281,7 +342,7 @@
 .policy-copy li {
   position: relative;
   padding-left: 1.5rem;
-  font-size: 1.0625rem;
+  font-size: var(--text-lead);
   line-height: 1.6;
   color: var(--color-bark-600);
 }
@@ -321,19 +382,19 @@
 }
 
 @utility pill-coral {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-7 py-3.5 font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-7 py-3.5 text-button font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50;
 }
 
 @utility pill-fern {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-fern-900 px-7 py-3.5 font-bold text-cream-50 transition-colors duration-300 hover:bg-coral-500 hover:text-fern-950;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-fern-900 px-7 py-3.5 text-button font-bold text-cream-50 transition-colors duration-300 hover:bg-coral-500 hover:text-fern-950;
 }
 
 @utility pill-line {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-fern-900 px-7 py-3 font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-fern-900 px-7 py-3 text-button font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50;
 }
 
 @utility pill-line-light {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream-50/60 px-7 py-3 font-bold text-cream-50 transition-colors duration-300 hover:border-cream-50 hover:bg-cream-50 hover:text-fern-900;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream-50/60 px-7 py-3 text-button font-bold text-cream-50 transition-colors duration-300 hover:border-cream-50 hover:bg-cream-50 hover:text-fern-900;
 }
 
 @utility no-scrollbar {
