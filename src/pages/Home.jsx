@@ -58,16 +58,17 @@ const features = [
     title: 'Specialist-Led Faculty',
     description:
       'Learn from doctors who work in oncology and bring real cases and clinical judgement into their teaching.',
-    span: 'sm:col-span-2 lg:col-span-2',
-    look: 'bg-cream-100 hover:shadow-stamp',
+    span: 'sm:col-span-2 lg:col-span-3',
+    look: 'bg-fern-900',
+    dark: true,
   },
   {
     icon: clipboardPath,
     title: 'Case-Based Learning',
     description:
       'Go beyond theory with case discussions and tumour board style sessions, from diagnosis and staging to treatment planning.',
-    span: 'lg:col-span-2',
-    look: 'bg-lilac-100 hover:shadow-stamp',
+    span: 'lg:col-span-3',
+    look: 'bg-lilac-100',
   },
   {
     icon: ribbonPath,
@@ -75,7 +76,7 @@ const features = [
     description:
       'Receive a certificate on completion, backed by CPD accreditation and ACTD alignment, to strengthen your professional profile.',
     span: 'lg:col-span-2',
-    look: 'bg-coral-100 hover:shadow-stamp',
+    look: 'bg-coral-100',
   },
   {
     icon: 'M12 21a9 9 0 100-18 9 9 0 000 18z M3 12h18 M12 3a14 14 0 010 18 M12 3a14 14 0 000 18',
@@ -83,7 +84,7 @@ const features = [
     description:
       'See how medical, surgical and radiation oncology fit together with supportive and palliative care in one plan.',
     span: 'lg:col-span-2',
-    look: 'bg-fern-100 hover:shadow-stamp',
+    look: 'bg-fern-100',
   },
   {
     icon: bookPath,
@@ -91,15 +92,16 @@ const features = [
     description:
       'Study modules that move from cancer biology and staging to systemic therapy and case-based management.',
     span: 'lg:col-span-2',
-    look: 'bg-cream-200 hover:shadow-stamp',
+    look: 'bg-cream-200',
   },
   {
     icon: 'M3 17l6-6 4 4 8-8 M15 7h6v6',
     title: 'Career Advancement',
     description:
       'Deepen your oncology knowledge with confidence and take the next step in your medical career.',
-    span: 'sm:col-span-2 lg:col-span-2',
-    look: 'border-2 border-fern-900 bg-transparent hover:shadow-stamp',
+    span: 'sm:col-span-2 lg:col-span-6',
+    look: 'border-2 border-fern-900 bg-transparent',
+    wide: true,
   },
 ]
 
@@ -133,6 +135,42 @@ const pathwaySteps = [
     icon: shieldCheckPath,
     title: 'Get Certified',
     description: 'Receive a certificate on completion, backed by our CPD accreditation and ACTD alignment.',
+  },
+]
+
+// Visual treatment of each pathway step, in order: light to dark, ending on the brand's fern.
+const pathwayLooks = [
+  {
+    marker: 'bg-coral-500 text-fern-950',
+    card: 'border-cream-200 bg-white',
+    number: 'text-coral-500',
+    label: 'text-coral-700',
+    title: 'text-fern-950',
+    body: 'text-bark-600',
+  },
+  {
+    marker: 'bg-lilac-300 text-fern-950',
+    card: 'border-lilac-300/70 bg-lilac-100',
+    number: 'text-fern-900/30',
+    label: 'text-fern-800',
+    title: 'text-fern-950',
+    body: 'text-bark-600',
+  },
+  {
+    marker: 'bg-coral-300 text-fern-950',
+    card: 'border-coral-300/60 bg-coral-100',
+    number: 'text-coral-700/45',
+    label: 'text-coral-700',
+    title: 'text-fern-950',
+    body: 'text-bark-600',
+  },
+  {
+    marker: 'bg-fern-900 text-cream-50',
+    card: 'border-fern-900 bg-fern-900',
+    number: 'text-coral-300',
+    label: 'text-coral-300',
+    title: 'text-cream-50',
+    body: 'text-fern-100',
   },
 ]
 
@@ -258,17 +296,19 @@ function HeroCollage() {
 function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-cream-50 pt-14 md:pt-20">
-      <div aria-hidden="true" className="absolute -left-40 top-24 -z-10 size-[28rem] rounded-full bg-lilac-100" />
-      <div aria-hidden="true" className="absolute -right-44 top-[-6rem] -z-10 size-[30rem] rounded-full bg-coral-100" />
+      {/* Soft background washes, kept light so the headline leads. */}
+      <div aria-hidden="true" className="absolute -left-48 top-32 -z-10 size-[26rem] rounded-full bg-lilac-100/60" />
+      <div aria-hidden="true" className="absolute -right-52 -top-28 -z-10 size-[28rem] rounded-full bg-coral-100/60" />
 
       <div className="fern-frame text-center">
         <p className="font-headline text-h5 italic text-coral-700 motion-safe:animate-wipe-in">
           Welcome to Medical Global Academy
         </p>
-        <h1 className="mx-auto mt-5 max-w-6xl text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+        <h1 className="mx-auto mt-6 max-w-6xl text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
           <span className="block">
             Master <Accent>Oncology.</Accent>
-          </span>
+          </span>{' '}
+          {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
           <span className="block">
             Lead with <Accent>Confidence.</Accent>
           </span>
@@ -278,7 +318,7 @@ function Hero() {
           want a stronger understanding of cancer care.
         </p>
 
-        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border-2 border-fern-900 bg-white p-3 motion-safe:animate-bloom motion-safe:[animation-delay:320ms] md:flex-row md:items-center md:justify-between md:rounded-full md:p-2 md:pl-6">
+        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border border-fern-900/15 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(5_40_31/0.45)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] md:flex-row md:items-center md:justify-between md:rounded-full md:p-2 md:pl-6">
           <nav aria-label="Browse courses by type" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
             <span className="mr-2 text-small font-medium text-bark-600">Browse by</span>
             {courseTypeLinks.map((link) => (
@@ -304,7 +344,7 @@ function Hero() {
           {heroTrust.map((item) => (
             <li
               key={item.label}
-              className="inline-flex items-center gap-2 rounded-full bg-fern-100 px-4 py-2 text-small font-semibold text-fern-900"
+              className="inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white/80 px-4 py-2 text-small font-semibold text-fern-900"
             >
               <Icon path={item.icon} className="size-4 shrink-0" />
               {item.label}
@@ -341,7 +381,7 @@ function Tally({ end, suffix, start }) {
   return (
     <>
       {count.toLocaleString('en-US')}
-      {suffix}
+      <span className="text-coral-300">{suffix}</span>
     </>
   )
 }
@@ -352,16 +392,19 @@ function NumbersBand() {
   return (
     <section aria-label="Academy in numbers" className="bg-fern-900 text-cream-50">
       <div className="fern-frame">
+        {/* dt before dd, as a description list needs; flex-col-reverse shows the figure on top. */}
         <dl ref={ref} className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="border-cream-50/20 px-2 py-10 text-center odd:border-r nth-[-n+2]:border-b md:py-14 lg:border-r lg:nth-[-n+2]:border-b-0 lg:last:border-r-0"
+              className="flex flex-col-reverse items-center justify-end gap-3 border-cream-50/15 px-3 py-10 text-center odd:border-r nth-[-n+2]:border-b md:py-16 lg:border-r lg:nth-[-n+2]:border-b-0 lg:last:border-r-0"
             >
-              <dd className="font-headline text-stat font-medium text-coral-300">
+              <dt className="text-caption font-bold uppercase tracking-[0.16em] text-fern-100 sm:text-small">
+                {stat.label}
+              </dt>
+              <dd className="font-headline text-stat font-medium tabular-nums text-cream-50">
                 <Tally end={stat.value} suffix={stat.suffix} start={seen} />
               </dd>
-              <dt className="mt-3 text-small font-medium text-fern-100 md:text-body">{stat.label}</dt>
             </div>
           ))}
         </dl>
@@ -404,20 +447,35 @@ function WhyBento() {
           </Unveil>
         </div>
 
-        {/* Equal rows on desktop; below that each card hugs its content (cards side by side still match) */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:auto-rows-fr lg:grid-cols-6">
+        {/* Bento: two wide tiles (the first one dark), then three, then one full-width band. Tiles in a row
+            share its height; rows size to their content. */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-5">
           {features.map((feature, index) => (
             <Unveil key={feature.title} effect="scale" delay={index * 70} className={feature.span}>
               <article
-                className={`group/tile relative flex h-full flex-col overflow-hidden rounded-[2rem] p-5 transition-shadow duration-300 md:p-6 lg:min-h-[220px] ${feature.look}`}
+                className={`group/tile relative flex h-full flex-col rounded-[1.75rem] p-6 transition-[translate,box-shadow] duration-300 md:p-8 lg:hover:-translate-y-1 lg:hover:shadow-paper motion-reduce:transition-none ${
+                  feature.wide ? 'lg:flex-row lg:items-center lg:gap-8 lg:py-7' : ''
+                } ${feature.look}`}
               >
-                <span className="relative grid size-10 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:rotate-[18deg] motion-reduce:transition-none">
-                  <Icon path={feature.icon} className="size-5" />
+                <span
+                  className={`grid size-12 shrink-0 place-items-center rounded-2xl transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none ${
+                    feature.dark ? 'bg-coral-500 text-fern-950' : 'bg-fern-900 text-cream-50'
+                  }`}
+                >
+                  <Icon path={feature.icon} className="size-6" />
                 </span>
-                <h3 className="relative mt-4 text-h4 font-medium leading-[1.2] text-balance text-fern-950">
+                <h3
+                  className={`mt-6 text-h4 font-medium text-balance ${feature.dark ? 'text-cream-50' : 'text-fern-950'} ${
+                    feature.wide ? 'lg:mt-0 lg:w-64 lg:shrink-0' : ''
+                  }`}
+                >
                   {feature.title}
                 </h3>
-                <p className="relative mt-3 max-w-sm text-small leading-normal text-bark-600">
+                <p
+                  className={`mt-3 max-w-md leading-relaxed ${feature.dark ? 'text-fern-100' : 'text-bark-600'} ${
+                    feature.wide ? 'lg:mt-0 lg:max-w-none' : ''
+                  }`}
+                >
                   {feature.description}
                 </p>
               </article>
@@ -486,7 +544,7 @@ function CourseCarousel() {
   // The Courses page explains a failed load, so Home just leaves this section out.
   if (status === 'error' || (status === 'ready' && featured.length === 0)) return null
 
-  const slideClass = 'w-[86%] shrink-0 snap-start sm:w-[58%] lg:w-[calc((100%-3rem)/3)]'
+  const slideClass = 'w-[86%] shrink-0 snap-start sm:w-[58%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]'
 
   return (
     <section aria-labelledby="courses-heading" className="rounded-t-[3rem] bg-cream-100 py-20 md:rounded-t-[5rem] md:py-28">
@@ -547,38 +605,64 @@ function PathwayTimeline() {
           </SectionTitle>
         </Unveil>
 
-        <div className="relative mx-auto mt-14 max-w-5xl lg:mt-20">
-          <Unveil className="absolute bottom-0 left-6 top-0 lg:left-1/2">
-            <div aria-hidden="true" className="h-full w-0 -translate-x-1/2 border-l-[3px] border-dashed border-fern-300" />
-          </Unveil>
+        {/* One journey in four steps. Phones: a vertical stepper (marker column + card, joined by a line).
+            Tablet: two columns of equal-height cards. Desktop: one row, the markers strung on a single line.
+            The cards deepen from light to the brand's dark fern, so the eye travels toward the certificate. */}
+        <div className="relative mt-12 lg:mt-16">
+        {/* Desktop connector: from the first marker's centre to the last one's, behind the markers. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-[12.5%] top-7 hidden border-t-2 border-dashed border-fern-300 lg:block" />
 
-          <ol className="relative space-y-10 lg:space-y-16">
-            {pathwaySteps.map((step, index) => {
-              const cardOnLeft = index % 2 === 0
+        <ol className="grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-4 lg:gap-5">
+          {pathwaySteps.map((step, index) => {
+            const look = pathwayLooks[index]
+            const last = index === pathwaySteps.length - 1
 
-              return (
-                <li key={step.num} className="relative pl-16 lg:grid lg:grid-cols-2 lg:gap-28 lg:pl-0">
+            return (
+              <li key={step.num} className="relative">
+                {!last && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-6 top-6 z-10 grid size-12 -translate-x-1/2 place-items-center rounded-full bg-coral-500 font-headline text-h5 font-semibold text-fern-950 ring-8 ring-cream-100 lg:left-1/2 lg:top-8 lg:size-14"
-                  >
-                    {step.num}
-                  </span>
+                    className="absolute -bottom-5 left-7 top-14 border-l-2 border-dashed border-fern-300 md:hidden"
+                  />
+                )}
 
-                  <Unveil effect={cardOnLeft ? 'left' : 'right'} className={cardOnLeft ? '' : 'lg:col-start-2'}>
-                    <div className="rounded-[2rem] bg-white p-7 lg:p-9">
-                      <p className="flex items-center gap-2 text-small font-bold text-coral-700">
+                <Unveil effect="scale" delay={index * 110} className="h-full">
+                  <div className="group/step grid h-full grid-cols-[3.5rem_1fr] gap-4 md:flex md:flex-col md:gap-5 lg:items-center">
+                    <span
+                      aria-hidden="true"
+                      className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-full ring-8 ring-cream-100 transition-transform duration-500 group-hover/step:-rotate-12 motion-reduce:transition-none md:hidden lg:grid ${look.marker}`}
+                    >
+                      <Icon path={step.icon} className="size-6" />
+                    </span>
+
+                    <article
+                      className={`flex flex-1 flex-col rounded-[1.75rem] border p-6 shadow-[0_1px_2px_rgb(5_40_31/0.05),0_16px_36px_-24px_rgb(5_40_31/0.35)] transition-[translate,box-shadow] duration-300 motion-reduce:transition-none md:p-7 lg:self-stretch lg:group-hover/step:-translate-y-1 lg:group-hover/step:shadow-paper ${look.card}`}
+                    >
+                      {/* Tablet only: two columns leave no room for a connecting line, so the icon moves into the card. */}
+                      <span
+                        aria-hidden="true"
+                        className={`mb-6 hidden size-11 place-items-center rounded-xl md:grid lg:hidden ${look.marker}`}
+                      >
                         <Icon path={step.icon} className="size-5" />
-                        Step {index + 1} · {step.badge}
-                      </p>
-                      <h3 className="mt-4 text-h4 font-medium text-fern-950">{step.title}</h3>
-                      <p className="mt-3 leading-relaxed text-bark-600">{step.description}</p>
-                    </div>
-                  </Unveil>
-                </li>
-              )
-            })}
-          </ol>
+                      </span>
+                      <div className="flex items-start justify-between gap-4">
+                        <span aria-hidden="true" className={`font-headline text-h2 font-medium leading-none ${look.number}`}>
+                          {step.num}
+                        </span>
+                        <p className={`pt-1.5 text-caption font-bold uppercase tracking-[0.16em] ${look.label}`}>
+                          <span className="sr-only">Step {index + 1}: </span>
+                          {step.badge}
+                        </p>
+                      </div>
+                      <h3 className={`mt-8 text-h4 font-medium ${look.title}`}>{step.title}</h3>
+                      <p className={`mt-3 leading-relaxed ${look.body}`}>{step.description}</p>
+                    </article>
+                  </div>
+                </Unveil>
+              </li>
+            )
+          })}
+        </ol>
         </div>
       </div>
     </section>
@@ -664,13 +748,15 @@ function CredentialsStrip() {
           {accreditationDetails.map((detail, index) => (
             <li key={detail.name}>
               <Unveil effect={index === 0 ? 'left' : 'right'} className="h-full">
-                <div className="h-full rounded-[2rem] bg-white p-7">
+                <div className="flex h-full flex-col rounded-[1.75rem] border border-lilac-300/70 bg-white p-7 md:p-8">
                   <h3 className="flex items-center gap-2.5 text-h4 font-medium text-fern-950">
                     <Icon path={shieldCheckPath} className="size-6 shrink-0 text-coral-700" strokeWidth={2} />
                     {detail.name}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-bark-600">{detail.body}</p>
-                  <p className="mt-4 text-small font-bold text-fern-800">{detail.meta}</p>
+                  <p className="mt-3 flex-1 leading-relaxed text-bark-600">{detail.body}</p>
+                  <p className="mt-5 self-start rounded-full bg-fern-50 px-3.5 py-1.5 text-small font-bold text-fern-800">
+                    {detail.meta}
+                  </p>
                 </div>
               </Unveil>
             </li>
@@ -691,7 +777,7 @@ function FacultyPortraits() {
         </SectionTitle>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {oncologyDoctors.map((doctor, index) => (
-            <li key={doctor.name} className={index % 2 === 1 ? 'sm:mt-8' : ''}>
+            <li key={doctor.name}>
               <Unveil className="h-full">
                 <DoctorCard doctor={doctor} tone={index} headingLevel="h3" />
               </Unveil>
@@ -705,15 +791,16 @@ function FacultyPortraits() {
 
 function HospitalStrip() {
   return (
-    <section aria-labelledby="hospitals-heading" className="bg-cream-100 py-14">
+    <section aria-labelledby="hospitals-heading" className="bg-cream-100 py-16 md:py-20">
       <h2 id="hospitals-heading" className="text-center text-h3 font-medium text-fern-950">
         Our Hospital Network
       </h2>
-      <div className="mt-8">
+      {/* Edges fade out, so the strip reads as continuing past the screen rather than being cut off. */}
+      <div className="mt-10 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <LoopStrip
           items={hospitals}
           renderChip={(hospital) => (
-            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-6 font-headline text-h5 font-medium text-fern-900">
+            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 font-headline text-h5 font-medium text-fern-900">
               <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-fern-100 font-bold">
                 {hospital[0]}
               </span>
@@ -768,7 +855,9 @@ function QuoteSlider() {
             Testimonial {active + 1} of {total}, by {current.name}
           </p>
 
-          <div className="mt-10 grid gap-3 md:mt-12 md:grid-cols-[3rem_1fr] md:gap-6">
+          {/* The quote, its author and the dots sit on one quiet white card. */}
+          <div className="mt-10 rounded-[1.75rem] border border-fern-100 bg-white p-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] sm:p-10 md:mt-12 md:p-12">
+          <div className="grid gap-3 md:grid-cols-[3rem_1fr] md:gap-6">
             {/* The glyph only fills ~40% of its em box, so display size reads as an accent about 1.5× the quote's cap height. */}
             <span
               aria-hidden="true"
@@ -814,7 +903,7 @@ function QuoteSlider() {
 
           {/* Indented to line up with the quote text (3rem mark column + 1.5rem gap); -ml-3 offsets the first
               dot's tap-target padding so the dot itself sits on that line. */}
-          <div className="mt-10 flex items-center justify-between gap-4 md:pl-[4.5rem]">
+          <div className="mt-8 flex items-center justify-between gap-4 border-t border-fern-100 pt-5 md:pl-[4.5rem]">
             <ul aria-label="Choose a testimonial" className="-ml-3 flex">
               {testimonials.map((testimonial, index) => (
                 <li key={testimonial.name}>
@@ -839,6 +928,7 @@ function QuoteSlider() {
               {pad(active + 1)} / {pad(total)}
             </p>
           </div>
+          </div>
         </div>
       </div>
     </section>
@@ -854,7 +944,10 @@ function FaqPanel() {
             Frequently Asked Questions
           </SectionTitle>
         </div>
-        <FaqSection faqs={oncologyFaqs} />
+        {/* FaqSection drops its own top and bottom rules inside this frame. */}
+        <div className="rounded-[1.75rem] border border-cream-200 bg-white px-6 sm:px-10 [&>div]:max-w-none [&>div]:border-y-0">
+          <FaqSection faqs={oncologyFaqs} />
+        </div>
       </div>
     </section>
   )
@@ -874,7 +967,8 @@ function ClosingCard() {
             <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-cream-50">
               Compare courses, or send us your question and we will help you find the right fit.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {/* Equal-width buttons: full width (capped) when stacked on phones, side by side from 640px. */}
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row [&>a]:w-full [&>a]:max-w-xs sm:[&>a]:w-56">
               <PillLink to="/courses">Explore Courses</PillLink>
               <PillLink to="/contact" variant="pill-line-light">
                 Contact Us
