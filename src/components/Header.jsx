@@ -126,7 +126,7 @@ export default function Header() {
             <span>
               {/* The name needs xl width next to the logo; without a logo it always shows. */}
               <span
-                className={`${logoFailed ? 'block' : 'hidden xl:block'} whitespace-nowrap font-display text-h5 font-bold leading-tight transition-colors duration-300 ${textColor}`}
+                className={`${logoFailed ? 'block' : 'hidden xl:block'} whitespace-nowrap font-display text-h6 font-bold leading-tight transition-colors duration-300 ${textColor}`}
               >
                 {site.name}
               </span>
