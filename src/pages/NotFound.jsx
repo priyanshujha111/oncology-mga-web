@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Accent, Kicker, PillLink } from '../components/FernKit.jsx'
 import Seo from '../components/Seo.jsx'
 
+// Same hero as the other fern pages (Sitemap, Contact): cream band, kicker, h1 on the shared scale.
 export default function NotFound() {
   return (
     <>
@@ -10,19 +11,23 @@ export default function NotFound() {
         noindex
       />
 
-      <section className="page-gutter py-20 md:py-28">
-        <p className="font-display text-6xl font-semibold text-accent-700">404</p>
-        <h1 className="mt-4 text-4xl font-semibold text-primary-900 sm:text-5xl">Page not found</h1>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-600">
-          The page you are looking for may have moved or may no longer exist.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link to="/" className="btn-primary">
-            Go to Home
-          </Link>
-          <Link to="/courses" className="btn-secondary">
-            Browse Courses
-          </Link>
+      <section className="rounded-b-[3rem] bg-cream-200 py-16 md:rounded-b-[5rem] md:py-24">
+        <div className="fern-frame">
+          <div className="motion-safe:animate-wipe-in">
+            <Kicker>404</Kicker>
+          </div>
+          <h1 className="mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+            Page <Accent>not found</Accent>
+          </h1>
+          <p className="mt-6 max-w-xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
+            The page you are looking for may have moved or may no longer exist.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <PillLink to="/">Go to Home</PillLink>
+            <PillLink to="/courses" variant="pill-line">
+              Browse Courses
+            </PillLink>
+          </div>
         </div>
       </section>
     </>

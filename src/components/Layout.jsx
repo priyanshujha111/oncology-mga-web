@@ -5,12 +5,13 @@ import Breadcrumbs from './Breadcrumbs.jsx'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
-// Routes that use the fern brand. Add a path here as each page is redesigned.
-const FERN_ROUTES = new Set(['/', '/about', '/contact', '/courses', '/doctor', '/privacy-policy', '/refund', '/sitemap', '/terms'])
+// Every page uses the fern brand except the course detail pages, which are not redesigned yet.
+// Listing the exceptions (not the fern pages) means the 404 page, which can be at any path, is fern too.
+const CLASSIC_PREFIXES = ['/courses/']
 
 export default function Layout() {
   const { pathname } = useLocation()
-  const isFern = FERN_ROUTES.has(pathname)
+  const isFern = !CLASSIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
 
   // A link to a section (#cookies) is left to the page, which scrolls to that section.
   useEffect(() => {

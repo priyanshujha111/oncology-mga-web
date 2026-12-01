@@ -28,6 +28,8 @@ export default function App() {
         <Route path="programs" element={<Navigate to="/courses" replace />} />
         <Route path="programs/:slug" element={<ProgramRedirect />} />
         <Route path="doctor" element={<Doctor />} />
+        {/* The plural is an easy guess; send it to the real page instead of the 404. */}
+        <Route path="doctors" element={<Navigate to="/doctor" replace />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
