@@ -518,7 +518,7 @@ function CourseCarousel() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Unveil effect="left">
             <SectionTitle id="courses-heading" kicker="Start here">
-              Featured Oncology Courses
+              Featured Oncology <Accent>Courses</Accent>
             </SectionTitle>
           </Unveil>
           {status === 'ready' && (
