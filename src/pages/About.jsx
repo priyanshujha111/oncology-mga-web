@@ -367,10 +367,8 @@ function BigNumbers() {
                   index === 2 ? 'lg:border-r' : ''
                 }`}
               >
-                <dd className="font-headline text-display font-medium leading-none text-fern-900">
-                  {stat.value}
-                </dd>
-                <dt className="mt-4 inline-flex items-center gap-2 text-small font-medium text-bark-600 md:text-body">
+                <dd className="font-headline text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
+                <dt className="mt-3 inline-flex items-center gap-2 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small">
                   <Icon path={stat.icon} className="hidden size-5 shrink-0 text-coral-700 sm:block" />
                   {stat.label}
                 </dt>

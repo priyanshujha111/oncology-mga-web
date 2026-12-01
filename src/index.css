@@ -74,7 +74,7 @@
   --text-input--line-height: 1.5;
 
   /* Decorative, never headings */
-  --text-stat: clamp(1.875rem, 1.596rem + 1.143vw, 2.625rem); /* 30 → 42px: counters, never above h2 */
+  --text-stat: clamp(1.5rem, 1.268rem + 0.952vw, 2.125rem); /* 24 → 34px: counters, a clear step below h2 */
   --text-stat--line-height: 1;
 
   --shadow-card: 0 1px 3px rgb(11 58 68 / 0.08), 0 8px 24px rgb(11 58 68 / 0.06);

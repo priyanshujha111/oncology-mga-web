@@ -383,7 +383,7 @@ function NumbersBand() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col-reverse items-center justify-end gap-3 border-cream-50/15 px-3 py-10 text-center odd:border-r nth-[-n+2]:border-b md:py-16 lg:border-r lg:nth-[-n+2]:border-b-0 lg:last:border-r-0"
+              className="flex flex-col-reverse items-center justify-end gap-2 border-cream-50/15 px-3 py-8 text-center odd:border-r nth-[-n+2]:border-b md:py-12 lg:border-r lg:nth-[-n+2]:border-b-0 lg:last:border-r-0"
             >
               <dt className="text-caption font-bold uppercase tracking-[0.16em] text-fern-100 sm:text-small">
                 {stat.label}
