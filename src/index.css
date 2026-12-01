@@ -73,8 +73,6 @@
   /* Decorative, never headings */
   --text-stat: clamp(2.25rem, 1.917rem + 1.481vw, 3.25rem); /* 36 → 52px: counters, never above h2 */
   --text-stat--line-height: 1;
-  --text-quote: clamp(5.5rem, 5rem + 2.222vw, 7rem); /* 88 → 112px: the opening quotation mark */
-  --text-quote--line-height: 0.8;
 
   --shadow-card: 0 1px 3px rgb(11 58 68 / 0.08), 0 8px 24px rgb(11 58 68 / 0.06);
   --shadow-glow: 0 10px 30px rgb(224 148 58 / 0.25);
@@ -121,7 +119,6 @@
   --animate-morph: morph 14s ease-in-out infinite;
   --animate-drift: drift 70s linear infinite;
   --animate-quote-in: quote-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-testimonial-in: testimonial-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   --animate-sheet-up: sheet-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
 
@@ -172,13 +169,6 @@
     from {
       opacity: 0;
       transform: translateX(32px);
-    }
-  }
-
-  @keyframes testimonial-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
     }
   }
 

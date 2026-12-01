@@ -191,8 +191,8 @@ const accreditationDetails = [
 // TODO: confirm these hospitals are partners for the oncology programs.
 const hospitals = ['Medanta', 'Fortis', 'Manipal Hospitals', 'Jeeban Suraksha Hospital', 'Max Hospital']
 
-// DRAFT COPY — each quote is pending approval from the named doctor. Do not publish
-// until every doctor has confirmed their wording.
+// DRAFT COPY: text supplied by the academy, pending approval from each named doctor before
+// publishing. Names are spelled exactly as provided.
 // `qualification` is shown under the name only when filled in. Add it only once verified
 // (e.g. 'MBBS, MD (Radiation Oncology)'); leave it '' otherwise.
 const testimonials = [
@@ -200,31 +200,31 @@ const testimonials = [
     name: 'Dr. Rikesh Raj',
     qualification: '',
     quote:
-      'The case-based discussions helped me connect staging, imaging and treatment planning in a way I could apply on my very next ward round.',
+      'The oncology programme has been a valuable learning experience for me. I really appreciated the structured approach to the course, as it made complex topics easier to understand and follow. The study materials were informative, and the modules covered several important areas of oncology in a well-organised manner. I particularly liked how the programme encouraged me to revisit key concepts and develop a broader understanding of cancer care. Overall, it has been a positive addition to my professional learning journey.',
   },
   {
     name: 'Dr. Sumitra',
     qualification: '',
     quote:
-      'The modules on chemotherapy protocols and toxicity management were clear and practical. I now feel more confident counselling patients before they begin treatment.',
+      'My experience with the programme has been very positive. The course content was presented in a clear and organised manner, making it easier to understand different aspects of oncology. I found the learning resources useful, especially when revisiting important concepts and exploring topics in greater detail. The structured modules also made it convenient to continue learning alongside my professional responsibilities. I appreciate the effort put into developing an educational programme that supports doctors in expanding their medical knowledge and understanding of oncology.',
   },
   {
     name: 'Dr. Rina',
     qualification: '',
     quote:
-      'As a working doctor, I valued the flexible structure. I could study around my clinical duties and still keep pace with every module.',
+      'What I enjoyed most about this programme was the way different oncology topics were explained in a simple and structured format. The course provided an opportunity to explore important subjects related to cancer diagnosis, treatment approaches, and patient care. I also appreciated having organised study material that I could refer to during my learning journey. The overall learning experience was engaging and informative, and I feel it helped me strengthen my understanding of several important areas within oncology.',
   },
   {
     name: 'Dr. Suman Shekahr',
     qualification: '',
     quote:
-      'Seeing how tumour boards weigh surgery, radiotherapy and systemic therapy changed the way I approach complex oncology cases.',
+      'The programme offered a well-structured learning experience and covered several important topics related to modern oncology. I particularly appreciated the detailed study material and the organised presentation of different modules. Understanding complex subjects becomes easier when information is explained step by step, and I found this approach helpful throughout the course. It was also convenient to access the learning resources and study at a manageable pace. Overall, I found the programme informative, engaging, and worthwhile for my continued medical education.',
   },
   {
     name: 'Dr. Ramish Thakur',
     qualification: '',
     quote:
-      'The sessions on palliative care and symptom control were thoughtful and patient-centred. They gave me a clearer framework for difficult conversations.',
+      'I had a positive learning experience with this oncology programme. The course introduced several important concepts and provided a structured way to explore different aspects of cancer care. I found the educational material informative and appreciated how the topics were organised into manageable modules. It gave me an opportunity to revisit existing knowledge while learning more about important developments and approaches in oncology. The flexibility of the learning format was another useful aspect, making it easier to balance professional commitments with continued medical education.',
   },
 ]
 
@@ -730,78 +730,105 @@ function QuoteSlider() {
   const [active, setActive] = useState(0)
   const total = testimonials.length
   const current = testimonials[active]
+  const showPrevious = () => setActive((active - 1 + total) % total)
+  const showNext = () => setActive((active + 1) % total)
+
+  // Left/Right arrow keys move the carousel while focus is on any of its controls.
+  const onKeyDown = (event) => {
+    if (event.key === 'ArrowLeft') showPrevious()
+    else if (event.key === 'ArrowRight') showNext()
+    else return
+    event.preventDefault()
+  }
 
   const pad = (n) => String(n).padStart(2, '0')
 
   return (
     <section aria-labelledby="testimonials-heading" className="bg-fern-50 py-20 md:py-28">
       <div className="fern-frame">
-        <div className="mx-auto max-w-4xl">
+        <div
+          role="group"
+          aria-roledescription="carousel"
+          aria-labelledby="testimonials-heading"
+          onKeyDown={onKeyDown}
+          className="mx-auto max-w-4xl"
+        >
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-fern-100 pb-8">
             <h2 id="testimonials-heading" className="text-h2 font-medium text-fern-950">
               What Doctors Say
             </h2>
             <div className="flex gap-3">
-              <RailArrow
-                label="Previous testimonial"
-                path={backArrowPath}
-                onClick={() => setActive((active - 1 + total) % total)}
-              />
-              <RailArrow
-                label="Next testimonial"
-                path={arrowPath}
-                onClick={() => setActive((active + 1) % total)}
-              />
+              <RailArrow label="Previous testimonial" path={backArrowPath} onClick={showPrevious} />
+              <RailArrow label="Next testimonial" path={arrowPath} onClick={showNext} />
             </div>
           </div>
 
-          <div
-            aria-live="polite"
-            className="relative mt-10 min-h-[22rem] sm:min-h-[19rem] md:mt-14 md:min-h-[18rem]"
-          >
-            <figure
-              key={current.name}
-              className="grid gap-5 motion-safe:animate-testimonial-in md:grid-cols-[4.5rem_1fr] md:gap-8"
+          {/* Screen readers hear which testimonial is now showing; the slides themselves stay quiet. */}
+          <p aria-live="polite" className="sr-only">
+            Testimonial {active + 1} of {total}, by {current.name}
+          </p>
+
+          <div className="mt-10 grid gap-3 md:mt-12 md:grid-cols-[3rem_1fr] md:gap-6">
+            {/* The glyph only fills ~40% of its em box, so display size reads as an accent about 1.5× the quote's cap height. */}
+            <span
+              aria-hidden="true"
+              className="block h-10 select-none font-headline text-display leading-[0.8] text-coral-500 md:h-auto"
             >
-              <span
-                aria-hidden="true"
-                className="block h-12 select-none font-headline text-quote leading-[0.85] text-coral-500 md:h-auto md:leading-[0.8]"
-              >
-                “
-              </span>
-              <div>
-                <blockquote className="max-w-3xl font-headline text-h3 font-normal leading-[1.5] text-pretty text-fern-950">
-                  {current.quote}
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-4">
-                  <span aria-hidden="true" className="h-px w-10 bg-coral-500" />
-                  <span>
-                    <span className="block text-h6 font-bold tracking-wide text-fern-900">
-                      {current.name}
-                    </span>
-                    {current.qualification && (
-                      <span className="mt-0.5 block text-small font-medium text-fern-700">{current.qualification}</span>
-                    )}
-                  </span>
-                </figcaption>
-              </div>
-            </figure>
+              “
+            </span>
+    
+            {/* All five slides share one grid cell, so the block is always as tall as the longest quote at the
+                current width: switching never moves the dots or the section below, whatever the quote lengths. */}
+            <div className="grid">
+              {testimonials.map((testimonial, index) => {
+                const shown = index === active
+
+                return (
+                  <figure
+                    key={testimonial.name}
+                    aria-hidden={!shown}
+                    inert={!shown}
+                    className={`[grid-area:1/1] transition-[opacity,translate,visibility] duration-500 ease-out motion-reduce:transition-none ${
+                      shown ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0'
+                    }`}
+                  >
+                    <blockquote className="max-w-3xl font-headline text-lead font-normal leading-[1.75] text-pretty text-fern-950">
+                      <p>{testimonial.quote}</p>
+                    </blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3">
+                      <span aria-hidden="true" className="h-px w-8 shrink-0 bg-coral-500" />
+                      <span>
+                        <span className="block text-h6 font-bold text-fern-900">{testimonial.name}</span>
+                        {testimonial.qualification && (
+                          <span className="mt-0.5 block text-small font-medium text-fern-700">
+                            {testimonial.qualification}
+                          </span>
+                        )}
+                      </span>
+                    </figcaption>
+                  </figure>
+                )
+              })}
+            </div>
           </div>
 
-          <div className="mt-8 flex items-center justify-between gap-4 md:pl-[6.5rem]">
-            <ul className="flex gap-1">
+          {/* Indented to line up with the quote text (3rem mark column + 1.5rem gap); -ml-3 offsets the first
+              dot's tap-target padding so the dot itself sits on that line. */}
+          <div className="mt-10 flex items-center justify-between gap-4 md:pl-[4.5rem]">
+            <ul aria-label="Choose a testimonial" className="-ml-3 flex">
               {testimonials.map((testimonial, index) => (
                 <li key={testimonial.name}>
                   <button
                     type="button"
                     onClick={() => setActive(index)}
-                    aria-label={`Show testimonial ${index + 1} of ${total}`}
+                    aria-label={`Testimonial ${index + 1} of ${total}: ${testimonial.name}`}
                     aria-current={index === active || undefined}
                     className="group/dot grid size-8 place-items-center"
                   >
+                    {/* Every dot is the same 8px circle in a 32px tap target, so spacing is even; colour marks the active one. */}
                     <span
-                      className={`block h-2.5 rounded-full transition-all duration-300 ${
-                        index === active ? 'w-7 bg-fern-900' : 'w-2.5 bg-fern-300 group-hover/dot:bg-fern-600'
+                      className={`block size-2 rounded-full transition-colors duration-300 ${
+                        index === active ? 'bg-fern-900' : 'bg-fern-300 group-hover/dot:bg-fern-600'
                       }`}
                     />
                   </button>
