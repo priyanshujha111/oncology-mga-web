@@ -20,7 +20,8 @@ const peoplePath =
   'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1 M9.5 10a3 3 0 100-6 3 3 0 000 6z M21 19v-1a4 4 0 00-3-3.87 M16 4.13a3 3 0 010 5.74'
 const shieldCheckPath = 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z M9 12l2 2 4-4'
 
-const headingClass = 'font-headline text-xl font-normal italic text-coral-300'
+// Column labels, not headings: a page-level <h2> here would outrank the page's own section titles.
+const labelClass = 'font-headline text-h5 font-normal italic text-coral-300'
 const legalLinkClass =
   'inline-block py-1 underline decoration-transparent underline-offset-4 transition-colors duration-300 hover:text-cream-50 hover:decoration-coral-500'
 
@@ -41,7 +42,7 @@ function ContactRow({ icon, label, href, children }) {
           <Icon path={icon} className="size-5" />
         </span>
         <span className="min-w-0">
-          <span className="block text-xs text-fern-100">{label}</span>
+          <span className="block text-caption text-fern-100">{label}</span>
           <span className="block font-bold text-cream-50 [overflow-wrap:anywhere] group-hover/contact:text-coral-300">
             {children}
           </span>
@@ -71,7 +72,7 @@ export default function Footer() {
             {logoFailed ? (
               <span
                 aria-hidden="true"
-                className="grid size-12 place-items-center rounded-full bg-coral-500 text-sm font-bold text-fern-950"
+                className="grid size-12 place-items-center rounded-full bg-coral-500 text-small font-bold text-fern-950"
               >
                 {site.shortName}
               </span>
@@ -87,8 +88,8 @@ export default function Footer() {
               />
             )}
             <span>
-              <span className="block font-headline text-2xl font-medium leading-tight">{site.name}</span>
-              <span className="block font-headline text-base italic leading-tight text-coral-300">{site.specialty}</span>
+              <span className="block font-headline text-h4 font-medium leading-tight">{site.name}</span>
+              <span className="block font-headline text-body italic leading-tight text-coral-300">{site.specialty}</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm leading-relaxed">
@@ -96,7 +97,7 @@ export default function Footer() {
             knowledge alongside clinical work.
           </p>
 
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-cream-50 px-4 py-2 text-sm font-bold text-fern-900">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-cream-50 px-4 py-2 text-small font-bold text-fern-900">
             <Icon path={shieldCheckPath} className="size-4 shrink-0" strokeWidth={2} />
             CPD &amp; ACTD Accredited
           </p>
@@ -122,7 +123,7 @@ export default function Footer() {
 
         {linkGroups.map((group) => (
           <nav key={group.heading} aria-label={group.heading}>
-            <h2 className={headingClass}>{group.heading}</h2>
+            <p className={labelClass}>{group.heading}</p>
             <ul className="mt-4 grid gap-2.5">
               {group.links.map((link) => (
                 <li key={link.label}>
@@ -145,8 +146,10 @@ export default function Footer() {
         ))}
 
         <div className="sm:col-span-2 lg:col-span-1">
-          <h2 className={headingClass}>Contact us</h2>
-          <ul className="mt-4 grid gap-3">
+          <p id="footer-contact-label" className={labelClass}>
+            Contact us
+          </p>
+          <ul aria-labelledby="footer-contact-label" className="mt-4 grid gap-3">
             <ContactRow icon={peoplePath} label="Talk to Counsellor" href={telHref(site.counsellorPhone)}>
               {site.counsellorPhone}
             </ContactRow>
@@ -164,13 +167,13 @@ export default function Footer() {
       </div>
 
       <div className="fern-frame border-t border-cream-50/10 py-5">
-        <p role="note" className="text-xs leading-relaxed text-fern-100/80">
+        <p role="note" className="text-caption leading-relaxed text-fern-100/80">
           <strong className="font-bold text-coral-300">{DISCLAIMER_LABEL}</strong> {DISCLAIMER_BODY}
         </p>
       </div>
 
       <div className="relative bg-fern-950">
-        <div className="fern-frame flex flex-col items-center gap-2 py-4 text-center text-sm lg:flex-row lg:justify-between lg:text-left">
+        <div className="fern-frame flex flex-col items-center gap-2 py-4 text-center text-small lg:flex-row lg:justify-between lg:text-left">
           <p>
             © {YEAR} {site.name}. All rights reserved.
           </p>

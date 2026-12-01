@@ -300,8 +300,11 @@ function StoryIntro() {
         </Unveil>
 
         <div className="mx-auto mt-16 max-w-5xl md:mt-20">
-          <h2 className="text-center font-headline text-h5 font-normal italic text-coral-700">What we offer</h2>
-          <ul className="mt-6 grid gap-4 lg:grid-cols-3">
+          {/* A kicker-style label for the list below, not a section title, so it is not an <h2>. */}
+          <p id="offer-label" className="text-center font-headline text-h5 font-normal italic text-coral-700">
+            What we offer
+          </p>
+          <ul aria-labelledby="offer-label" className="mt-6 grid gap-4 lg:grid-cols-3">
             {offerings.map((item, index) => (
               <li key={item.title}>
                 <Unveil effect="scale" delay={index * 90} className="h-full">
