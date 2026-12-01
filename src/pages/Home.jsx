@@ -191,24 +191,40 @@ const accreditationDetails = [
 // TODO: confirm these hospitals are partners for the oncology programs.
 const hospitals = ['Medanta', 'Fortis', 'Manipal Hospitals', 'Jeeban Suraksha Hospital', 'Max Hospital']
 
-// TODO: replace with real, consented reviews (name, role, hospital, text).
-// The names and "Sample review:" quotes are invented text for layout only.
+// DRAFT COPY — each quote is pending approval from the named doctor. Do not publish
+// until every doctor has confirmed their wording.
+// `qualification` is shown under the name only when filled in. Add it only once verified
+// (e.g. 'MBBS, MD (Radiation Oncology)'); leave it '' otherwise.
 const testimonials = [
   {
-    name: 'Sample Learner 1',
-    quote: 'Sample review: The case discussions were well structured and easy to follow alongside my hospital duties.',
+    name: 'Dr. Rikesh Raj',
+    qualification: '',
+    quote:
+      'The case-based discussions helped me connect staging, imaging and treatment planning in a way I could apply on my very next ward round.',
   },
   {
-    name: 'Sample Learner 2',
-    quote: 'Sample review: The staging modules helped me revise concepts, and the material was organised module by module.',
+    name: 'Dr. Sumitra',
+    qualification: '',
+    quote:
+      'The modules on chemotherapy protocols and toxicity management were clear and practical. I now feel more confident counselling patients before they begin treatment.',
   },
   {
-    name: 'Sample Learner 3',
-    quote: 'Sample review: The program was designed for working doctors, which made planning my study time simple.',
+    name: 'Dr. Rina',
+    qualification: '',
+    quote:
+      'As a working doctor, I valued the flexible structure. I could study around my clinical duties and still keep pace with every module.',
   },
   {
-    name: 'Sample Learner 4',
-    quote: 'Sample review: The sessions on treatment intent and common toxicities were explained in a clear order.',
+    name: 'Dr. Suman Shekahr',
+    qualification: '',
+    quote:
+      'Seeing how tumour boards weigh surgery, radiotherapy and systemic therapy changed the way I approach complex oncology cases.',
+  },
+  {
+    name: 'Dr. Ramish Thakur',
+    qualification: '',
+    quote:
+      'The sessions on palliative care and symptom control were thoughtful and patient-centred. They gave me a clearer framework for difficult conversations.',
   },
 ]
 
@@ -715,51 +731,87 @@ function QuoteSlider() {
   const total = testimonials.length
   const current = testimonials[active]
 
+  const pad = (n) => String(n).padStart(2, '0')
+
   return (
     <section aria-labelledby="testimonials-heading" className="bg-fern-50 py-20 md:py-28">
       <div className="fern-frame">
         <div className="mx-auto max-w-4xl">
-          <div className="flex flex-wrap items-center justify-between gap-5">
-            <h2 id="testimonials-heading" className="text-3xl font-medium text-fern-950 md:text-4xl">
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-fern-100 pb-8">
+            <h2 id="testimonials-heading" className="text-3xl font-medium text-fern-950 md:text-5xl">
               What Doctors Say
             </h2>
             <div className="flex gap-3">
-              <RailArrow label="Previous review" path={backArrowPath} onClick={() => setActive((active - 1 + total) % total)} />
-              <RailArrow label="Next review" path={arrowPath} onClick={() => setActive((active + 1) % total)} />
+              <RailArrow
+                label="Previous testimonial"
+                path={backArrowPath}
+                onClick={() => setActive((active - 1 + total) % total)}
+              />
+              <RailArrow
+                label="Next testimonial"
+                path={arrowPath}
+                onClick={() => setActive((active + 1) % total)}
+              />
             </div>
           </div>
 
-          <div aria-live="polite" className="mt-10 min-h-[17rem] md:min-h-[15rem]">
-            <figure key={current.name} className="motion-safe:animate-quote-in">
-              <span aria-hidden="true" className="block font-headline text-8xl leading-[0.7] text-coral-500">
+          <div
+            aria-live="polite"
+            className="relative mt-10 min-h-[22rem] sm:min-h-[19rem] md:mt-14 md:min-h-[18rem]"
+          >
+            <figure
+              key={current.name}
+              className="grid gap-5 motion-safe:animate-testimonial-in md:grid-cols-[4.5rem_1fr] md:gap-8"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-12 select-none font-headline text-[5.5rem] leading-[0.85] text-coral-500 md:h-auto md:text-[7rem] md:leading-[0.8]"
+              >
                 “
               </span>
-              <blockquote className="font-headline text-2xl font-normal leading-snug text-fern-950 md:text-4xl">
-                {current.quote}
-              </blockquote>
-              <figcaption className="mt-6 font-bold text-fern-800">{current.name}</figcaption>
+              <div>
+                <blockquote className="max-w-3xl font-headline text-xl font-normal leading-[1.55] text-pretty text-fern-950 sm:text-2xl md:text-[1.75rem] md:leading-[1.5]">
+                  {current.quote}
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <span aria-hidden="true" className="h-px w-10 bg-coral-500" />
+                  <span>
+                    <span className="block text-base font-bold tracking-wide text-fern-900 md:text-lg">
+                      {current.name}
+                    </span>
+                    {current.qualification && (
+                      <span className="mt-0.5 block text-sm font-medium text-fern-700">{current.qualification}</span>
+                    )}
+                  </span>
+                </figcaption>
+              </div>
             </figure>
           </div>
 
-          <ul className="mt-8 flex gap-1">
-            {testimonials.map((testimonial, index) => (
-              <li key={testimonial.name}>
-                <button
-                  type="button"
-                  onClick={() => setActive(index)}
-                  aria-label={`Show review ${index + 1} of ${total}`}
-                  aria-current={index === active || undefined}
-                  className="group/dot grid size-8 place-items-center"
-                >
-                  <span
-                    className={`block h-2.5 rounded-full transition-all duration-300 ${
-                      index === active ? 'w-7 bg-fern-900' : 'w-2.5 bg-fern-300 group-hover/dot:bg-fern-600'
-                    }`}
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8 flex items-center justify-between gap-4 md:pl-[6.5rem]">
+            <ul className="flex gap-1">
+              {testimonials.map((testimonial, index) => (
+                <li key={testimonial.name}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-label={`Show testimonial ${index + 1} of ${total}`}
+                    aria-current={index === active || undefined}
+                    className="group/dot grid size-8 place-items-center"
+                  >
+                    <span
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                        index === active ? 'w-7 bg-fern-900' : 'w-2.5 bg-fern-300 group-hover/dot:bg-fern-600'
+                      }`}
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p aria-hidden="true" className="text-sm font-medium tabular-nums tracking-widest text-fern-700">
+              {pad(active + 1)} / {pad(total)}
+            </p>
+          </div>
         </div>
       </div>
     </section>
