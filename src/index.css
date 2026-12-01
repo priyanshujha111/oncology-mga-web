@@ -36,7 +36,10 @@
      1440px screen (last value), so there is no jump at any breakpoint. The middle term is that
      line: intercept + slope·vw, where slope = (max − min) / (90rem − 22.5rem).
      Every hN renders larger than every hN+1 at any width; use the matching token for each level
-     (one step smaller is fine for a compact heading in a card or sidebar).                      */
+     (one step smaller is fine for a compact heading in a card or sidebar).
+     Tailwind's own sizes (text-xs … text-9xl) are switched off below, so these are the only ones
+     that exist; avoid arbitrary text-[…] values and add a token here instead.                  */
+  --text-*: initial;
 
   --text-display: clamp(2.5rem, 1.25rem + 5.556vw, 6.25rem); /* 40 → 100px: home hero, big numerals */
   --text-display--line-height: 1.04;
