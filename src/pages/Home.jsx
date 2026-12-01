@@ -124,7 +124,7 @@ const pathwaySteps = [
   },
 ]
 
-// Visual treatment of each pathway step, in order: light to dark, ending on the brand's fern.
+// Visual treatment of each pathway step, in order: four soft tints of equal weight, none emphasised.
 const pathwayLooks = [
   {
     marker: 'bg-coral-500 text-fern-950',
@@ -151,12 +151,12 @@ const pathwayLooks = [
     body: 'text-bark-600',
   },
   {
-    marker: 'bg-fern-900 text-cream-50',
-    card: 'border-fern-900 bg-fern-900',
-    number: 'text-coral-300',
-    label: 'text-coral-300',
-    title: 'text-cream-50',
-    body: 'text-fern-100',
+    marker: 'bg-fern-300 text-fern-950',
+    card: 'border-fern-300/60 bg-fern-50',
+    number: 'text-fern-700/45',
+    label: 'text-fern-800',
+    title: 'text-fern-950',
+    body: 'text-bark-600',
   },
 ]
 
@@ -573,7 +573,7 @@ function PathwayTimeline() {
 
         {/* One journey in four steps. Phones: a vertical stepper (marker column + card, joined by a line).
             Tablet: two columns of equal-height cards. Desktop: one row, the markers strung on a single line.
-            The cards deepen from light to the brand's dark fern, so the eye travels toward the certificate. */}
+            All four cards carry the same visual weight: one soft tint each. */}
         <div className="relative mt-12 lg:mt-16">
         {/* Desktop connector: from the first marker's centre to the last one's, behind the markers. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-[12.5%] top-7 hidden border-t-2 border-dashed border-fern-300 lg:block" />
