@@ -550,7 +550,7 @@ function CourseCarousel() {
         </ul>
 
         {status === 'ready' && (
-          <div className="mt-10">
+          <div className="mt-10 flex justify-center">
             <PillLink to="/courses" variant="pill-fern">
               View All {courses.length} Courses
             </PillLink>
