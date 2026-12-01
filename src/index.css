@@ -122,6 +122,7 @@
   --animate-morph: morph 14s ease-in-out infinite;
   --animate-drift: drift 70s linear infinite;
   --animate-quote-in: quote-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-letter-in: letter-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-sheet-up: sheet-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
 
@@ -172,6 +173,13 @@
     from {
       opacity: 0;
       transform: translateX(32px);
+    }
+  }
+
+  @keyframes letter-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
     }
   }
 

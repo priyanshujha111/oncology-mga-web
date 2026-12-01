@@ -252,6 +252,21 @@ const testimonials = [
   },
 ]
 
+// Brings a word in one letter at a time (O, n, c, o …), once, on load. Each letter is its own span so
+// it can move, but the word's text stays intact for search engines and screen readers. With reduced
+// motion the word simply shows.
+function LetterReveal({ text, start = 350, step = 80 }) {
+  return [...text].map((letter, index) => (
+    <span
+      key={index}
+      className="inline-block motion-safe:animate-letter-in"
+      style={{ animationDelay: `${start + index * step}ms` }}
+    >
+      {letter}
+    </span>
+  ))
+}
+
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
@@ -292,11 +307,14 @@ function Hero() {
         </p>
         <h1 className="mx-auto mt-6 max-w-6xl text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
           <span className="block">
-            Master <Accent>Oncology.</Accent>
+            Master{' '}
+            <Accent>
+              <LetterReveal text="Oncology." />
+            </Accent>
           </span>{' '}
           {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
           <span className="block">
-            Lead with Confidence.
+            Lead with <Accent>Confidence.</Accent>
           </span>
         </h1>
         <p className="mx-auto mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
