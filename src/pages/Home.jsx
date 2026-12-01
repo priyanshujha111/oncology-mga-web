@@ -58,50 +58,36 @@ const features = [
     title: 'Specialist-Led Faculty',
     description:
       'Learn from doctors who work in oncology and bring real cases and clinical judgement into their teaching.',
-    span: 'sm:col-span-2 lg:col-span-3',
-    look: 'bg-fern-900',
-    dark: true,
   },
   {
     icon: clipboardPath,
     title: 'Case-Based Learning',
     description:
       'Go beyond theory with case discussions and tumour board style sessions, from diagnosis and staging to treatment planning.',
-    span: 'lg:col-span-3',
-    look: 'bg-lilac-100',
   },
   {
     icon: ribbonPath,
     title: 'Recognised Certification',
     description:
       'Receive a certificate on completion, backed by CPD accreditation and ACTD alignment, to strengthen your professional profile.',
-    span: 'lg:col-span-2',
-    look: 'bg-coral-100',
   },
   {
     icon: 'M12 21a9 9 0 100-18 9 9 0 000 18z M3 12h18 M12 3a14 14 0 010 18 M12 3a14 14 0 000 18',
     title: 'Multidisciplinary Thinking',
     description:
       'See how medical, surgical and radiation oncology fit together with supportive and palliative care in one plan.',
-    span: 'lg:col-span-2',
-    look: 'bg-fern-100',
   },
   {
     icon: bookPath,
     title: 'Current Curriculum',
     description:
       'Study modules that move from cancer biology and staging to systemic therapy and case-based management.',
-    span: 'lg:col-span-2',
-    look: 'bg-cream-200',
   },
   {
     icon: 'M3 17l6-6 4 4 8-8 M15 7h6v6',
     title: 'Career Advancement',
     description:
       'Deepen your oncology knowledge with confidence and take the next step in your medical career.',
-    span: 'sm:col-span-2 lg:col-span-6',
-    look: 'border-2 border-fern-900 bg-transparent',
-    wide: true,
   },
 ]
 
@@ -447,37 +433,17 @@ function WhyBento() {
           </Unveil>
         </div>
 
-        {/* Bento: two wide tiles (the first one dark), then three, then one full-width band. Tiles in a row
-            share its height; rows size to their content. */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-5">
+        {/* Six cards, one design: same soft cream card, border, icon and text colours. Even grid, equal
+            heights per row (3 × 2 on desktop, 2 columns on tablet, 1 on phones). */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5">
           {features.map((feature, index) => (
-            <Unveil key={feature.title} effect="scale" delay={index * 70} className={feature.span}>
-              <article
-                className={`group/tile relative flex h-full flex-col rounded-[1.75rem] p-6 transition-[translate,box-shadow] duration-300 md:p-8 lg:hover:-translate-y-1 lg:hover:shadow-paper motion-reduce:transition-none ${
-                  feature.wide ? 'lg:flex-row lg:items-center lg:gap-8 lg:py-7' : ''
-                } ${feature.look}`}
-              >
-                <span
-                  className={`grid size-12 shrink-0 place-items-center rounded-2xl transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none ${
-                    feature.dark ? 'bg-coral-500 text-fern-950' : 'bg-fern-900 text-cream-50'
-                  }`}
-                >
+            <Unveil key={feature.title} effect="scale" delay={index * 70} className="h-full">
+              <article className="group/tile flex h-full flex-col rounded-[1.75rem] border border-cream-200 bg-cream-100 p-6 transition-[translate,box-shadow,border-color] duration-300 md:p-8 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
                   <Icon path={feature.icon} className="size-6" />
                 </span>
-                <h3
-                  className={`mt-6 text-h4 font-medium text-balance ${feature.dark ? 'text-cream-50' : 'text-fern-950'} ${
-                    feature.wide ? 'lg:mt-0 lg:w-64 lg:shrink-0' : ''
-                  }`}
-                >
-                  {feature.title}
-                </h3>
-                <p
-                  className={`mt-3 max-w-md leading-relaxed ${feature.dark ? 'text-fern-100' : 'text-bark-600'} ${
-                    feature.wide ? 'lg:mt-0 lg:max-w-none' : ''
-                  }`}
-                >
-                  {feature.description}
-                </p>
+                <h3 className="mt-6 text-h4 font-medium text-balance text-fern-950">{feature.title}</h3>
+                <p className="mt-3 leading-relaxed text-bark-600">{feature.description}</p>
               </article>
             </Unveil>
           ))}
