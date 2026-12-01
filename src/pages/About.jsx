@@ -255,11 +255,11 @@ function StoryIntro() {
           <div className="motion-safe:animate-wipe-in">
             <Kicker>About Us</Kicker>
           </div>
-          <h1 className="mx-auto mt-4 text-[clamp(2.75rem,6.4vw,5rem)] font-medium leading-[1.08] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+          <h1 className="mx-auto mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
             <span className="block">About Medical</span>
             <Accent>Global Academy</Accent>
           </h1>
-          <p className="mt-5 font-headline text-lg italic text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms] md:text-xl">
+          <p className="mt-5 font-headline text-h5 italic text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
             Trusted · Accredited · Career focused
           </p>
         </div>
@@ -267,13 +267,13 @@ function StoryIntro() {
         {/* TODO: verify the "200 doctors" and "150 programs" figures in this story (same as the stats). */}
         {/* The first paragraph is the lead; the other three sit in cards so the story doesn't read as one wall of text. */}
         <Unveil className="mx-auto mt-10 max-w-5xl md:mt-14">
-          <p className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-fern-950 md:text-xl">
+          <p className="mx-auto max-w-3xl text-center text-lead leading-relaxed text-fern-950">
             Medical Global Academy is a leading platform for medical education in India, trusted by more than 200
             doctors and recognized for its commitment to excellence in healthcare training. Our courses are{' '}
             <strong className="font-bold text-fern-900">CPD &amp; ACTD accredited</strong>, ensuring high standards and
             credibility.
           </p>
-          <div className="mt-10 grid gap-4 text-base leading-relaxed text-bark-600 lg:grid-cols-2 lg:[&>p:first-child]:row-span-2 [&>p]:rounded-[2rem] [&>p]:bg-white [&>p]:p-6 md:[&>p]:p-7">
+          <div className="mt-10 grid gap-4 text-body leading-relaxed text-bark-600 lg:grid-cols-2 lg:[&>p:first-child]:row-span-2 [&>p]:rounded-[2rem] [&>p]:bg-white [&>p]:p-6 md:[&>p]:p-7">
             <p>
               We offer a diverse range of programs, including{' '}
               <strong className="font-bold text-fern-900">PG Diplomas</strong>,{' '}
@@ -300,7 +300,7 @@ function StoryIntro() {
         </Unveil>
 
         <div className="mx-auto mt-16 max-w-5xl md:mt-20">
-          <h2 className="text-center font-headline text-xl font-normal italic text-coral-700">What we offer</h2>
+          <h2 className="text-center font-headline text-h5 font-normal italic text-coral-700">What we offer</h2>
           <ul className="mt-6 grid gap-4 lg:grid-cols-3">
             {offerings.map((item, index) => (
               <li key={item.title}>
@@ -313,10 +313,10 @@ function StoryIntro() {
                       <Icon path={item.icon} className="size-6" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-headline text-xl font-medium text-fern-950 transition-colors duration-300 group-hover/offer:text-cream-50">
+                      <span className="block font-headline text-h4 font-medium text-fern-950 transition-colors duration-300 group-hover/offer:text-cream-50">
                         {item.title}
                       </span>
-                      <span className="mt-0.5 block text-sm leading-snug text-bark-600 transition-colors duration-300 group-hover/offer:text-fern-100">
+                      <span className="mt-0.5 block text-small leading-snug text-bark-600 transition-colors duration-300 group-hover/offer:text-fern-100">
                         {item.line}
                       </span>
                     </span>
@@ -338,7 +338,7 @@ function StoryIntro() {
             label="Specialties"
             items={specialties}
             renderChip={(name) => (
-              <span className="inline-block whitespace-nowrap rounded-full bg-white px-6 py-3 font-headline text-lg font-medium text-fern-900 transition-colors duration-300 hover:bg-coral-500 hover:text-fern-950">
+              <span className="inline-block whitespace-nowrap rounded-full bg-white px-6 py-3 font-headline text-h5 font-medium text-fern-900 transition-colors duration-300 hover:bg-coral-500 hover:text-fern-950">
                 {name}
               </span>
             )}
@@ -364,10 +364,10 @@ function BigNumbers() {
                   index === 2 ? 'lg:border-r' : ''
                 }`}
               >
-                <dd className="font-headline text-5xl font-medium leading-none text-fern-900 sm:text-7xl xl:text-8xl">
+                <dd className="font-headline text-display font-medium leading-none text-fern-900">
                   {stat.value}
                 </dd>
-                <dt className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-bark-600 md:text-base">
+                <dt className="mt-4 inline-flex items-center gap-2 text-small font-medium text-bark-600 md:text-body">
                   <Icon path={stat.icon} className="hidden size-5 shrink-0 text-coral-700 sm:block" />
                   {stat.label}
                 </dt>
@@ -389,12 +389,12 @@ function WhoWeAre() {
             Advancing Oncology Education for <Accent>Modern Healthcare</Accent>
           </SectionTitle>
           {/* TODO: confirm the oncology wording and the faculty claim ("experienced specialists") with the academic team. */}
-          <p className="mt-7 text-lg leading-relaxed text-bark-600">
+          <p className="mt-7 text-lead leading-relaxed text-bark-600">
             Medical Global Academy was founded on a commitment to clinical excellence. Our oncology programs are shaped
             around what doctors meet in practice, from clinical and surgical oncology to hemato-oncology, gynecologic
             oncology and neuro-oncology, with teaching from experienced specialists.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-bark-600">
+          <p className="mt-4 text-lead leading-relaxed text-bark-600">
             We aim to bridge the gap between general medical training and oncology specialisation, giving doctors a
             structured, case-based path to deepen their understanding of cancer biology, tumour staging and
             multidisciplinary cancer care, through fellowships such as Oncology, Surgical Oncology and Hemato-Oncology.
@@ -411,8 +411,8 @@ function WhoWeAre() {
             className="absolute -bottom-6 -left-4 -z-10 size-40 rounded-[47%_53%_58%_42%/56%_44%_54%_46%] bg-fern-100 motion-safe:animate-morph sm:size-52"
           />
           <div className="rounded-[2.5rem] bg-lilac-100 p-7 pb-24 sm:p-10 sm:pb-28">
-            <h3 className="text-3xl font-medium text-fern-950 md:text-4xl">Credibility &amp; Recognition</h3>
-            <p className="mt-4 text-lg leading-relaxed text-bark-600">
+            <h3 className="text-h3 font-medium text-fern-950">Credibility &amp; Recognition</h3>
+            <p className="mt-4 text-lead leading-relaxed text-bark-600">
               Our programs carry CPD and ACTD accreditation, so the qualifications you earn are recognised and support
               your continuing professional development wherever you practise.
             </p>
@@ -424,7 +424,7 @@ function WhoWeAre() {
                 className={`relative grid size-[5.5rem] place-items-center rounded-full p-2 text-center min-[360px]:size-26 shadow-paper transition-[rotate] duration-300 hover:rotate-0 motion-reduce:transition-none sm:size-36 ${sealLooks[index]}`}
               >
                 <span aria-hidden="true" className="absolute inset-1 rounded-full border border-dashed border-current opacity-60 sm:inset-2" />
-                <span className="flex flex-col items-center gap-0.5 font-headline text-[11px] font-semibold leading-tight min-[360px]:text-xs sm:gap-1 sm:text-base">
+                <span className="flex flex-col items-center gap-0.5 font-headline text-caption font-semibold leading-tight sm:gap-1 sm:text-body">
                   <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-4 sm:size-5" strokeWidth={2.6} />
                   {label}
                 </span>
@@ -474,7 +474,7 @@ function ApproachTabs() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
               onKeyDown={onTabKey}
-              className={`rounded-[1.75rem] border-2 border-fern-900 px-4 py-3.5 text-left text-sm font-bold transition-colors duration-300 sm:text-base lg:rounded-full lg:px-6 lg:text-center ${
+              className={`rounded-[1.75rem] border-2 border-fern-900 px-4 py-3.5 text-left text-small font-bold transition-colors duration-300 sm:text-body lg:rounded-full lg:px-6 lg:text-center ${
                 selected ? 'bg-fern-900 text-cream-50' : 'text-fern-900 hover:bg-fern-100'
               }`}
             >
@@ -499,11 +499,11 @@ function ApproachTabs() {
               <Icon path={step.icon} className="size-11 md:size-20" strokeWidth={1.4} />
             </span>
             <div>
-              <p className="font-headline text-lg italic text-coral-700">
+              <p className="font-headline text-h5 italic text-coral-700">
                 Step {index + 1} of {approach.length}
               </p>
-              <h3 className="mt-2 text-3xl font-medium text-fern-950 md:text-5xl">{step.title}</h3>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-bark-600 md:text-xl">{step.line}</p>
+              <h3 className="mt-2 text-h3 font-medium text-fern-950">{step.title}</h3>
+              <p className="mt-4 max-w-2xl text-lead leading-relaxed text-bark-600">{step.line}</p>
             </div>
           </div>
         </div>
@@ -539,7 +539,7 @@ function SpecializationAccordion() {
                 >
                   <Icon path={item.icon} className="size-6" />
                 </span>
-                <span className="flex-1 font-headline text-xl font-medium text-fern-950 md:text-3xl">{item.title}</span>
+                <span className="flex-1 font-headline text-h3 font-medium text-fern-950">{item.title}</span>
                 <span
                   aria-hidden="true"
                   className={`grid size-9 shrink-0 place-items-center text-fern-900 transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-45' : ''}`}
@@ -555,7 +555,7 @@ function SpecializationAccordion() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-7 pl-16 pr-9 text-lg leading-relaxed text-bark-600 md:pl-[4.25rem]">{item.line}</p>
+                <p className="pb-7 pl-16 pr-9 text-lead leading-relaxed text-bark-600 md:pl-[4.25rem]">{item.line}</p>
               </div>
             </div>
           </li>
@@ -627,12 +627,12 @@ export default function About() {
                     >
                       <Icon path={item.icon} className="size-6" />
                     </span>
-                    <h3 className="mt-6 text-3xl font-medium text-fern-950">{item.group}</h3>
+                    <h3 className="mt-6 text-h3 font-medium text-fern-950">{item.group}</h3>
                     <ul aria-label={`${item.group} degrees`} className="mt-5 flex flex-wrap gap-2">
                       {item.degrees.map((degree) => (
                         <li
                           key={degree}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-fern-900"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-small font-bold text-fern-900"
                         >
                           <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-3.5 text-coral-700" strokeWidth={2.6} />
                           {degree}
@@ -645,7 +645,7 @@ export default function About() {
             ))}
           </ul>
 
-          <p className="mt-6 text-sm text-bark-600">
+          <p className="mt-6 text-small text-bark-600">
             Eligibility can vary by program. Check the course page for its specific requirements.
           </p>
         </div>
@@ -654,10 +654,10 @@ export default function About() {
       <section aria-labelledby="flexible-heading" className="pb-20 md:pb-28">
         <div className="fern-frame">
           <Unveil className="max-w-4xl">
-            <h2 id="flexible-heading" className="text-4xl font-medium leading-[1.08] text-fern-950 md:text-6xl">
+            <h2 id="flexible-heading" className="text-h2 font-medium text-fern-950">
               Designed for <Accent>Working Medical Professionals</Accent>
             </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-bark-600">
+            <p className="mt-6 max-w-2xl text-lead leading-relaxed text-bark-600">
               We know doctors don&apos;t have time to step away from practice. Our programs combine live sessions,
               recorded lectures and mentorship so you can build oncology knowledge on a schedule that works around your
               shifts.
@@ -676,7 +676,7 @@ export default function About() {
                     >
                       <Icon path={mode.icon} className="size-9 lg:size-11" strokeWidth={1.5} />
                     </span>
-                    <h3 className="text-3xl font-medium leading-tight text-fern-950 lg:text-4xl">{mode.label}</h3>
+                    <h3 className="text-h3 font-medium text-fern-950">{mode.label}</h3>
                   </div>
                 </Unveil>
               </li>
@@ -692,11 +692,11 @@ export default function About() {
               <div aria-hidden="true" className="absolute -bottom-24 -right-16 -z-10 size-72 rounded-full bg-coral-500/80" />
               <div aria-hidden="true" className="absolute -left-20 -top-24 -z-10 size-72 rounded-full border-[3rem] border-lilac-300/25" />
               <Kicker tone="text-coral-300">Our Mission</Kicker>
-              <h2 id="mission-heading" className="mx-auto mt-4 max-w-4xl text-4xl font-medium leading-[1.08] md:text-7xl">
+              <h2 id="mission-heading" className="mx-auto mt-4 max-w-4xl text-h2 font-medium">
                 Empowering <Accent tone="text-coral-300">Oncology Excellence</Accent>
               </h2>
               {/* TODO: confirm the oncology mission wording with the academic team. */}
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream-50">
+              <p className="mx-auto mt-6 max-w-2xl text-lead leading-relaxed text-cream-50">
                 Our mission is to equip healthcare professionals with the oncology knowledge, clinical judgement and
                 confidence they need to deliver better care for every patient they treat.
               </p>

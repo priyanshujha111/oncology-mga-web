@@ -25,7 +25,7 @@ export default function ImageLightbox({ item, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-2 top-2 grid size-10 place-items-center rounded-sm bg-primary-900/85 text-2xl leading-none text-white transition-colors hover:bg-primary-900"
+        className="absolute right-2 top-2 grid size-10 place-items-center rounded-sm bg-primary-900/85 text-h4 leading-none text-white transition-colors hover:bg-primary-900"
       >
         ×
       </button>

@@ -70,7 +70,7 @@ function AuthForm({ mode, onSwitchMode }) {
 
   return (
     <>
-      <h2 id="auth-modal-title" className="pr-10 text-2xl font-semibold text-primary-900">
+      <h2 id="auth-modal-title" className="pr-10 text-h3 font-semibold text-primary-900">
         {config.title}
       </h2>
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -108,11 +108,11 @@ function AuthForm({ mode, onSwitchMode }) {
         <button type="submit" className="btn-primary w-full">
           {config.submitLabel}
         </button>
-        <p role="status" className="text-sm font-medium text-primary-700">
+        <p role="status" className="text-small font-medium text-primary-700">
           {submitted && config.demoMessage}
         </p>
       </form>
-      <p className="mt-2 text-sm text-ink-600">
+      <p className="mt-2 text-small text-ink-600">
         {config.switchPrompt}{' '}
         <button
           type="button"
@@ -153,7 +153,7 @@ export default function AuthModal({ mode, onClose, onSwitchMode }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 grid size-10 place-items-center rounded-sm text-2xl leading-none text-ink-600 transition-colors hover:bg-mist-100"
+          className="absolute right-4 top-4 grid size-10 place-items-center rounded-sm text-h4 leading-none text-ink-600 transition-colors hover:bg-mist-100"
         >
           ×
         </button>

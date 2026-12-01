@@ -26,7 +26,7 @@ export default function Layout() {
         Skip to content
       </a>
       {SHOW_DUMMY_BANNER && (
-        <p className="bg-accent-100 px-5 py-1.5 text-center text-xs font-semibold text-accent-700">
+        <p className="bg-accent-100 px-5 py-1.5 text-center text-caption font-semibold text-accent-700">
           {DUMMY_MARKER}
         </p>
       )}

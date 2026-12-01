@@ -7,7 +7,7 @@ import { formatFee, typeLabel, useCourseDetail, useOncologyCourses } from '../da
 import { site } from '../data/site.js'
 import NotFound from './NotFound.jsx'
 
-const headingClass = 'text-3xl font-semibold text-primary-900'
+const headingClass = 'text-h2 font-semibold text-primary-900'
 const checkPath = 'M5 12.5l4.5 4.5L19 7.5'
 const counsellorHref = `tel:${site.counsellorPhone.replace(/\s/g, '')}`
 
@@ -31,7 +31,7 @@ function countLabel(count, noun) {
 
 function AllCoursesLink() {
   return (
-    <Link to="/courses" className="text-sm text-primary-100 underline underline-offset-4 hover:text-accent-300">
+    <Link to="/courses" className="text-small text-primary-100 underline underline-offset-4 hover:text-accent-300">
       All courses
     </Link>
   )
@@ -49,7 +49,7 @@ function Highlights({ items }) {
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-500 text-ink-900">
               <Icon path={checkPath} className="size-3.5" strokeWidth={2.5} />
             </span>
-            <span className="text-sm font-medium leading-relaxed">{item}</span>
+            <span className="text-small font-medium leading-relaxed">{item}</span>
           </li>
         ))}
       </ul>
@@ -66,8 +66,8 @@ function WhatYouLearn({ items }) {
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {items.map((item) => (
           <article key={item.id} className="rounded-xl border border-mist-200 border-t-2 border-t-accent-500 bg-white p-6 shadow-card">
-            <h3 className="text-lg font-semibold leading-snug text-primary-900">{item.heading}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-600">{item.description}</p>
+            <h3 className="text-h5 font-semibold leading-snug text-primary-900">{item.heading}</h3>
+            <p className="mt-3 text-small leading-relaxed text-ink-600">{item.description}</p>
           </article>
         ))}
       </div>
@@ -94,12 +94,12 @@ function Workshop({ workshop }) {
       <div className={`mt-8 grid gap-6 ${workshop.parts.length > 1 ? 'lg:grid-cols-2' : ''}`}>
         {workshop.parts.map((part, index) => (
           <article key={part.id} className="rounded-xl bg-primary-900 p-7 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-300">Part {index + 1}</p>
-            <h3 className="mt-2 text-2xl font-semibold">{part.title}</h3>
-            {part.subtitle && <p className="mt-3 text-sm leading-relaxed text-primary-100">{part.subtitle}</p>}
+            <p className="text-caption font-semibold uppercase tracking-[0.2em] text-accent-300">Part {index + 1}</p>
+            <h3 className="mt-2 text-h4 font-semibold">{part.title}</h3>
+            {part.subtitle && <p className="mt-3 text-small leading-relaxed text-primary-100">{part.subtitle}</p>}
             <ul className="mt-6 space-y-3 border-t border-white/15 pt-6">
               {part.points.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm leading-relaxed">
+                <li key={point} className="flex items-start gap-3 text-small leading-relaxed">
                   <Icon path={checkPath} className="mt-0.5 size-4 shrink-0 text-accent-300" strokeWidth={2.5} />
                   {point}
                 </li>
@@ -118,34 +118,34 @@ function Curriculum({ curriculum }) {
       <h2 id="curriculum-heading" className={headingClass}>
         Curriculum
       </h2>
-      <p className="mt-2 text-sm font-medium text-ink-600">
+      <p className="mt-2 text-small font-medium text-ink-600">
         {countLabel(curriculum.modules.length, 'module')} · {countLabel(curriculum.lessonCount, 'lesson')}
       </p>
       <div className="mt-6 space-y-3">
         {curriculum.modules.map((module, index) => (
           <details key={module.id} open={index === 0} className="group rounded-xl border border-mist-200 bg-white shadow-card">
             <summary className="flex cursor-pointer list-none items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">
-              <span aria-hidden="true" className="font-display text-2xl font-bold text-accent-700">
+              <span aria-hidden="true" className="font-display text-h4 font-bold text-accent-700">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold text-ink-600">
+                <span className="block text-caption font-semibold text-ink-600">
                   Module {index + 1} · {countLabel(module.lessons.length, 'lesson')}
                 </span>
-                <span className="mt-0.5 block font-display text-lg font-semibold leading-snug text-primary-900">
+                <span className="mt-0.5 block font-display text-h5 font-semibold leading-snug text-primary-900">
                   {module.title}
                 </span>
               </span>
               <span
                 aria-hidden="true"
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-50 text-xl leading-none text-primary-700 transition-transform duration-200 group-open:rotate-45"
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-50 text-h5 leading-none text-primary-700 transition-transform duration-200 group-open:rotate-45"
               >
                 +
               </span>
             </summary>
             <ol className="divide-y divide-mist-100 border-t border-mist-200 px-5">
               {module.lessons.map((lesson, lessonIndex) => (
-                <li key={lessonIndex} className="flex gap-4 py-3 text-sm leading-relaxed">
+                <li key={lessonIndex} className="flex gap-4 py-3 text-small leading-relaxed">
                   <span className="w-9 shrink-0 font-semibold text-accent-700">
                     {index + 1}.{lessonIndex + 1}
                   </span>
@@ -224,10 +224,10 @@ export default function CourseDetail() {
       <section className="bg-linear-to-b from-primary-900 to-primary-800 text-white">
         <div className="page-gutter py-12 md:py-16">
           <AllCoursesLink />
-          <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-accent-300">
+          <p className="mt-8 text-small font-semibold uppercase tracking-widest text-accent-300">
             {typeLabel(course.type)}
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">{course.title}</h1>
+          <h1 className="mt-4 max-w-3xl text-h1 font-semibold">{course.title}</h1>
         </div>
       </section>
 
@@ -247,7 +247,7 @@ export default function CourseDetail() {
             <h2 id="about-heading" className={headingClass}>
               About this program
             </h2>
-            <p className="mt-5 text-lg leading-8 text-ink-600">{course.description}</p>
+            <p className="mt-5 text-lead leading-8 text-ink-600">{course.description}</p>
           </section>
 
           {detailStatus === 'loading' && <DetailSkeleton />}
@@ -277,10 +277,10 @@ export default function CourseDetail() {
 
         <aside aria-labelledby="summary-heading" className="order-first lg:sticky lg:top-28 lg:order-none lg:self-start">
           <div className="rounded-xl border-t-4 border-accent-500 bg-white p-7 shadow-card">
-            <h2 id="summary-heading" className="text-xl font-semibold text-primary-900">
+            <h2 id="summary-heading" className="text-h3 font-semibold text-primary-900">
               Course details
             </h2>
-            <dl className="mt-4 divide-y divide-mist-200 text-sm">
+            <dl className="mt-4 divide-y divide-mist-200 text-small">
               <div className="flex justify-between gap-4 py-3">
                 <dt className="text-ink-600">Type</dt>
                 <dd className="text-right font-semibold">{typeLabel(course.type)}</dd>
@@ -308,7 +308,7 @@ export default function CourseDetail() {
 
       <section aria-labelledby="enrol-heading" className="bg-primary-900 text-white">
         <div className="page-gutter py-16 text-center md:py-20">
-          <h2 id="enrol-heading" className="text-3xl font-bold tracking-tight md:text-4xl">
+          <h2 id="enrol-heading" className="text-h2 font-bold tracking-tight">
             Enrol in this program
           </h2>
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-primary-100">

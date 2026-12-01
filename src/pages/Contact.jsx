@@ -119,7 +119,7 @@ function ContactOptions() {
                   >
                     <Icon path={option.icon} className="size-6" />
                   </span>
-                  <span className="mt-8 font-headline text-2xl font-medium text-fern-950">{option.title}</span>
+                  <span className="mt-8 font-headline text-h4 font-medium text-fern-950">{option.title}</span>
                   <span className="mt-1 leading-relaxed text-bark-600">{option.line}</span>
                   <span className="mt-4 font-bold text-fern-900 underline decoration-coral-500 [overflow-wrap:anywhere] decoration-2 underline-offset-4">
                     {option.value}
@@ -148,7 +148,7 @@ function HelpColumn({ courses }) {
     <aside aria-label="More ways we can help" className="space-y-4">
       <Unveil effect="right">
         <div className="rounded-[2.5rem] bg-fern-100 p-7">
-          <h2 className="text-2xl font-medium text-fern-950">What you can ask us</h2>
+          <h2 className="text-h3 font-medium text-fern-950">What you can ask us</h2>
           <ul className="mt-5 space-y-5">
             {enquiryTopics.map((topic) => (
               <li key={topic.title} className="flex gap-3.5">
@@ -156,8 +156,8 @@ function HelpColumn({ courses }) {
                   <Icon path={topic.icon} className="size-5" />
                 </span>
                 <div>
-                  <h3 className="text-lg font-medium text-fern-950">{topic.title}</h3>
-                  <p className="mt-0.5 text-sm leading-relaxed text-bark-600">{topic.line}</p>
+                  <h3 className="text-h5 font-medium text-fern-950">{topic.title}</h3>
+                  <p className="mt-0.5 text-small leading-relaxed text-bark-600">{topic.line}</p>
                 </div>
               </li>
             ))}
@@ -167,17 +167,17 @@ function HelpColumn({ courses }) {
 
       <Unveil effect="right" delay={90}>
         <div className="rounded-[2.5rem] bg-cream-100 p-7">
-          <h2 className="text-2xl font-medium text-fern-950">Browse by course type</h2>
+          <h2 className="text-h3 font-medium text-fern-950">Browse by course type</h2>
           <ul className="mt-4 space-y-1.5">
             {courseTypeLinks.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="flex min-h-11 items-center justify-between gap-3 rounded-full bg-white px-5 text-sm font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50"
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-full bg-white px-5 text-small font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50"
                 >
                   {link.label}
                   {countByLabel[link.label] > 0 && (
-                    <span className="text-xs font-medium">
+                    <span className="text-caption font-medium">
                       {countByLabel[link.label]} {countByLabel[link.label] === 1 ? 'course' : 'courses'}
                     </span>
                   )}
@@ -190,8 +190,8 @@ function HelpColumn({ courses }) {
 
       <Unveil effect="right" delay={180}>
         <div className="rounded-[2.5rem] bg-lilac-100 p-7">
-          <h2 className="text-2xl font-medium text-fern-950">Accredited &amp; connected</h2>
-          <dl className="mt-4 space-y-2 text-sm">
+          <h2 className="text-h3 font-medium text-fern-950">Accredited &amp; connected</h2>
+          <dl className="mt-4 space-y-2 text-small">
             {accreditationNumbers.map((item) => (
               <div key={item.value} className="flex flex-wrap justify-between gap-x-3">
                 <dt className="text-bark-600">{item.label}</dt>
@@ -282,11 +282,11 @@ export default function Contact() {
             <div className="motion-safe:animate-wipe-in">
               <Kicker>Get in touch</Kicker>
             </div>
-            <h1 className="mt-4 text-[clamp(2.75rem,6.4vw,5rem)] font-medium leading-[1.04] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+            <h1 className="mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
               Contact <Accent>us</Accent>
             </h1>
           </div>
-          <p className="text-lg leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
+          <p className="text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
             Ask about a course, its eligibility or how to enroll.
           </p>
         </div>
@@ -298,12 +298,12 @@ export default function Contact() {
         <section aria-labelledby="form-heading" className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <Unveil effect="left">
             <div className="rounded-[2.5rem] border-2 border-fern-900 bg-white p-6 sm:p-10">
-              <h2 id="form-heading" className="text-3xl font-medium text-fern-950 md:text-4xl">
+              <h2 id="form-heading" className="text-h3 font-medium text-fern-950">
                 Enquiry form
               </h2>
 
               {course && (
-                <p className="mt-4 rounded-[1.5rem] bg-coral-100 px-5 py-3 text-sm text-fern-950">
+                <p className="mt-4 rounded-[1.5rem] bg-coral-100 px-5 py-3 text-small text-fern-950">
                   Enquiring about <strong className="font-bold">{course.title}</strong>.{' '}
                   <Link
                     to={`/courses/${course.slug}`}
@@ -356,7 +356,7 @@ export default function Contact() {
                   {status === 'submitting' ? 'Sending...' : 'Send Enquiry'}
                 </button>
                 {/* TODO: Change this wording when mockSubmitEnquiry is replaced by a real submit. */}
-                <p role="status" className="text-sm font-medium text-fern-700">
+                <p role="status" className="text-small font-medium text-fern-700">
                   {status === 'submitted' && 'Form validated. This is a demo, so your enquiry was not sent.'}
                 </p>
               </form>
@@ -385,10 +385,10 @@ export default function Contact() {
               <div aria-hidden="true" className="absolute -right-16 -top-36 -z-10 size-64 rounded-full bg-coral-500/80" />
               <div aria-hidden="true" className="absolute -bottom-36 -left-20 -z-10 size-64 rounded-full border-[3rem] border-lilac-300/25" />
               <div className="max-w-2xl">
-                <h2 id="contact-cta-heading" className="text-4xl font-medium leading-[1.08] md:text-6xl">
+                <h2 id="contact-cta-heading" className="text-h2 font-medium">
                   Ready to deepen your <Accent tone="text-coral-300">oncology knowledge?</Accent>
                 </h2>
-                <p className="mt-5 text-lg leading-relaxed text-cream-50">
+                <p className="mt-5 text-lead leading-relaxed text-cream-50">
                   Compare courses, or talk to a counsellor for guidance.
                 </p>
               </div>

@@ -57,7 +57,7 @@ function CourseLinks() {
     <div className="mt-6 grid gap-8 lg:grid-cols-[2fr_1fr] lg:gap-10">
       {types.map((type) => (
         <div key={type} className={type === types[0] ? 'lg:row-span-2' : ''}>
-          <h3 className="px-3 text-xl font-medium text-fern-950">{typeLabel(type)}</h3>
+          <h3 className="px-3 text-h4 font-medium text-fern-950">{typeLabel(type)}</h3>
           <ul className={`mt-3 grid gap-0.5 ${type === types[0] ? 'sm:grid-cols-2' : ''}`}>
             {courses
               .filter((course) => course.type === type)
@@ -86,7 +86,7 @@ export default function Sitemap() {
           <div className="motion-safe:animate-wipe-in">
             <Kicker>Find your way</Kicker>
           </div>
-          <h1 className="mt-4 text-[clamp(2.75rem,6.4vw,5rem)] font-medium leading-[1.04] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+          <h1 className="mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
             Site<Accent>map</Accent>
           </h1>
         </div>
@@ -97,7 +97,7 @@ export default function Sitemap() {
           {pageGroups.map((group, index) => (
             <Unveil key={group.heading} effect="scale" delay={index * 90} className="h-full">
               <nav aria-labelledby={`map-${index}`} className={`h-full rounded-[2rem] p-5 sm:p-6 ${group.look}`}>
-                <h2 id={`map-${index}`} className="px-3 text-2xl font-medium text-fern-950">
+                <h2 id={`map-${index}`} className="px-3 text-h3 font-medium text-fern-950">
                   {group.heading}
                 </h2>
                 <ul className="mt-3 grid gap-0.5">
@@ -113,7 +113,7 @@ export default function Sitemap() {
         </div>
 
         <nav aria-labelledby="map-courses" className="rounded-[2rem] bg-cream-100 p-5 sm:p-8">
-          <h2 id="map-courses" className="px-3 text-2xl font-medium text-fern-950 md:text-3xl">
+          <h2 id="map-courses" className="px-3 text-h3 font-medium text-fern-950">
             All courses
           </h2>
           <CourseLinks />

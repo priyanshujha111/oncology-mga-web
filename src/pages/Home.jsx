@@ -237,7 +237,7 @@ function HeroCollage() {
     <div className="relative mx-auto mt-14 h-[25rem] w-full max-w-5xl sm:h-[30rem] lg:h-[34rem]">
       <div className="absolute bottom-0 left-1/2 aspect-[4/5] h-full -translate-x-1/2 overflow-hidden rounded-t-full bg-fern-900 motion-safe:animate-bloom">
         <OncologyIllustration />
-        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cream-50 px-4 py-1.5 text-xs font-bold text-fern-900">
+        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cream-50 px-4 py-1.5 text-caption font-bold text-fern-900">
           Biology · Staging · Treatment
         </span>
       </div>
@@ -247,8 +247,8 @@ function HeroCollage() {
           key={seal.title}
           className={`absolute ${seal.look} grid size-36 place-content-center rounded-[58%_42%_47%_53%/46%_56%_44%_54%] p-4 text-center motion-safe:animate-morph sm:size-52 sm:p-7`}
         >
-          <span className="font-headline text-base font-semibold leading-tight sm:text-2xl">{seal.title}</span>
-          <span className="mt-1 text-[11px] font-medium leading-snug sm:text-[13px]">{seal.subtitle}</span>
+          <span className="font-headline text-body font-semibold leading-tight sm:text-h4">{seal.title}</span>
+          <span className="mt-1 text-caption font-medium leading-snug sm:text-small">{seal.subtitle}</span>
         </div>
       ))}
     </div>
@@ -262,10 +262,10 @@ function Hero() {
       <div aria-hidden="true" className="absolute -right-44 top-[-6rem] -z-10 size-[30rem] rounded-full bg-coral-100" />
 
       <div className="fern-frame text-center">
-        <p className="font-headline text-lg italic text-coral-700 motion-safe:animate-wipe-in md:text-xl">
+        <p className="font-headline text-h5 italic text-coral-700 motion-safe:animate-wipe-in">
           Welcome to Medical Global Academy
         </p>
-        <h1 className="mx-auto mt-5 max-w-6xl text-[clamp(2.5rem,7.2vw,6.25rem)] font-medium leading-[1.04] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+        <h1 className="mx-auto mt-5 max-w-6xl text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
           <span className="block">
             Master <Accent>Oncology.</Accent>
           </span>
@@ -273,19 +273,19 @@ function Hero() {
             Lead with <Accent>Confidence.</Accent>
           </span>
         </h1>
-        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms] md:text-xl">
+        <p className="mx-auto mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
           Fellowships and courses with clear modules and specialist teaching, for doctors after MBBS who
           want a stronger understanding of cancer care.
         </p>
 
         <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border-2 border-fern-900 bg-white p-3 motion-safe:animate-bloom motion-safe:[animation-delay:320ms] md:flex-row md:items-center md:justify-between md:rounded-full md:p-2 md:pl-6">
           <nav aria-label="Browse courses by type" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
-            <span className="mr-2 text-sm font-medium text-bark-600">Browse by</span>
+            <span className="mr-2 text-small font-medium text-bark-600">Browse by</span>
             {courseTypeLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
-                className="rounded-full px-3 py-2 text-sm font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-100"
+                className="rounded-full px-3 py-2 text-small font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-100"
               >
                 {link.label}
               </Link>
@@ -304,7 +304,7 @@ function Hero() {
           {heroTrust.map((item) => (
             <li
               key={item.label}
-              className="inline-flex items-center gap-2 rounded-full bg-fern-100 px-4 py-2 text-sm font-semibold text-fern-900"
+              className="inline-flex items-center gap-2 rounded-full bg-fern-100 px-4 py-2 text-small font-semibold text-fern-900"
             >
               <Icon path={item.icon} className="size-4 shrink-0" />
               {item.label}
@@ -358,10 +358,10 @@ function NumbersBand() {
               key={stat.label}
               className="border-cream-50/20 px-2 py-10 text-center odd:border-r nth-[-n+2]:border-b md:py-14 lg:border-r lg:nth-[-n+2]:border-b-0 lg:last:border-r-0"
             >
-              <dd className="font-headline text-4xl font-medium text-coral-300 sm:text-5xl lg:text-6xl">
+              <dd className="font-headline text-stat font-medium text-coral-300">
                 <Tally end={stat.value} suffix={stat.suffix} start={seen} />
               </dd>
-              <dt className="mt-3 text-sm font-medium text-fern-100 md:text-base">{stat.label}</dt>
+              <dt className="mt-3 text-small font-medium text-fern-100 md:text-body">{stat.label}</dt>
             </div>
           ))}
         </dl>
@@ -381,7 +381,7 @@ function WhyBento() {
             </SectionTitle>
           </Unveil>
           <Unveil effect="right">
-            <p className="text-lg leading-relaxed text-bark-600">
+            <p className="text-lead leading-relaxed text-bark-600">
               Medical Global Academy offers specialist-led oncology education, designed to help doctors build
               their understanding of cancer care with confidence.
             </p>
@@ -390,7 +390,7 @@ function WhyBento() {
                 {['CPD', 'ACTD'].map((badge) => (
                   <li
                     key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-lilac-100 px-3.5 py-2 text-sm font-bold text-fern-950"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-lilac-100 px-3.5 py-2 text-small font-bold text-fern-950"
                   >
                     <Icon path={shieldCheckPath} className="size-4" strokeWidth={2} />
                     {badge} Accredited
@@ -414,10 +414,10 @@ function WhyBento() {
                 <span className="relative grid size-10 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:rotate-[18deg] motion-reduce:transition-none">
                   <Icon path={feature.icon} className="size-5" />
                 </span>
-                <h3 className="relative mt-4 text-xl font-medium leading-[1.2] text-balance text-fern-950 md:text-2xl">
+                <h3 className="relative mt-4 text-h4 font-medium leading-[1.2] text-balance text-fern-950">
                   {feature.title}
                 </h3>
-                <p className="relative mt-3 max-w-sm text-sm leading-normal text-bark-600 md:text-[15px]">
+                <p className="relative mt-3 max-w-sm text-small leading-normal text-bark-600">
                   {feature.description}
                 </p>
               </article>
@@ -560,18 +560,18 @@ function PathwayTimeline() {
                 <li key={step.num} className="relative pl-16 lg:grid lg:grid-cols-2 lg:gap-28 lg:pl-0">
                   <span
                     aria-hidden="true"
-                    className="absolute left-6 top-6 z-10 grid size-12 -translate-x-1/2 place-items-center rounded-full bg-coral-500 font-headline text-lg font-semibold text-fern-950 ring-8 ring-cream-100 lg:left-1/2 lg:top-8 lg:size-14"
+                    className="absolute left-6 top-6 z-10 grid size-12 -translate-x-1/2 place-items-center rounded-full bg-coral-500 font-headline text-h5 font-semibold text-fern-950 ring-8 ring-cream-100 lg:left-1/2 lg:top-8 lg:size-14"
                   >
                     {step.num}
                   </span>
 
                   <Unveil effect={cardOnLeft ? 'left' : 'right'} className={cardOnLeft ? '' : 'lg:col-start-2'}>
                     <div className="rounded-[2rem] bg-white p-7 lg:p-9">
-                      <p className="flex items-center gap-2 text-sm font-bold text-coral-700">
+                      <p className="flex items-center gap-2 text-small font-bold text-coral-700">
                         <Icon path={step.icon} className="size-5" />
                         Step {index + 1} · {step.badge}
                       </p>
-                      <h3 className="mt-4 text-2xl font-medium text-fern-950 lg:text-3xl">{step.title}</h3>
+                      <h3 className="mt-4 text-h4 font-medium text-fern-950">{step.title}</h3>
                       <p className="mt-3 leading-relaxed text-bark-600">{step.description}</p>
                     </div>
                   </Unveil>
@@ -646,7 +646,7 @@ function CredentialsStrip() {
           <SectionTitle id="accreditation-heading" kicker="Accreditation" align="text-center">
             Globally recognised &amp; <Accent>CPD/ACTD</Accent> aligned certification
           </SectionTitle>
-          <p className="mt-6 text-lg leading-relaxed text-bark-600">
+          <p className="mt-6 text-lead leading-relaxed text-bark-600">
             Our programs are backed by CPD accreditation and ACTD alignment. Open any badge or certificate to
             view the official document in full size.
           </p>
@@ -665,12 +665,12 @@ function CredentialsStrip() {
             <li key={detail.name}>
               <Unveil effect={index === 0 ? 'left' : 'right'} className="h-full">
                 <div className="h-full rounded-[2rem] bg-white p-7">
-                  <h3 className="flex items-center gap-2.5 text-xl font-medium text-fern-950">
+                  <h3 className="flex items-center gap-2.5 text-h4 font-medium text-fern-950">
                     <Icon path={shieldCheckPath} className="size-6 shrink-0 text-coral-700" strokeWidth={2} />
                     {detail.name}
                   </h3>
                   <p className="mt-3 leading-relaxed text-bark-600">{detail.body}</p>
-                  <p className="mt-4 text-sm font-bold text-fern-800">{detail.meta}</p>
+                  <p className="mt-4 text-small font-bold text-fern-800">{detail.meta}</p>
                 </div>
               </Unveil>
             </li>
@@ -706,14 +706,14 @@ function FacultyPortraits() {
 function HospitalStrip() {
   return (
     <section aria-labelledby="hospitals-heading" className="bg-cream-100 py-14">
-      <h2 id="hospitals-heading" className="text-center text-2xl font-medium text-fern-950 md:text-3xl">
+      <h2 id="hospitals-heading" className="text-center text-h3 font-medium text-fern-950">
         Our Hospital Network
       </h2>
       <div className="mt-8">
         <LoopStrip
           items={hospitals}
           renderChip={(hospital) => (
-            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-6 font-headline text-lg font-medium text-fern-900">
+            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-white py-2 pl-2 pr-6 font-headline text-h5 font-medium text-fern-900">
               <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-fern-100 font-bold">
                 {hospital[0]}
               </span>
@@ -738,7 +738,7 @@ function QuoteSlider() {
       <div className="fern-frame">
         <div className="mx-auto max-w-4xl">
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-fern-100 pb-8">
-            <h2 id="testimonials-heading" className="text-3xl font-medium text-fern-950 md:text-5xl">
+            <h2 id="testimonials-heading" className="text-h2 font-medium text-fern-950">
               What Doctors Say
             </h2>
             <div className="flex gap-3">
@@ -765,22 +765,22 @@ function QuoteSlider() {
             >
               <span
                 aria-hidden="true"
-                className="block h-12 select-none font-headline text-[5.5rem] leading-[0.85] text-coral-500 md:h-auto md:text-[7rem] md:leading-[0.8]"
+                className="block h-12 select-none font-headline text-quote leading-[0.85] text-coral-500 md:h-auto md:leading-[0.8]"
               >
                 “
               </span>
               <div>
-                <blockquote className="max-w-3xl font-headline text-xl font-normal leading-[1.55] text-pretty text-fern-950 sm:text-2xl md:text-[1.75rem] md:leading-[1.5]">
+                <blockquote className="max-w-3xl font-headline text-h3 font-normal leading-[1.5] text-pretty text-fern-950">
                   {current.quote}
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
                   <span aria-hidden="true" className="h-px w-10 bg-coral-500" />
                   <span>
-                    <span className="block text-base font-bold tracking-wide text-fern-900 md:text-lg">
+                    <span className="block text-h6 font-bold tracking-wide text-fern-900">
                       {current.name}
                     </span>
                     {current.qualification && (
-                      <span className="mt-0.5 block text-sm font-medium text-fern-700">{current.qualification}</span>
+                      <span className="mt-0.5 block text-small font-medium text-fern-700">{current.qualification}</span>
                     )}
                   </span>
                 </figcaption>
@@ -808,7 +808,7 @@ function QuoteSlider() {
                 </li>
               ))}
             </ul>
-            <p aria-hidden="true" className="text-sm font-medium tabular-nums tracking-widest text-fern-700">
+            <p aria-hidden="true" className="text-small font-medium tabular-nums tracking-widest text-fern-700">
               {pad(active + 1)} / {pad(total)}
             </p>
           </div>
@@ -841,10 +841,10 @@ function ClosingCard() {
           <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-linear-to-br from-fern-950 via-fern-800 to-fern-600 px-6 py-16 text-center text-cream-50 md:rounded-[4rem] md:px-16 md:py-24">
             <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-coral-500/80" />
             <div aria-hidden="true" className="absolute -bottom-28 -left-16 -z-10 size-72 rounded-full bg-lilac-300/25" />
-            <h2 id="cta-heading" className="mx-auto max-w-3xl text-4xl font-medium leading-[1.1] md:text-6xl">
+            <h2 id="cta-heading" className="mx-auto max-w-3xl text-h2 font-medium">
               Ready to deepen your oncology knowledge?
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-50">
+            <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-cream-50">
               Compare courses, or send us your question and we will help you find the right fit.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">

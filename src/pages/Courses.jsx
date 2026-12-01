@@ -40,8 +40,8 @@ function CourseNotice({ title, actions, children }) {
         <circle cx="104" cy="20" r="12" className="fill-lilac-300" />
         <circle cx="14" cy="62" r="9" className="fill-fern-300" />
       </svg>
-      <h3 className="mt-6 text-2xl font-medium text-fern-950 md:text-3xl">{title}</h3>
-      <p className="mx-auto mt-3 max-w-md text-lg leading-relaxed text-bark-600">{children}</p>
+      <h3 className="mt-6 text-h3 font-medium text-fern-950">{title}</h3>
+      <p className="mx-auto mt-3 max-w-md text-lead leading-relaxed text-bark-600">{children}</p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">{actions}</div>
     </div>
   )
@@ -54,7 +54,7 @@ function FilterChip({ label, removeLabel, onRemove }) {
         type="button"
         onClick={onRemove}
         aria-label={removeLabel}
-        className="group/chip inline-flex max-w-full items-center gap-2 rounded-full bg-lilac-100 py-2 pl-4 pr-2.5 text-sm font-bold text-fern-950 transition-colors duration-300 hover:bg-lilac-300"
+        className="group/chip inline-flex max-w-full items-center gap-2 rounded-full bg-lilac-100 py-2 pl-4 pr-2.5 text-small font-bold text-fern-950 transition-colors duration-300 hover:bg-lilac-300"
       >
         <span className="truncate">{label}</span>
         <span className="grid size-5 shrink-0 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-300 group-hover/chip:rotate-90 motion-reduce:transition-none">
@@ -159,17 +159,17 @@ export default function Courses() {
             <div className="motion-safe:animate-wipe-in">
               <Kicker>Courses</Kicker>
             </div>
-            <h1 className="mt-4 text-[clamp(2.75rem,6.4vw,5rem)] font-medium leading-[1.04] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+            <h1 className="mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
               Oncology <Accent>Courses</Accent>
             </h1>
           </div>
           <div className="motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
-            <p className="text-lg leading-relaxed text-bark-600">
+            <p className="text-lead leading-relaxed text-bark-600">
               Fellowships, PG Diplomas and Certificates in oncology from Medical Global Academy. Choose a course to see
               its details and fees, or talk to a counsellor for guidance.
             </p>
             {ready && courses.length > 0 && (
-              <p className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-fern-900">
+              <p className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-small font-bold text-fern-900">
                 {courses.length} courses
               </p>
             )}
@@ -181,7 +181,7 @@ export default function Courses() {
         <div className="fern-frame mb-8 md:mb-10">
           <p
             role="note"
-            className="flex items-start gap-3 rounded-2xl border border-fern-900/15 bg-fern-50/70 px-4 py-3.5 text-sm leading-relaxed text-bark-600 sm:px-5"
+            className="flex items-start gap-3 rounded-2xl border border-fern-900/15 bg-fern-50/70 px-4 py-3.5 text-small leading-relaxed text-bark-600 sm:px-5"
           >
             <Info size={18} strokeWidth={2} aria-hidden="true" className="mt-0.5 shrink-0 text-coral-700" />
             <span className="min-w-0">
@@ -200,7 +200,7 @@ export default function Courses() {
               <aside aria-label="Course filters" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
                 <SearchBox value={query} onChange={setQuery} disabled={!ready} />
                 <div className="mt-5 rounded-[2rem] bg-cream-100 p-3">
-                  <p className="px-3 pb-2 pt-1 font-headline text-lg italic text-coral-700">Course type</p>
+                  <p className="px-3 pb-2 pt-1 font-headline text-h5 italic text-coral-700">Course type</p>
                   {typeFilter}
                 </div>
                 {clearAll}
@@ -213,11 +213,11 @@ export default function Courses() {
                   onClick={() => setDrawerOpen(true)}
                   disabled={!ready}
                   aria-haspopup="dialog"
-                  className="pill-fern h-12 shrink-0 px-5 py-0 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+                  className="pill-fern h-12 shrink-0 px-5 py-0 text-small disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Filters
                   {activeFilterCount > 0 && (
-                    <span className="grid size-5 place-items-center rounded-full bg-coral-500 text-xs text-fern-950">
+                    <span className="grid size-5 place-items-center rounded-full bg-coral-500 text-caption text-fern-950">
                       <span className="sr-only">, active: </span>
                       {activeFilterCount}
                     </span>
@@ -233,7 +233,7 @@ export default function Courses() {
           )}
 
           <div className="min-w-0">
-            <p role="status" aria-live="polite" className="min-h-7 font-headline text-lg italic text-bark-600">
+            <p role="status" aria-live="polite" className="min-h-7 font-headline text-h5 italic text-bark-600">
               {status === 'loading' && 'Loading courses…'}
               {ready &&
                 visibleCourses.length > 0 &&
@@ -260,7 +260,7 @@ export default function Courses() {
             )}
 
             {unknownType && courses.length > 0 && (
-              <p className="mt-4 rounded-[1.5rem] bg-coral-100 px-5 py-3 text-sm font-medium text-coral-700">
+              <p className="mt-4 rounded-[1.5rem] bg-coral-100 px-5 py-3 text-small font-medium text-coral-700">
                 No {typeLabel(unknownType)} courses are listed right now. Showing all courses.
               </p>
             )}
@@ -339,7 +339,7 @@ export default function Courses() {
                       </span>
                     </button>
                   ) : (
-                    <p className="font-headline text-lg italic text-bark-600">
+                    <p className="font-headline text-h5 italic text-bark-600">
                       All {visibleCourses.length} courses shown
                     </p>
                   )}
@@ -368,10 +368,10 @@ export default function Courses() {
               <div aria-hidden="true" className="absolute -right-16 -top-36 -z-10 size-64 rounded-full bg-coral-500/80" />
               <div aria-hidden="true" className="absolute -bottom-36 -left-20 -z-10 size-64 rounded-full border-[3rem] border-lilac-300/25" />
               <div className="max-w-2xl">
-                <h2 id="courses-cta-heading" className="text-4xl font-medium leading-[1.08] md:text-6xl">
+                <h2 id="courses-cta-heading" className="text-h2 font-medium">
                   Ready to deepen your <Accent tone="text-coral-300">oncology knowledge?</Accent>
                 </h2>
-                <p className="mt-5 text-lg leading-relaxed text-cream-50">
+                <p className="mt-5 text-lead leading-relaxed text-cream-50">
                   Compare courses, or send us your question and we will help you find the right fit.
                 </p>
               </div>

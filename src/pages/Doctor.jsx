@@ -87,7 +87,7 @@ function DepartmentTabs({ options, active, onChange }) {
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option)}
-            className={`relative min-h-11 shrink-0 snap-center whitespace-nowrap rounded-full px-5 text-sm font-bold transition-colors duration-300 ${
+            className={`relative min-h-11 shrink-0 snap-center whitespace-nowrap rounded-full px-5 text-small font-bold transition-colors duration-300 ${
               selected ? 'text-cream-50' : 'text-fern-900 hover:text-coral-700'
             }`}
           >
@@ -108,7 +108,7 @@ function NoDoctorsPanel({ onReset }) {
         <circle cx="104" cy="20" r="12" className="fill-lilac-300" />
         <circle cx="14" cy="62" r="9" className="fill-fern-300" />
       </svg>
-      <p className="mt-6 font-headline text-2xl font-medium text-fern-950 md:text-3xl">
+      <p className="mt-6 font-headline text-h3 font-medium text-fern-950">
         No doctors in this department yet
       </p>
       <button type="button" onClick={onReset} className="pill-fern mt-7">
@@ -143,17 +143,17 @@ export default function Doctor() {
             <div className="motion-safe:animate-wipe-in">
               <Kicker>Our Medical Experts</Kicker>
             </div>
-            <h1 className="mt-4 text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[1.04] text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+            <h1 className="mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
               Meet Our Expert <Accent>Oncology Doctors</Accent>
             </h1>
           </div>
           <div className="motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
             {/* TODO: confirm the faculty claim (which areas the faculty teach) with the academic team. */}
-            <p className="text-lg leading-relaxed text-bark-600">
+            <p className="text-lead leading-relaxed text-bark-600">
               Our faculty teach across the oncology areas covered by our programs, from clinical and surgical oncology
               to hemato-oncology, gynecologic oncology and neuro-oncology.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-fern-900">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-small font-bold text-fern-900">
               <Icon
                 path="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1 M9.5 10a3 3 0 100-6 3 3 0 000 6z M21 19v-1a4 4 0 00-3-3.87 M16 4.13a3 3 0 010 5.74"
                 className="size-4"
@@ -170,7 +170,7 @@ export default function Doctor() {
             {departments.length > 1 && (
               <DepartmentTabs options={[ALL, ...departments]} active={department} onChange={setDepartment} />
             )}
-            <p role="status" aria-live="polite" className="font-headline text-lg italic text-bark-600">
+            <p role="status" aria-live="polite" className="font-headline text-h5 italic text-bark-600">
               Showing {shown.length} of {oncologyDoctors.length} doctors
             </p>
           </div>
@@ -195,7 +195,7 @@ export default function Doctor() {
           {/* Only shown once the faculty and their credentials are confirmed. */}
           {FACULTY_CONFIRMED && (
             <Unveil className="mt-12">
-              <p className="flex items-center justify-center gap-3 rounded-[2rem] bg-fern-100 px-6 py-4 text-center font-headline text-lg font-medium text-fern-900 md:rounded-full md:text-xl">
+              <p className="flex items-center justify-center gap-3 rounded-[2rem] bg-fern-100 px-6 py-4 text-center font-headline text-h5 font-medium text-fern-900 md:rounded-full">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-fern-900 text-cream-50">
                   <Icon path="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z M9 12l2 2 4-4" className="size-5" />
                 </span>
@@ -212,7 +212,7 @@ export default function Doctor() {
             <div className="relative isolate flex flex-col items-start gap-8 overflow-hidden rounded-[2.5rem] bg-linear-to-br from-fern-950 via-fern-800 to-fern-600 px-6 py-14 text-cream-50 md:rounded-[4rem] md:px-16 md:py-20 lg:flex-row lg:items-center lg:justify-between">
               <div aria-hidden="true" className="absolute -right-16 -top-36 -z-10 size-64 rounded-full bg-coral-500/80" />
               <div aria-hidden="true" className="absolute -bottom-36 -left-20 -z-10 size-64 rounded-full border-[3rem] border-lilac-300/25" />
-              <h2 id="doctor-cta-heading" className="max-w-xl text-4xl font-medium leading-[1.08] md:text-6xl">
+              <h2 id="doctor-cta-heading" className="max-w-xl text-h2 font-medium">
                 Want to learn from <Accent tone="text-coral-300">our faculty?</Accent>
               </h2>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0">

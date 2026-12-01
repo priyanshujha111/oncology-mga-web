@@ -60,7 +60,7 @@ function Trail({ items, frameClass, structuredData = true }) {
   return (
     <>
       {structuredData && <BreadcrumbJsonLd items={items} />}
-      <nav aria-label="Breadcrumb" className={`${frameClass} py-3 text-sm text-ink-600`}>
+      <nav aria-label="Breadcrumb" className={`${frameClass} py-3 text-small text-ink-600`}>
         <ol className="flex min-w-0 items-center gap-1.5">
           {items.map((item, index) => {
             const isLast = index === items.length - 1

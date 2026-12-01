@@ -7,7 +7,7 @@ const SCROLL_THRESHOLD = 12
 
 const MOBILE_MENU_ID = 'primary-nav'
 
-const linkBase = 'border-b-2 pb-1 text-sm font-medium uppercase tracking-[0.15em] transition-colors duration-200'
+const linkBase = 'border-b-2 pb-1 text-small font-medium uppercase tracking-[0.15em] transition-colors duration-200'
 
 // `solid` = white bar (scrolled, other pages, or mobile menu open); otherwise the dark bar at the top of Home
 function navClass(solid) {
@@ -22,7 +22,7 @@ function navClass(solid) {
 }
 
 const buttonBase =
-  'inline-flex h-10 items-center justify-center rounded-sm px-6 text-sm font-semibold transition-colors duration-200'
+  'inline-flex h-10 items-center justify-center rounded-sm px-6 text-small font-semibold transition-colors duration-200'
 
 export default function Header() {
   const { pathname } = useLocation()
@@ -126,12 +126,12 @@ export default function Header() {
             <span>
               {/* The name needs xl width next to the logo; without a logo it always shows. */}
               <span
-                className={`${logoFailed ? 'block' : 'hidden xl:block'} whitespace-nowrap font-display text-lg font-bold leading-tight transition-colors duration-300 ${textColor}`}
+                className={`${logoFailed ? 'block' : 'hidden xl:block'} whitespace-nowrap font-display text-h5 font-bold leading-tight transition-colors duration-300 ${textColor}`}
               >
                 {site.name}
               </span>
               <span
-                className={`block text-xs font-semibold uppercase leading-tight tracking-[0.25em] transition-colors duration-300 xl:text-[10px] ${
+                className={`block text-caption font-semibold uppercase leading-tight tracking-[0.25em] transition-colors duration-300 ${
                   solid ? 'text-accent-700' : 'text-accent-300'
                 }`}
               >

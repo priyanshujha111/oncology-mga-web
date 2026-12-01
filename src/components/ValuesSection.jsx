@@ -47,10 +47,10 @@ export default function ValuesSection() {
                   <span className="grid size-12 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/value:rotate-[18deg] motion-reduce:transition-none md:size-14">
                     <Icon path={value.icon} className="size-6" />
                   </span>
-                  <h3 className="text-3xl font-medium text-fern-950 transition-colors duration-300 group-hover/value:text-coral-700 md:text-5xl">
+                  <h3 className="text-h3 font-medium text-fern-950 transition-colors duration-300 group-hover/value:text-coral-700">
                     {value.title}
                   </h3>
-                  <p className="text-lg leading-relaxed text-bark-600">{value.description}</p>
+                  <p className="text-lead leading-relaxed text-bark-600">{value.description}</p>
                 </div>
               </Unveil>
             </li>

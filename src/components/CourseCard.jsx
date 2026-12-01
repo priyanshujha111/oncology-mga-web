@@ -42,13 +42,13 @@ export default function CourseCard({ course }) {
           ) : (
             <CellPlaceholder />
           )}
-          <p className="absolute left-3 top-3 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-fern-900">
+          <p className="absolute left-3 top-3 rounded-full bg-white px-3.5 py-1.5 text-caption font-bold text-fern-900">
             {typeLabel(course.type)}
           </p>
         </div>
 
         <div className="flex flex-1 flex-col p-5 @xl:px-7 @xl:py-5">
-          <h3 className="text-2xl font-medium leading-tight text-fern-950">{course.title}</h3>
+          <h3 className="text-h4 font-medium text-fern-950">{course.title}</h3>
           {/* flex-1 on a wrapper, not the clamped <p>, or a 4th line peeks out below the clamp */}
           <div className="mt-3 flex-1">
             <p className="line-clamp-3 leading-relaxed text-bark-600">{course.description}</p>
@@ -60,8 +60,8 @@ export default function CourseCard({ course }) {
                 <Icon path={clockPath} className="size-4" />
               </span>
               <div>
-                <dt className="text-xs text-bark-600">Duration</dt>
-                <dd className="text-sm font-bold text-fern-950">{course.durationMonths} months</dd>
+                <dt className="text-caption text-bark-600">Duration</dt>
+                <dd className="text-small font-bold text-fern-950">{course.durationMonths} months</dd>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
@@ -69,8 +69,8 @@ export default function CourseCard({ course }) {
                 <Icon path={tagPath} className="size-4" />
               </span>
               <div>
-                <dt className="text-xs text-bark-600">Registration Fee</dt>
-                <dd className="text-sm font-bold text-fern-950">{formatFee(course.registrationFee)}</dd>
+                <dt className="text-caption text-bark-600">Registration Fee</dt>
+                <dd className="text-small font-bold text-fern-950">{formatFee(course.registrationFee)}</dd>
               </div>
             </div>
           </dl>
@@ -79,14 +79,14 @@ export default function CourseCard({ course }) {
             <Link
               to={`/contact?course=${course.slug}`}
               aria-label={`Enquire: ${course.title}`}
-              className="flex-1 rounded-full bg-coral-100 px-6 py-3 text-center text-sm font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 group-hover/course:bg-coral-500 hover:group-hover/course:bg-fern-900 @xl:flex-none"
+              className="flex-1 rounded-full bg-coral-100 px-6 py-3 text-center text-small font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 group-hover/course:bg-coral-500 hover:group-hover/course:bg-fern-900 @xl:flex-none"
             >
               Enquire Now
             </Link>
             <Link
               to={`/courses/${course.slug}`}
               aria-label={`View details: ${course.title}`}
-              className="flex-1 whitespace-nowrap rounded-full py-3 text-center text-sm font-bold text-fern-900 underline decoration-coral-500 decoration-2 underline-offset-4 hover:text-coral-700 @xl:flex-none"
+              className="flex-1 whitespace-nowrap rounded-full py-3 text-center text-small font-bold text-fern-900 underline decoration-coral-500 decoration-2 underline-offset-4 hover:text-coral-700 @xl:flex-none"
             >
               View Details
             </Link>
@@ -124,7 +124,7 @@ export function CourseCardSkeleton() {
 export function StatePanel({ title, actions, children }) {
   return (
     <div className="mx-auto max-w-xl rounded-xl border border-mist-200 bg-white p-8 text-center shadow-card md:p-10">
-      <h3 className="text-2xl font-semibold text-primary-900">{title}</h3>
+      <h3 className="text-h4 font-semibold text-primary-900">{title}</h3>
       <p className="mt-3 leading-relaxed text-ink-600">{children}</p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">{actions}</div>
     </div>

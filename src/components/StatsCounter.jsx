@@ -80,14 +80,14 @@ function StatCard({ label, Icon, value, start, index }) {
       <span className="grid size-11 place-items-center rounded-2xl bg-fern-300/10 text-fern-300 transition-colors duration-300 group-hover/stat:bg-fern-300/20">
         <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
       </span>
-      <dd className="mt-5 font-headline text-4xl font-medium leading-none tabular-nums sm:text-5xl lg:text-6xl">
+      <dd className="mt-5 font-headline text-stat font-medium tabular-nums">
         {/* Screen readers get the final number once; the animated digits are visual only */}
         <span className="sr-only">{formatted}</span>
         <span aria-hidden="true" className="bg-linear-to-br from-fern-300 to-fern-100 bg-clip-text text-transparent">
           {count.toLocaleString('en-IN')}+
         </span>
       </dd>
-      <dt className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-fern-100 sm:text-sm">{label}</dt>
+      <dt className="mt-3 text-caption font-semibold uppercase tracking-[0.14em] text-fern-100 sm:text-small">{label}</dt>
     </div>
   )
 }
@@ -111,10 +111,10 @@ export default function StatsCounter() {
     <section aria-labelledby="stats-heading" className="bg-fern-900 py-16 text-cream-50 md:py-24">
       <div className="fern-frame">
         <div className="text-center">
-          <h2 id="stats-heading" className="font-headline text-4xl font-medium md:text-5xl">
+          <h2 id="stats-heading" className="font-headline text-h2 font-medium">
             MGA at a <span className="italic text-coral-300">Glance</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-fern-100 md:text-lg">
+          <p className="mx-auto mt-3 max-w-xl text-lead text-fern-100">
             Live numbers from the full Medical Global Academy course catalogue, across every specialty.
           </p>
         </div>

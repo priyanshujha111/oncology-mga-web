@@ -9,7 +9,7 @@ export default function CoursesButton({ className = '' }) {
       href={COURSES_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-coral-300/50 px-3.5 py-1.5 text-sm font-semibold text-cream-50 transition-[color,border-color,box-shadow] duration-200 hover:border-coral-300 hover:text-coral-300 hover:shadow-[0_0_16px_rgb(232_95_64/0.35)] motion-reduce:transition-none ${className}`}
+      className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-coral-300/50 px-3.5 py-1.5 text-small font-semibold text-cream-50 transition-[color,border-color,box-shadow] duration-200 hover:border-coral-300 hover:text-coral-300 hover:shadow-[0_0_16px_rgb(232_95_64/0.35)] motion-reduce:transition-none ${className}`}
     >
       MGA All Courses
       <ArrowUpRight

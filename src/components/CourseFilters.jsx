@@ -20,7 +20,7 @@ export function SearchBox({ value, onChange, disabled, className = '' }) {
         onChange={(event) => onChange(event.target.value)}
         disabled={disabled}
         placeholder="Search by course title"
-        className="h-12 w-full rounded-full border-2 border-fern-900 bg-white pl-10 pr-4 text-sm text-fern-950 placeholder:text-bark-600 disabled:cursor-not-allowed disabled:border-cream-200"
+        className="h-12 w-full rounded-full border-2 border-fern-900 bg-white pl-10 pr-4 text-small text-fern-950 placeholder:text-bark-600 disabled:cursor-not-allowed disabled:border-cream-200"
       />
     </div>
   )
@@ -40,13 +40,13 @@ export function TypeFilter({ options, all, selected, counts, ready, onSelect }) 
             aria-pressed={active}
             disabled={!ready}
             onClick={() => onSelect(type)}
-            className={`flex min-h-11 items-center justify-between gap-3 rounded-full px-5 text-left text-sm font-bold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${
+            className={`flex min-h-11 items-center justify-between gap-3 rounded-full px-5 text-left text-small font-bold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${
               active ? 'bg-fern-900 text-cream-50' : 'text-fern-900 hover:bg-fern-100'
             }`}
           >
             {type === all ? all : typeLabel(type)}
             {ready && (
-              <span className={`text-xs font-medium ${active ? 'text-fern-100' : 'text-bark-600'}`}>
+              <span className={`text-caption font-medium ${active ? 'text-fern-100' : 'text-bark-600'}`}>
                 {counts[type] || 0}
               </span>
             )}
@@ -87,7 +87,7 @@ export function FilterDrawer({ open, onClose, resultCount, children }) {
       className="m-0 mt-auto max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[2rem] bg-cream-50 p-6 backdrop:bg-fern-950/60 motion-safe:animate-sheet-up"
     >
       <div className="flex items-center justify-between gap-4">
-        <p className="font-headline text-2xl font-medium text-fern-950">Filters</p>
+        <p className="font-headline text-h4 font-medium text-fern-950">Filters</p>
         <button
           type="button"
           onClick={onClose}

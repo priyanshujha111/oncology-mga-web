@@ -3,7 +3,7 @@ export default function Field({ label, name, id = name, error, as: Control = 'in
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-small font-semibold">
         {label}
       </label>
       <Control
@@ -17,7 +17,7 @@ export default function Field({ label, name, id = name, error, as: Control = 'in
         {...controlProps}
       />
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-700">
+        <p id={errorId} className="mt-1.5 text-small text-red-700">
           {error}
         </p>
       )}

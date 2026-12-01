@@ -8,7 +8,7 @@ import Icon from './Icon.jsx'
 const LOOP_COPIES = [0, 1, 2, 3, 4, 5]
 
 export function Kicker({ tone = 'text-coral-700', children }) {
-  return <p className={`font-headline text-xl italic ${tone}`}>{children}</p>
+  return <p className={`font-headline text-h5 italic ${tone}`}>{children}</p>
 }
 
 export function Accent({ tone = 'text-coral-700', children }) {
@@ -53,7 +53,7 @@ export function SectionTitle({ id, kicker, align = 'text-left', children }) {
   return (
     <div className={align}>
       <Kicker>{kicker}</Kicker>
-      <h2 id={id} className="mt-3 text-4xl font-medium leading-[1.08] text-fern-950 md:text-6xl">
+      <h2 id={id} className="mt-3 text-h2 font-medium text-fern-950">
         {children}
       </h2>
     </div>
