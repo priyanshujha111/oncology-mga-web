@@ -62,10 +62,15 @@ export function SectionTitle({ id, kicker, align = 'text-left', children }) {
 
 // Endless strip of chips. Only the first copy of the list is exposed to screen readers.
 // Reduced-motion users get that one list, wrapped and still.
-export function LoopStrip({ label, items, renderChip }) {
+// `seconds` is how long one loop takes (the default suits a short list); a longer list needs more
+// time to scroll at the same speed.
+export function LoopStrip({ label, items, renderChip, seconds = 70 }) {
   return (
     <div className="overflow-hidden">
-      <div className="flex w-max hover:[animation-play-state:paused] motion-safe:animate-drift motion-reduce:w-full">
+      <div
+        style={{ animationDuration: `${seconds}s` }}
+        className="flex w-max hover:[animation-play-state:paused] motion-safe:animate-drift motion-reduce:w-full"
+      >
         {LOOP_COPIES.map((copy) => (
           <ul
             key={copy}

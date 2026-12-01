@@ -213,7 +213,39 @@ const accreditationDetails = [
 ]
 
 // TODO: confirm these hospitals are partners for the oncology programs.
-const hospitals = ['Medanta', 'Fortis', 'Manipal Hospitals', 'Jeeban Suraksha Hospital', 'Max Hospital']
+const hospitals = [
+  'Medanta',
+  'Fortis',
+  'Manipal Hospitals',
+  'Jeeban Suraksha Hospital',
+  'Max Hospital',
+  'Adarsh Hospital',
+  'Arias Hospital (Maternity Hospital)',
+  'Criticare Hospital',
+  'Curasia Hospital',
+  'Dhanashree Hospital',
+  'Divine Heart Hospital',
+  'EMM Hospital & Research Centre',
+  'Fauziya Hospital',
+  'IK Hospital',
+  'Kurla Nursing Home',
+  'Lunge Multi Speciality Hospital',
+  'Mathan Hospital',
+  'Matoshree Hospital',
+  'Medinity Hospital',
+  'Meitra Hospital',
+  'Noida International Institute of Medical Sciences',
+  'Palm View Elite Health',
+  'Pushpagiri Institute of Medical Sciences & Research Centre',
+  'Radha Krishna Hospital',
+  'Shivam Hospital',
+  'Silver Streak Super Speciality Hospital',
+  'Sparsh Hospital',
+  'TSS Shripad Hegde Kadave Institute of Medical Science',
+  'Under the Layers Clinic',
+  'Vennela Hospital',
+  'Vijaya Diagnostics',
+]
 
 // DRAFT COPY: text supplied by the academy, pending approval from each named doctor before
 // publishing. Names are spelled exactly as provided.
@@ -781,8 +813,10 @@ function HospitalStrip() {
       </h2>
       {/* Edges fade out, so the strip reads as continuing past the screen rather than being cut off. */}
       <div className="mt-10 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        {/* 585s keeps the 31-name strip at the same reading speed the old 5-name strip had (~47px/s). */}
         <LoopStrip
           items={hospitals}
+          seconds={585}
           renderChip={(hospital) => (
             <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 font-headline text-h5 font-medium text-fern-900">
               <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-fern-100 font-bold">
