@@ -66,7 +66,7 @@ const enquiryTopics = [
   },
   {
     title: 'How to enroll',
-    line: 'Ask about the steps to enroll, and the online and clinical training parts.',
+    line: 'Ask about the steps to enroll, the online classes and the fee instalments.',
     icon: 'M12 15a6 6 0 100-12 6 6 0 000 12z M8.2 13.9L7 22l5-3 5 3-1.2-8.1',
   },
 ]
