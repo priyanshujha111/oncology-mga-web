@@ -356,7 +356,6 @@ function Hero() {
 
         <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border border-fern-900/15 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(5_40_31/0.45)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] md:flex-row md:items-center md:justify-between md:rounded-full md:p-2 md:pl-6">
           <nav aria-label="Browse courses by type" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
-            <span className="mr-2 text-small font-medium text-bark-600">Browse by</span>
             {courseTypeLinks.map((link) => (
               <Link
                 key={link.to}
