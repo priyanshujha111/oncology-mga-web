@@ -44,11 +44,12 @@ const heroSeals = [
   },
 ]
 
+// phoneFirst: on phones (below sm) these chips move to the top of the list.
 const heroTrust = [
   { label: 'CPD Accredited', icon: shieldCheckPath },
-  { label: 'Specialist-led Faculty', icon: peoplePath },
+  { label: 'Specialist-led Faculty', icon: peoplePath, phoneFirst: true },
   { label: 'Online & Hybrid', icon: 'M3 5h18v11H3z M8 20h8 M12 16v4' },
-  { label: 'Case-based Learning', icon: clipboardPath },
+  { label: 'Case-based Learning', icon: clipboardPath, phoneFirst: true },
 ]
 
 // TODO: confirm the faculty, curriculum and guideline claims below with the academic team.
@@ -379,7 +380,7 @@ function Hero() {
           {heroTrust.map((item) => (
             <li
               key={item.label}
-              className="inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white/80 px-4 py-2 text-small font-semibold text-fern-900"
+              className={`inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white/80 px-4 py-2 text-small font-semibold text-fern-900 ${item.phoneFirst ? 'max-sm:-order-1' : ''}`}
             >
               <Icon path={item.icon} className="size-4 shrink-0" />
               {item.label}
