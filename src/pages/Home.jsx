@@ -8,6 +8,7 @@ import Icon from '../components/Icon.jsx'
 import ImageLightbox from '../components/ImageLightbox.jsx'
 import OncologyIllustration from '../components/OncologyIllustration.jsx'
 import Seo from '../components/Seo.jsx'
+import { useHospitals } from '../data/hospitalApi.js'
 import { getFeaturedCourses, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyDoctors } from '../data/oncologyDoctors.js'
 import { oncologyFaqs } from '../data/oncologyFaqs.js'
@@ -213,40 +214,6 @@ const accreditationDetails = [
   },
 ]
 
-// TODO: confirm these hospitals are partners for the oncology programs.
-const hospitals = [
-  'Medanta',
-  'Fortis',
-  'Manipal Hospitals',
-  'Jeeban Suraksha Hospital',
-  'Max Hospital',
-  'Adarsh Hospital',
-  'Arias Hospital (Maternity Hospital)',
-  'Criticare Hospital',
-  'Curasia Hospital',
-  'Dhanashree Hospital',
-  'Divine Heart Hospital',
-  'EMM Hospital & Research Centre',
-  'Fauziya Hospital',
-  'IK Hospital',
-  'Kurla Nursing Home',
-  'Lunge Multi Speciality Hospital',
-  'Mathan Hospital',
-  'Matoshree Hospital',
-  'Medinity Hospital',
-  'Meitra Hospital',
-  'Noida International Institute of Medical Sciences',
-  'Palm View Elite Health',
-  'Pushpagiri Institute of Medical Sciences & Research Centre',
-  'Radha Krishna Hospital',
-  'Shivam Hospital',
-  'Silver Streak Super Speciality Hospital',
-  'Sparsh Hospital',
-  'TSS Shripad Hegde Kadave Institute of Medical Science',
-  'Under the Layers Clinic',
-  'Vennela Hospital',
-  'Vijaya Diagnostics',
-]
 
 // DRAFT COPY: text supplied by the academy, pending approval from each named doctor before
 // publishing. Names are spelled exactly as provided.
@@ -788,27 +755,84 @@ function FacultyPortraits() {
   )
 }
 
-function HospitalStrip() {
+const hospitalChipClass =
+  'inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 text-h5 font-medium text-fern-900'
+
+// The badge shows the hospital's logo, or its initial when there is no logo or the image fails to
+// load (several logos are hot-linked from the hospitals' own sites).
+function HospitalChip({ hospital }) {
+  const [logoFailed, setLogoFailed] = useState(false)
+  const showLogo = hospital.logo && !logoFailed
+
   return (
-    <section aria-labelledby="hospitals-heading" className="bg-cream-100 py-16 md:py-20">
+    <span className={hospitalChipClass}>
+      <span
+        aria-hidden="true"
+        className={`grid size-10 shrink-0 place-items-center overflow-hidden rounded-full font-bold ${
+          showLogo ? 'bg-white ring-1 ring-fern-900/10' : 'bg-fern-100'
+        }`}
+      >
+        {showLogo ? (
+          <img
+            src={hospital.logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setLogoFailed(true)}
+            className="size-full object-contain p-1"
+          />
+        ) : (
+          hospital.name[0]
+        )}
+      </span>
+      {hospital.name}
+    </span>
+  )
+}
+
+// Same chips, empty, while the list loads, so the section keeps its height and nothing jumps.
+const SKELETON_NAME_WIDTHS = ['w-40', 'w-28', 'w-48', 'w-32', 'w-44', 'w-36', 'w-28', 'w-40']
+
+function HospitalStripSkeleton() {
+  return (
+    <div className="flex gap-3 overflow-hidden motion-safe:animate-pulse">
+      <span className="sr-only">Loading hospitals…</span>
+      {SKELETON_NAME_WIDTHS.map((width, index) => (
+        <span key={index} aria-hidden="true" className={`${hospitalChipClass} shrink-0`}>
+          <span className="size-10 rounded-full bg-fern-100" />
+          <span className={`h-3 rounded-full bg-fern-100 ${width}`} />
+        </span>
+      ))}
+    </div>
+  )
+}
+
+// One chip passes in about 19s, the reading speed of the original strip (585s for 31 names, ~47px/s),
+// so the strip moves at the same pace however many hospitals the API returns.
+const SECONDS_PER_HOSPITAL = 585 / 31
+
+function HospitalStrip() {
+  // Fetched after the first render, so the rest of the page never waits for it.
+  const { hospitals, loading } = useHospitals()
+
+  return (
+    <section aria-labelledby="hospitals-heading" aria-busy={loading} className="bg-cream-100 py-16 md:py-20">
       <h2 id="hospitals-heading" className="text-center text-h3 font-medium text-fern-950">
         Our Hospital Network
       </h2>
       {/* Edges fade out, so the strip reads as continuing past the screen rather than being cut off. */}
       <div className="mt-10 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        {/* 585s keeps the 31-name strip at the same reading speed the old 5-name strip had (~47px/s). */}
-        <LoopStrip
-          items={hospitals}
-          seconds={585}
-          renderChip={(hospital) => (
-            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 text-h5 font-medium text-fern-900">
-              <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-fern-100 font-bold">
-                {hospital[0]}
-              </span>
-              {hospital}
-            </span>
-          )}
-        />
+        {loading ? (
+          <HospitalStripSkeleton />
+        ) : (
+          <LoopStrip
+            items={hospitals}
+            itemKey={(hospital) => hospital.name}
+            seconds={Math.round(hospitals.length * SECONDS_PER_HOSPITAL)}
+            renderChip={(hospital) => <HospitalChip hospital={hospital} />}
+          />
+        )}
       </div>
     </section>
   )

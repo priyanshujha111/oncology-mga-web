@@ -86,7 +86,8 @@ export function SectionTitle({ id, kicker, align = 'text-left', children }) {
 // Reduced-motion users get that one list, wrapped and still.
 // `seconds` is how long one loop takes (the default suits a short list); a longer list needs more
 // time to scroll at the same speed.
-export function LoopStrip({ label, items, renderChip, seconds = 70 }) {
+// Items are strings by default; for objects, `itemKey` returns a unique string for each.
+export function LoopStrip({ label, items, renderChip, itemKey = (item) => item, seconds = 70 }) {
   return (
     <div className="overflow-hidden">
       <div
@@ -103,7 +104,7 @@ export function LoopStrip({ label, items, renderChip, seconds = 70 }) {
             }`}
           >
             {items.map((item) => (
-              <li key={item} className="shrink-0">
+              <li key={itemKey(item)} className="shrink-0">
                 {renderChip(item)}
               </li>
             ))}
