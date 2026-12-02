@@ -4,6 +4,7 @@ import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import DoctorCard from '../components/DoctorCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import { Accent, LoopStrip, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
+import HospitalLogo from '../components/HospitalLogo.jsx'
 import Icon from '../components/Icon.jsx'
 import ImageLightbox from '../components/ImageLightbox.jsx'
 import OncologyIllustration from '../components/OncologyIllustration.jsx'
@@ -758,8 +759,13 @@ function FacultyPortraits() {
 const hospitalChipClass =
   'inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 text-h5 font-medium text-fern-900'
 
-// The badge shows the hospital's logo, or its initial when there is no logo or the image fails to
-// load (several logos are hot-linked from the hospitals' own sites).
+// Every chip starts with the same 80×40 plate, a pill set inside the chip's pill, whatever the
+// logo's shape. Its padding leaves HospitalLogo's 64×32 logo area.
+const hospitalPlateClass = 'grid h-10 w-20 shrink-0 place-items-center overflow-hidden rounded-full px-2 py-1'
+
+// The plate shows the hospital's logo, or its initial when there is no logo or the image fails to
+// load (several logos are hot-linked from the hospitals' own sites). Until the logo is ready the
+// plate stays plain white: no placeholder effect to clear.
 function HospitalChip({ hospital }) {
   const [logoFailed, setLogoFailed] = useState(false)
   const showLogo = hospital.logo && !logoFailed
@@ -768,23 +774,9 @@ function HospitalChip({ hospital }) {
     <span className={hospitalChipClass}>
       <span
         aria-hidden="true"
-        className={`grid size-10 shrink-0 place-items-center overflow-hidden rounded-full font-bold ${
-          showLogo ? 'bg-white ring-1 ring-fern-900/10' : 'bg-fern-100'
-        }`}
+        className={`${hospitalPlateClass} ${showLogo ? 'bg-white ring-1 ring-fern-900/10' : 'bg-fern-100 font-bold'}`}
       >
-        {showLogo ? (
-          <img
-            src={hospital.logo}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setLogoFailed(true)}
-            className="size-full object-contain p-1"
-          />
-        ) : (
-          hospital.name[0]
-        )}
+        {showLogo ? <HospitalLogo src={hospital.logo} onError={() => setLogoFailed(true)} /> : hospital.name[0]}
       </span>
       {hospital.name}
     </span>
@@ -800,7 +792,7 @@ function HospitalStripSkeleton() {
       <span className="sr-only">Loading hospitals…</span>
       {SKELETON_NAME_WIDTHS.map((width, index) => (
         <span key={index} aria-hidden="true" className={`${hospitalChipClass} shrink-0`}>
-          <span className="size-10 rounded-full bg-fern-100" />
+          <span className={`${hospitalPlateClass} bg-fern-100`} />
           <span className={`h-3 rounded-full bg-fern-100 ${width}`} />
         </span>
       ))}
