@@ -23,21 +23,21 @@ export const oncologyFaqs = [
   {
     question: 'What Is the Difference Between an Oncology Fellowship and a PG Diploma?',
     answer:
-      'A Fellowship in Oncology is generally more in-depth and case-based, often expected to carry more weight for doctors building a specialised oncology-adjacent practice. A PG Diploma is typically shorter and broader, better suited to doctors who want foundational oncology knowledge without the deeper time commitment. Both are non-clinical, non-lab-based academic credentials rather than hands-on residency training.',
+      'A Fellowship in Oncology is generally more in-depth and case-based, often carrying more weight for doctors building a specialised oncology-adjacent practice. A PG Diploma is typically shorter and broader, better suited to doctors who want foundational oncology knowledge without the deeper time commitment. Both are academic credentials rather than hands-on residency training.',
   },
   {
     question: 'Do Oncology Courses Provide a Recognised Certificate?',
     answer:
-      'Reputable programs issue a certificate only on completion (including full fee payment), and the better ones carry third-party accreditation — CPD and ACTD alignment are two credentials worth checking for, since both are independently verifiable rather than just claimed on a brochure.',
+      'Reputable programs issue a certificate only on completion, and the better ones carry third-party accreditation — CPD and ACTD alignment are two credentials worth checking for, since both are independently verifiable rather than just claimed on a brochure.',
   },
   {
     question: 'What Is the Duration of Oncology Courses?',
     answer:
-      'Durations vary by program structure — PG Diplomas tend to run shorter than Fellowships, since fellowships go deeper into case-based learning. Doctors enrolling part-time while working should confirm the exact course length and weekly time commitment before enrolling, since it affects how the EMI/instalment schedule lines up with the course calendar.',
+      'Durations vary by program structure — PG Diplomas tend to run shorter than Fellowships, since fellowships go deeper into case-based learning. Doctors enrolling part-time while working should confirm the exact course length and weekly time commitment before enrolling.',
   },
   {
     question: 'How Can I Apply for an Oncology Course?',
     answer:
-      "The usual process is: check eligibility against your degree, review the syllabus and accreditation, then apply directly through the program's website or admissions team. Most programs offer fee payment in instalments rather than a lump sum, so it's worth confirming the instalment structure and what happens to your certificate if payments lapse, before you commit.",
+      "The usual process is: check eligibility against your degree, review the syllabus and accreditation, then apply directly through the program's website or admissions team. Most programs offer fee payment in instalments rather than a lump sum, so it's worth confirming the instalment structure before enrolling.",
   },
 ]
