@@ -177,14 +177,14 @@ export default function Doctor() {
 
           {shown.length > 0 ? (
             // The key restarts the entrance animation each time the filter changes.
-            <ul key={department} className="mt-10 grid gap-4 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            <ul key={department} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
               {shown.map((doctor, index) => (
                 <li
                   key={doctor.name}
                   style={{ animationDelay: `${index * CARD_STAGGER_MS}ms` }}
-                  className="motion-safe:animate-wipe-in lg:even:translate-y-14"
+                  className="motion-safe:animate-wipe-in"
                 >
-                  <DoctorCard doctor={doctor} tone={oncologyDoctors.indexOf(doctor)} />
+                  <DoctorCard doctor={doctor} />
                 </li>
               ))}
             </ul>

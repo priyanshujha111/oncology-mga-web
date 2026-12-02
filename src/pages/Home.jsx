@@ -743,10 +743,10 @@ function FacultyPortraits() {
           Meet Our Faculty
         </SectionTitle>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {oncologyDoctors.map((doctor, index) => (
+          {oncologyDoctors.map((doctor) => (
             <li key={doctor.name}>
               <Unveil className="h-full">
-                <DoctorCard doctor={doctor} tone={index} headingLevel="h3" />
+                <DoctorCard doctor={doctor} headingLevel="h3" />
               </Unveil>
             </li>
           ))}
