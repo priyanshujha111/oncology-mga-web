@@ -440,12 +440,14 @@
     transform: scale(0.9);
   }
 
-  /* Typed accent word (<Accent typing>). Each letter stays hidden until its moment (--type-at),
-     then appears at once, like a keystroke. The cursor is drawn after the newest letter only while
-     it is the newest (--type-step); after the last letter it blinks twice and goes away. */
+  /* Typed accent word (<Accent typing>). Each letter is hidden for its first --type-at of the page,
+     then shown at once, like a keystroke. The cursor is drawn after the newest letter only while it
+     is the newest (--type-step); after the last letter it blinks twice and goes away. Visibility,
+     not opacity: it switches cleanly on the main thread, where a near-zero-length opacity
+     animation could leave late letters stuck invisible. */
   .typed-letter {
     position: relative;
-    animation: type-key 1ms step-end var(--type-at) both;
+    animation: type-key var(--type-at) step-end;
   }
 
   .typed-letter::after {
@@ -457,7 +459,7 @@
     margin-left: 0.04em;
     width: 0.06em;
     background: currentColor;
-    opacity: 0;
+    visibility: hidden;
     animation: caret-pass var(--type-step) step-end var(--type-at);
   }
 
@@ -467,29 +469,27 @@
 }
 
 @keyframes type-key {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+  0%,
+  100% {
+    visibility: hidden;
   }
 }
 
 @keyframes caret-pass {
   0%,
   100% {
-    opacity: 1;
+    visibility: visible;
   }
 }
 
 @keyframes caret-blink {
   0%,
   50% {
-    opacity: 1;
+    visibility: visible;
   }
   25%,
   75%,
   100% {
-    opacity: 0;
+    visibility: hidden;
   }
 }
