@@ -11,8 +11,30 @@ export function Kicker({ tone = 'text-coral-700', children }) {
   return <p className={`text-h5 font-semibold ${tone}`}>{children}</p>
 }
 
-export function Accent({ tone = 'text-coral-700', children }) {
-  return <em className={`font-bold not-italic ${tone}`}>{children}</em>
+// The bold coral word in a heading. With `typing` (plain-text children only) the word is typed out
+// once on load, one letter at a time behind a blinking cursor, which blinks a few times after the
+// last letter and goes away. Each letter is its own span, but the word's text stays intact for search
+// engines and screen readers. The animation lives in .typed-letter (index.css) and only exists when
+// motion is allowed, so reduced-motion users see the whole word straight away.
+const TYPE_START_MS = 350
+const TYPE_STEP_MS = 110
+
+export function Accent({ tone = 'text-coral-700', typing = false, children }) {
+  return (
+    <em className={`font-bold not-italic ${tone}`}>
+      {typing
+        ? [...children].map((letter, index) => (
+            <span
+              key={index}
+              className="typed-letter"
+              style={{ '--type-at': `${TYPE_START_MS + index * TYPE_STEP_MS}ms`, '--type-step': `${TYPE_STEP_MS}ms` }}
+            >
+              {letter}
+            </span>
+          ))
+        : children}
+    </em>
+  )
 }
 
 // Button-style link with an arrow that slides on hover.

@@ -117,7 +117,6 @@
   --animate-morph: morph 14s ease-in-out infinite;
   --animate-drift: drift 70s linear infinite;
   --animate-quote-in: quote-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-letter-in: letter-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-sheet-up: sheet-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
 
@@ -168,13 +167,6 @@
     from {
       opacity: 0;
       transform: translateX(32px);
-    }
-  }
-
-  @keyframes letter-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.35em);
     }
   }
 
@@ -446,5 +438,58 @@
   .unveil[data-effect='scale'][data-shown='false'] {
     opacity: 0;
     transform: scale(0.9);
+  }
+
+  /* Typed accent word (<Accent typing>). Each letter stays hidden until its moment (--type-at),
+     then appears at once, like a keystroke. The cursor is drawn after the newest letter only while
+     it is the newest (--type-step); after the last letter it blinks twice and goes away. */
+  .typed-letter {
+    position: relative;
+    animation: type-key 1ms step-end var(--type-at) both;
+  }
+
+  .typed-letter::after {
+    content: '';
+    position: absolute;
+    top: 0.1em;
+    bottom: 0.05em;
+    left: 100%;
+    margin-left: 0.04em;
+    width: 0.06em;
+    background: currentColor;
+    opacity: 0;
+    animation: caret-pass var(--type-step) step-end var(--type-at);
+  }
+
+  .typed-letter:last-child::after {
+    animation: caret-blink 2s step-end var(--type-at);
+  }
+}
+
+@keyframes type-key {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-pass {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  25%,
+  75%,
+  100% {
+    opacity: 0;
   }
 }
