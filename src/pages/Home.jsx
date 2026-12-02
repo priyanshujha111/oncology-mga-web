@@ -480,13 +480,129 @@ function useCourseRail(itemCount) {
     }
   }, [itemCount])
 
+  const cardStep = (rail) => rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap)
+
   const scrollRail = (direction) => {
     const rail = railRef.current
-    const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap)
-    rail.scrollBy({ left: direction * step, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    rail.scrollBy({ left: direction * cardStep(rail), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }
 
-  return { railRef, canScroll, scrollRail }
+  // Swipe (touch) and click-and-drag (mouse) both move the rail under the pointer and, on release,
+  // settle one card along if the drag passed the threshold, or back where it started if not. The
+  // browser's own touch scrolling would snap a slow half-card swipe back, so the rail takes
+  // horizontal touch itself (touch-action: pan-y) and leaves vertical page scrolling native.
+  const drag = useRef(null)
+
+  const onPointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    const rail = railRef.current
+    drag.current = { pointerId: event.pointerId, startX: event.clientX, lastX: event.clientX, startScroll: rail.scrollLeft, moved: false }
+  }
+
+  const onPointerMove = (event) => {
+    const state = drag.current
+    if (!state || state.pointerId !== event.pointerId) return
+    const rail = railRef.current
+    state.lastX = event.clientX
+    const dx = event.clientX - state.startX
+    if (!state.moved) {
+      if (Math.abs(dx) < DRAG_START_PX) return
+      // Only now does it become a drag, so a plain click on a card still follows its link.
+      state.moved = true
+      rail.setPointerCapture(event.pointerId)
+      rail.style.scrollSnapType = 'none'
+      rail.style.cursor = 'grabbing'
+    }
+    rail.scrollLeft = state.startScroll - dx
+  }
+
+  const endDrag = (event) => {
+    const state = drag.current
+    if (!state || state.pointerId !== event.pointerId) return
+    drag.current = null
+    if (!state.moved) return
+
+    const rail = railRef.current
+    // A cancelled gesture (e.g. the browser took it over as a page scroll) springs back.
+    const dx = event.type === 'pointercancel' ? 0 : state.lastX - state.startX
+    const direction = Math.abs(dx) >= SWIPE_THRESHOLD_PX ? -Math.sign(dx) : 0
+    const maxScroll = rail.scrollWidth - rail.clientWidth
+    const target = Math.min(maxScroll, Math.max(0, state.startScroll + direction * cardStep(rail)))
+
+    // Snapping stays off until the glide finishes, or it would yank the rail mid-animation.
+    const restoreSnap = () => {
+      clearTimeout(fallback)
+      rail.removeEventListener('scrollend', restoreSnap)
+      rail.style.scrollSnapType = ''
+      rail.style.cursor = ''
+    }
+    const fallback = setTimeout(restoreSnap, 800)
+    rail.addEventListener('scrollend', restoreSnap)
+    rail.scrollTo({ left: target, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    if (Math.abs(rail.scrollLeft - target) < 1) restoreSnap()
+
+    // The release would otherwise count as a click on whichever card link is under the cursor.
+    const swallowClick = (clickEvent) => {
+      clickEvent.preventDefault()
+      clickEvent.stopPropagation()
+    }
+    rail.addEventListener('click', swallowClick, { capture: true, once: true })
+    setTimeout(() => rail.removeEventListener('click', swallowClick, { capture: true }), 0)
+  }
+
+  const dragHandlers = {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: endDrag,
+    onPointerCancel: endDrag,
+    // Stops the browser's own link/image drag-and-drop from hijacking the gesture.
+    onDragStart: (event) => event.preventDefault(),
+  }
+
+  return { railRef, canScroll, scrollRail, dragHandlers }
+}
+
+// A drag has to travel this far before it counts as a swipe; anything shorter springs back.
+const SWIPE_THRESHOLD_PX = 50
+// Mouse movement below this is still treated as a click.
+const DRAG_START_PX = 6
+
+// Swipe (touch) and click-and-drag (mouse) for a carousel that changes slides rather than scrolling.
+// Left goes to the next slide, right to the previous one. touch-action: pan-y on the element keeps
+// vertical page scrolling native while handing horizontal finger movement to these handlers.
+function useSwipe({ onNext, onPrevious }) {
+  const start = useRef(null)
+
+  const onPointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    // Buttons inside the area (the dots) keep working as buttons.
+    if (event.target.closest('button, a')) return
+    start.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+    if (event.pointerType === 'mouse') {
+      // Stops the drag from selecting the quote text instead.
+      event.preventDefault()
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
+  }
+
+  const finish = (event, cancelled) => {
+    const origin = start.current
+    if (!origin || origin.pointerId !== event.pointerId) return
+    start.current = null
+    if (cancelled) return
+    const dx = event.clientX - origin.x
+    const dy = event.clientY - origin.y
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) < Math.abs(dy)) return
+    if (dx < 0) onNext()
+    else onPrevious()
+  }
+
+  return {
+    onPointerDown,
+    onPointerUp: (event) => finish(event, false),
+    onPointerCancel: (event) => finish(event, true),
+    onDragStart: (event) => event.preventDefault(),
+  }
 }
 
 function RailArrow({ label, path, disabled, onClick }) {
@@ -506,7 +622,7 @@ function RailArrow({ label, path, disabled, onClick }) {
 function CourseCarousel() {
   const { status, courses } = useOncologyCourses()
   const featured = getFeaturedCourses(courses)
-  const { railRef, canScroll, scrollRail } = useCourseRail(status === 'ready' ? featured.length : 0)
+  const { railRef, canScroll, scrollRail, dragHandlers } = useCourseRail(status === 'ready' ? featured.length : 0)
 
   // The Courses page explains a failed load, so Home just leaves this section out.
   if (status === 'error' || (status === 'ready' && featured.length === 0)) return null
@@ -535,7 +651,8 @@ function CourseCarousel() {
           tabIndex={0}
           aria-label="Featured oncology courses, scroll sideways for more"
           aria-busy={status === 'loading'}
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 pr-2 pt-1"
+          {...(status === 'ready' ? dragHandlers : {})}
+          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto touch-pan-y pb-4 pr-2 pt-1 select-none"
         >
           {status === 'loading'
             ? Array.from({ length: 3 }, (_, index) => (
@@ -836,6 +953,7 @@ function QuoteSlider() {
   const current = testimonials[active]
   const showPrevious = () => setActive((active - 1 + total) % total)
   const showNext = () => setActive((active + 1) % total)
+  const swipeHandlers = useSwipe({ onNext: showNext, onPrevious: showPrevious })
 
   // Left/Right arrow keys move the carousel while focus is on any of its controls.
   const onKeyDown = (event) => {
@@ -873,7 +991,11 @@ function QuoteSlider() {
           </p>
 
           {/* The quote, its author and the dots sit on one quiet white card. */}
-          <div className="mt-10 rounded-[1.75rem] border border-fern-100 bg-white p-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] sm:p-10 md:mt-12 md:p-12">
+          {/* Swiping or dragging across the card changes the testimonial, like the arrows. */}
+          <div
+            {...swipeHandlers}
+            className="mt-10 touch-pan-y rounded-[1.75rem] border border-fern-100 bg-white p-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:p-10 md:mt-12 md:p-12"
+          >
           <div className="grid gap-3 md:grid-cols-[3rem_1fr] md:gap-6">
             {/* The glyph only fills ~40% of its em box, so display size reads as an accent about 1.5× the quote's cap height. */}
             <span
