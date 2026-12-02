@@ -406,7 +406,7 @@ function WhyBento() {
       <div className="fern-frame">
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <Unveil effect="left">
-            <SectionTitle id="why-heading" kicker="Why Choose Us">
+            <SectionTitle id="why-heading" kicker="Why Choose Us" align="text-center md:text-left">
               Learn Oncology the Way <Accent>Specialists Teach It</Accent>
             </SectionTitle>
           </Unveil>
@@ -516,9 +516,9 @@ function CourseCarousel() {
   return (
     <section aria-labelledby="courses-heading" className="rounded-t-[3rem] bg-cream-100 py-20 md:rounded-t-[5rem] md:py-28">
       <div className="fern-frame">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <Unveil effect="left">
-            <SectionTitle id="courses-heading" kicker="Start here">
+        <div className="flex flex-col items-center gap-6">
+          <Unveil effect="left" className="w-full">
+            <SectionTitle id="courses-heading" kicker="Start here" align="text-center">
               Featured Oncology <Accent>Courses</Accent>
             </SectionTitle>
           </Unveil>
@@ -739,7 +739,7 @@ function FacultyPortraits() {
   return (
     <section aria-labelledby="faculty-heading" className="bg-cream-50 py-20 md:py-28">
       <div className="fern-frame">
-        <SectionTitle id="faculty-heading" kicker="The people teaching you">
+        <SectionTitle id="faculty-heading" kicker="The people teaching you" align="text-center">
           Meet Our Faculty
         </SectionTitle>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
