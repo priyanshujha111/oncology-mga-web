@@ -605,14 +605,15 @@ function useSwipe({ onNext, onPrevious }) {
   }
 }
 
-function RailArrow({ label, path, disabled, onClick }) {
+// `className` sets the size (and anything placement-specific); it defaults to the header arrows' size.
+function RailArrow({ label, path, disabled, onClick, className = 'size-13' }) {
   return (
     <button
       type="button"
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-13 place-items-center rounded-full border-2 border-fern-900 text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 disabled:cursor-not-allowed disabled:border-cream-200 disabled:bg-transparent disabled:text-bark-600/50"
+      className={`${className} grid place-items-center rounded-full border-2 border-fern-900 text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 disabled:cursor-not-allowed disabled:border-cream-200 disabled:bg-transparent disabled:text-bark-600/50`}
     >
       <Icon path={path} strokeWidth={2.2} />
     </button>
@@ -979,7 +980,8 @@ function QuoteSlider() {
             <h2 id="testimonials-heading" className="text-h2 font-medium text-fern-950">
               What Doctors Say
             </h2>
-            <div className="flex gap-3">
+            {/* On mobile these move onto the card itself (below). */}
+            <div className="hidden gap-3 md:flex">
               <RailArrow label="Previous testimonial" path={backArrowPath} onClick={showPrevious} />
               <RailArrow label="Next testimonial" path={arrowPath} onClick={showNext} />
             </div>
@@ -994,8 +996,20 @@ function QuoteSlider() {
           {/* Swiping or dragging across the card changes the testimonial, like the arrows. */}
           <div
             {...swipeHandlers}
-            className="mt-10 touch-pan-y rounded-[1.75rem] border border-fern-100 bg-white p-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:p-10 md:mt-12 md:p-12"
+            className="relative mt-10 touch-pan-y rounded-[1.75rem] border border-fern-100 bg-white px-9 py-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:p-10 md:mt-12 md:p-12"
           >
+          {/* Mobile only: the header arrows sit on the card's side edges instead, half over the edge.
+              The card's wider side padding (px-9) keeps the quote clear of them. */}
+          {[
+            { label: 'Previous testimonial', path: backArrowPath, onClick: showPrevious, side: '-left-3.5' },
+            { label: 'Next testimonial', path: arrowPath, onClick: showNext, side: '-right-3.5' },
+          ].map(({ side, ...arrow }) => (
+            <RailArrow
+              key={arrow.label}
+              {...arrow}
+              className={`absolute top-1/2 z-10 size-10 -translate-y-1/2 bg-white/90 shadow-[0_6px_16px_-6px_rgb(5_40_31/0.45)] backdrop-blur-sm md:hidden ${side}`}
+            />
+          ))}
           <div className="grid gap-3 md:grid-cols-[3rem_1fr] md:gap-6">
             {/* The glyph only fills ~40% of its em box, so display size reads as an accent about 1.5× the quote's cap height. */}
             <span
