@@ -125,14 +125,14 @@ function Curriculum({ curriculum }) {
         {curriculum.modules.map((module, index) => (
           <details key={module.id} open={index === 0} className="group rounded-xl border border-mist-200 bg-white shadow-card">
             <summary className="flex cursor-pointer list-none items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">
-              <span aria-hidden="true" className="font-display text-h4 font-medium text-accent-700">
+              <span aria-hidden="true" className="text-h4 font-medium text-accent-700">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-caption font-bold uppercase tracking-[0.16em] text-ink-600">
                   Module {index + 1} · {countLabel(module.lessons.length, 'lesson')}
                 </span>
-                <span className="mt-0.5 block font-display text-h5 font-medium leading-snug text-primary-900">
+                <span className="mt-0.5 block text-h5 font-medium leading-snug text-primary-900">
                   {module.title}
                 </span>
               </span>

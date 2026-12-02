@@ -8,11 +8,11 @@ import Icon from './Icon.jsx'
 const LOOP_COPIES = [0, 1, 2, 3, 4, 5]
 
 export function Kicker({ tone = 'text-coral-700', children }) {
-  return <p className={`font-headline text-h5 italic ${tone}`}>{children}</p>
+  return <p className={`text-h5 font-semibold ${tone}`}>{children}</p>
 }
 
 export function Accent({ tone = 'text-coral-700', children }) {
-  return <em className={`font-headline font-normal italic ${tone}`}>{children}</em>
+  return <em className={`font-bold not-italic ${tone}`}>{children}</em>
 }
 
 // Button-style link with an arrow that slides on hover.

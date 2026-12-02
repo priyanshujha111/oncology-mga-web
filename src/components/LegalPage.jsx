@@ -71,7 +71,7 @@ function SectionLinks({ sections, activeId, onPick }) {
 
 // Shared page for the legal documents. `sections` is [{ id, title, content }]; each id is also the
 // link target in the "On this page" list. The heading reads `titleLead` then `titleAccent` in
-// italics, and the closing card does the same with `ctaLead` and `ctaAccent`.
+// the bold coral accent, and the closing card does the same with `ctaLead` and `ctaAccent`.
 export default function LegalPage({ seoTitle, seoDescription, titleLead, titleAccent, updated, intro, sections, ctaLead, ctaAccent }) {
   const { hash } = useLocation()
   const activeId = useActiveSection(sections)
@@ -119,7 +119,7 @@ export default function LegalPage({ seoTitle, seoDescription, titleLead, titleAc
       <div className="fern-frame grid gap-8 py-14 md:py-20 lg:grid-cols-[19rem_1fr] lg:gap-14">
         <nav aria-label="On this page" className="min-w-0 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
           <div className="hidden rounded-[2rem] bg-cream-100 p-3 lg:block">
-            <p className="px-4 pb-2 pt-1 font-headline text-h5 italic text-coral-700">On this page</p>
+            <p className="px-4 pb-2 pt-1 text-h5 font-semibold text-coral-700">On this page</p>
             <SectionLinks sections={sections} activeId={activeId} />
           </div>
           <details
@@ -127,7 +127,7 @@ export default function LegalPage({ seoTitle, seoDescription, titleLead, titleAc
             onToggle={(event) => setListOpen(event.currentTarget.open)}
             className="group/list rounded-[2rem] bg-cream-100 p-3 lg:hidden"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-full px-4 py-2 font-headline text-h5 italic text-coral-700 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-full px-4 py-2 text-h5 font-semibold text-coral-700 [&::-webkit-details-marker]:hidden">
               On this page
               <Icon
                 path="M12 5v14 M5 12h14"

@@ -45,9 +45,9 @@ Courses load live from `https://24x7.medicalglobalacademy.com/api/course-list`. 
 
 ### Colors and fonts
 
-Edit the `@theme` block in `src/index.css`. For example, changing `--color-primary-800` updates everything that uses that shade. Fonts are set by `--font-display` and `--font-sans`, and are installed through the `@fontsource-variable` packages.
+Edit the `@theme` block in `src/index.css`. For example, changing `--color-primary-800` updates everything that uses that shade. The whole site uses one typeface, Sora, set by `--font-sans` and self-hosted through `@fontsource-variable/sora`. Emphasised words in headings (the `Accent` component) use a bolder weight and the accent color, not a second font or italics.
 
-The Home, About, Contact, Courses, Doctors, Privacy Policy, Refund, Sitemap and Terms pages have their own brand (emerald, coral, lilac and cream, with Fraunces and DM Sans). Its colors are the `fern`, `coral`, `lilac`, `cream` and `bark` tokens in the same `@theme` block. `.theme-fern` in `src/index.css` maps the shared tokens onto them, and `src/components/Layout.jsx` applies that class to the paths in `FERN_ROUTES`. To use this brand on another page, add its path there. Shared pieces of the brand are in `src/components/FernKit.jsx`.
+The Home, About, Contact, Courses, Doctors, Privacy Policy, Refund, Sitemap and Terms pages have their own brand (emerald, coral, lilac and cream). Its colors are the `fern`, `coral`, `lilac`, `cream` and `bark` tokens in the same `@theme` block. `.theme-fern` in `src/index.css` maps the shared tokens onto them, and `src/components/Layout.jsx` applies that class to the paths in `FERN_ROUTES`. To use this brand on another page, add its path there. Shared pieces of the brand are in `src/components/FernKit.jsx`.
 
 ### Contact details and logo
 

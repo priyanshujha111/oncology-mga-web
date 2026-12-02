@@ -87,7 +87,7 @@ export function FilterDrawer({ open, onClose, resultCount, children }) {
       className="m-0 mt-auto max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[2rem] bg-cream-50 p-6 backdrop:bg-fern-950/60 motion-safe:animate-sheet-up"
     >
       <div className="flex items-center justify-between gap-4">
-        <p className="font-headline text-h4 font-medium text-fern-950">Filters</p>
+        <p className="text-h4 font-medium text-fern-950">Filters</p>
         <button
           type="button"
           onClick={onClose}

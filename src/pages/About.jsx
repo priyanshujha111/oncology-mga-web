@@ -259,7 +259,7 @@ function StoryIntro() {
             <span className="block">About Medical</span>
             <Accent>Global Academy</Accent>
           </h1>
-          <p className="mt-5 font-headline text-h5 italic text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
+          <p className="mt-5 text-h5 font-medium text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
             Trusted · Accredited · Career focused
           </p>
         </div>
@@ -301,7 +301,7 @@ function StoryIntro() {
 
         <div className="mx-auto mt-16 max-w-5xl md:mt-20">
           {/* A kicker-style label for the list below, not a section title, so it is not an <h2>. */}
-          <p id="offer-label" className="text-center font-headline text-h5 font-normal italic text-coral-700">
+          <p id="offer-label" className="text-center text-h5 font-semibold text-coral-700">
             What we offer
           </p>
           <ul aria-labelledby="offer-label" className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -316,7 +316,7 @@ function StoryIntro() {
                       <Icon path={item.icon} className="size-6" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-headline text-h4 font-medium text-fern-950 transition-colors duration-300 group-hover/offer:text-cream-50">
+                      <span className="block text-h4 font-medium text-fern-950 transition-colors duration-300 group-hover/offer:text-cream-50">
                         {item.title}
                       </span>
                       <span className="mt-0.5 block text-small leading-snug text-bark-600 transition-colors duration-300 group-hover/offer:text-fern-100">
@@ -341,7 +341,7 @@ function StoryIntro() {
             label="Specialties"
             items={specialties}
             renderChip={(name) => (
-              <span className="inline-block whitespace-nowrap rounded-full bg-white px-6 py-3 font-headline text-h5 font-medium text-fern-900 transition-colors duration-300 hover:bg-coral-500 hover:text-fern-950">
+              <span className="inline-block whitespace-nowrap rounded-full bg-white px-6 py-3 text-h5 font-medium text-fern-900 transition-colors duration-300 hover:bg-coral-500 hover:text-fern-950">
                 {name}
               </span>
             )}
@@ -367,7 +367,7 @@ function BigNumbers() {
                   index === 2 ? 'lg:border-r' : ''
                 }`}
               >
-                <dd className="font-headline text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
+                <dd className="text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
                 <dt className="mt-3 inline-flex items-center gap-2 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small">
                   <Icon path={stat.icon} className="hidden size-5 shrink-0 text-coral-700 sm:block" />
                   {stat.label}
@@ -425,7 +425,7 @@ function WhoWeAre() {
                 className={`relative grid size-[5.5rem] place-items-center rounded-full p-2 text-center min-[360px]:size-26 shadow-paper transition-[rotate] duration-300 hover:rotate-0 motion-reduce:transition-none sm:size-36 ${sealLooks[index]}`}
               >
                 <span aria-hidden="true" className="absolute inset-1 rounded-full border border-dashed border-current opacity-60 sm:inset-2" />
-                <span className="flex flex-col items-center gap-0.5 font-headline text-caption font-semibold leading-tight sm:gap-1 sm:text-body">
+                <span className="flex flex-col items-center gap-0.5 text-caption font-semibold leading-tight sm:gap-1 sm:text-body">
                   <Icon path="M5 12.5l4.5 4.5L19 7.5" className="size-4 sm:size-5" strokeWidth={2.6} />
                   {label}
                 </span>
@@ -500,7 +500,7 @@ function ApproachTabs() {
               <Icon path={step.icon} className="size-11 md:size-20" strokeWidth={1.4} />
             </span>
             <div>
-              <p className="font-headline text-h5 italic text-coral-700">
+              <p className="text-h5 font-semibold text-coral-700">
                 Step {index + 1} of {approach.length}
               </p>
               <h3 className="mt-2 text-h3 font-medium text-fern-950">{step.title}</h3>
@@ -540,7 +540,7 @@ function SpecializationAccordion() {
                 >
                   <Icon path={item.icon} className="size-6" />
                 </span>
-                <span className="flex-1 font-headline text-h4 font-medium text-fern-950">{item.title}</span>
+                <span className="flex-1 text-h4 font-medium text-fern-950">{item.title}</span>
                 <span
                   aria-hidden="true"
                   className={`grid size-9 shrink-0 place-items-center text-fern-900 transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-45' : ''}`}

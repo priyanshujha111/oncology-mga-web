@@ -318,7 +318,7 @@ function HeroCollage() {
           key={seal.title}
           className={`absolute ${seal.look} grid size-36 place-content-center rounded-[58%_42%_47%_53%/46%_56%_44%_54%] p-4 text-center motion-safe:animate-morph sm:size-52 sm:p-7`}
         >
-          <span className="font-headline text-body font-semibold leading-tight sm:text-h4">{seal.title}</span>
+          <span className="text-body font-semibold leading-tight sm:text-h4">{seal.title}</span>
           <span className="mt-1 text-caption font-medium leading-snug sm:text-small">{seal.subtitle}</span>
         </div>
       ))}
@@ -334,7 +334,7 @@ function Hero() {
       <div aria-hidden="true" className="absolute -right-52 -top-28 -z-10 size-[28rem] rounded-full bg-coral-100/60" />
 
       <div className="fern-frame text-center">
-        <p className="font-headline text-h5 italic text-coral-700 motion-safe:animate-wipe-in">
+        <p className="text-h5 font-semibold text-coral-700 motion-safe:animate-wipe-in">
           Welcome to Medical Global Academy
         </p>
         <h1 className="mx-auto mt-6 max-w-6xl text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
@@ -438,7 +438,7 @@ function NumbersBand() {
               <dt className="text-caption font-bold uppercase tracking-[0.16em] text-fern-100 sm:text-small">
                 {stat.label}
               </dt>
-              <dd className="font-headline text-stat font-medium tabular-nums text-cream-50">
+              <dd className="text-stat font-medium tabular-nums text-cream-50">
                 <Tally end={stat.value} suffix={stat.suffix} start={seen} />
               </dd>
             </div>
@@ -662,7 +662,7 @@ function PathwayTimeline() {
                         <Icon path={step.icon} className="size-5" />
                       </span>
                       <div className="flex items-start justify-between gap-4">
-                        <span aria-hidden="true" className={`font-headline text-h2 font-medium leading-none ${look.number}`}>
+                        <span aria-hidden="true" className={`text-h2 font-medium leading-none ${look.number}`}>
                           {step.num}
                         </span>
                         <p className={`pt-1.5 text-caption font-bold uppercase tracking-[0.16em] ${look.label}`}>
@@ -818,7 +818,7 @@ function HospitalStrip() {
           items={hospitals}
           seconds={585}
           renderChip={(hospital) => (
-            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 font-headline text-h5 font-medium text-fern-900">
+            <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 text-h5 font-medium text-fern-900">
               <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-fern-100 font-bold">
                 {hospital[0]}
               </span>
@@ -879,7 +879,7 @@ function QuoteSlider() {
             {/* The glyph only fills ~40% of its em box, so display size reads as an accent about 1.5× the quote's cap height. */}
             <span
               aria-hidden="true"
-              className="block h-10 select-none font-headline text-display leading-[0.8] text-coral-500 md:h-auto"
+              className="block h-10 select-none text-display leading-[0.8] text-coral-500 md:h-auto"
             >
               “
             </span>
@@ -899,7 +899,7 @@ function QuoteSlider() {
                       shown ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0'
                     }`}
                   >
-                    <blockquote className="max-w-3xl font-headline text-lead font-normal leading-[1.75] text-pretty text-fern-950">
+                    <blockquote className="max-w-3xl text-lead font-normal leading-[1.75] text-pretty text-fern-950">
                       <p>{testimonial.quote}</p>
                     </blockquote>
                     <figcaption className="mt-6 flex items-center gap-3">

@@ -80,7 +80,7 @@ function StatCard({ label, Icon, value, start, index }) {
       <span className="grid size-11 place-items-center rounded-2xl bg-fern-300/10 text-fern-300 transition-colors duration-300 group-hover/stat:bg-fern-300/20">
         <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
       </span>
-      <dd className="mt-5 font-headline text-stat font-medium tabular-nums">
+      <dd className="mt-5 text-stat font-medium tabular-nums">
         {/* Screen readers get the final number once; the animated digits are visual only */}
         <span className="sr-only">{formatted}</span>
         <span aria-hidden="true" className="bg-linear-to-br from-fern-300 to-fern-100 bg-clip-text text-transparent">
@@ -111,8 +111,8 @@ export default function StatsCounter() {
     <section aria-labelledby="stats-heading" className="bg-fern-900 py-16 text-cream-50 md:py-24">
       <div className="fern-frame">
         <div className="text-center">
-          <h2 id="stats-heading" className="font-headline text-h2 font-medium">
-            MGA at a <span className="font-normal italic text-coral-300">Glance</span>
+          <h2 id="stats-heading" className="text-h2 font-medium">
+            MGA at a <span className="font-bold text-coral-300">Glance</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-lead text-fern-100">
             Live numbers from the full Medical Global Academy course catalogue, across every specialty.

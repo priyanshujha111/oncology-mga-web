@@ -1,6 +1,4 @@
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/fraunces/wght-italic.css';
-@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/sora';
 @import 'tailwindcss';
 
 /* Brand colors and fonts. Change a value here and it updates across the site. */
@@ -25,9 +23,9 @@
   --color-ink-900: #17211f;
   --color-ink-600: #4b5754;
 
-  /* One pair of fonts site-wide (the homepage's): Fraunces for headings, DM Sans for text. */
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  /* One typeface for the whole site: Sora (self-hosted, variable 100–800). Headings, text, buttons,
+     nav and footer all use it; hierarchy comes from the type scale and weight, never a second font. */
+  --font-sans: 'Sora Variable', system-ui, sans-serif;
 
   /* ── Type scale ─────────────────────────────────────────────────────────────────────────────
      The ONLY font sizes on the site. Each token is a utility: text-h1, text-body, text-small …
@@ -109,9 +107,6 @@
 
   --color-bark-900: #1c2a25;
   --color-bark-600: #4f5d57;
-
-  --font-headline: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'DM Sans Variable', system-ui, sans-serif;
 
   --shadow-stamp: 7px 7px 0 #0a3f32;
   --shadow-stamp-coral: 7px 7px 0 #e85f40;
@@ -221,7 +216,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-balance;
+    @apply text-balance;
   }
 
   input,
@@ -301,9 +296,6 @@
   --color-ink-900: var(--color-bark-900);
   --color-ink-600: var(--color-bark-600);
 
-  --font-display: var(--font-headline);
-  --font-sans: var(--font-body);
-
   --radius-sm: 999px;
   --radius-md: 999px;
   --radius-lg: 1.25rem;
@@ -311,7 +303,7 @@
 
   background-color: var(--color-cream-50);
   color: var(--color-bark-900);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
 
   /* Blobs and slide-in reveals start past the screen edge. clip, not hidden: hidden would make
      this a scroll container, and sticky elements inside it would stop sticking. */

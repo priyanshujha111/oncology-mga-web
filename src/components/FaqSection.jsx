@@ -3,7 +3,7 @@ export default function FaqSection({ faqs }) {
     <div className="mx-auto max-w-3xl divide-y divide-mist-200 border-y border-mist-200">
       {faqs.map((faq) => (
         <details key={faq.question} className="group py-6">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-h5 font-semibold text-primary-900 [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-h5 font-semibold text-primary-900 [&::-webkit-details-marker]:hidden">
             {faq.question}
             <span
               aria-hidden="true"

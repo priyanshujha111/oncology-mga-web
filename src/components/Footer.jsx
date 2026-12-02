@@ -21,7 +21,7 @@ const peoplePath =
 const shieldCheckPath = 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z M9 12l2 2 4-4'
 
 // Column labels, not headings: a page-level <h2> here would outrank the page's own section titles.
-const labelClass = 'font-headline text-h5 font-normal italic text-coral-300'
+const labelClass = 'text-h5 font-semibold text-coral-300'
 const legalLinkClass =
   'inline-block py-1 underline decoration-transparent underline-offset-4 transition-colors duration-300 hover:text-cream-50 hover:decoration-coral-500'
 
@@ -57,7 +57,7 @@ export default function Footer() {
   const [emailName, emailDomain] = site.contact.email.split('@')
 
   return (
-    <footer className="relative isolate overflow-hidden rounded-t-[3rem] bg-fern-900 font-body text-fern-100 md:rounded-t-[5rem]">
+    <footer className="relative isolate overflow-hidden rounded-t-[3rem] bg-fern-900 text-fern-100 md:rounded-t-[5rem]">
       <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 size-80 rounded-full border-[3.5rem] border-fern-800" />
 
       {/* Stacked on mobile, 2 columns on tablet (brand and contact full width), 4 columns from 1024px */}
@@ -88,8 +88,8 @@ export default function Footer() {
               />
             )}
             <span>
-              <span className="block font-headline text-h4 font-medium leading-tight">{site.name}</span>
-              <span className="block font-headline text-body italic leading-tight text-coral-300">{site.specialty}</span>
+              <span className="block text-h4 font-medium leading-tight">{site.name}</span>
+              <span className="block text-body font-semibold leading-tight text-coral-300">{site.specialty}</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm leading-relaxed">

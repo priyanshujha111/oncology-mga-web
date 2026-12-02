@@ -119,7 +119,7 @@ function ContactOptions() {
                   >
                     <Icon path={option.icon} className="size-6" />
                   </span>
-                  <span className="mt-8 font-headline text-h4 font-medium text-fern-950">{option.title}</span>
+                  <span className="mt-8 text-h4 font-medium text-fern-950">{option.title}</span>
                   <span className="mt-1 leading-relaxed text-bark-600">{option.line}</span>
                   <span className="mt-4 font-bold text-fern-900 underline decoration-coral-500 [overflow-wrap:anywhere] decoration-2 underline-offset-4">
                     {option.value}

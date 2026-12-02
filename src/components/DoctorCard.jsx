@@ -53,7 +53,7 @@ export default function DoctorCard({ doctor, tone = 0, headingLevel: Heading = '
       )}
 
       <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-fern-950 from-55% to-transparent p-5 pt-16 text-cream-50">
-        <Heading className="font-headline text-h4 font-medium">{doctor.name}</Heading>
+        <Heading className="text-h4 font-medium">{doctor.name}</Heading>
         <p className="mt-1 text-small font-medium text-coral-300">{doctor.designation}</p>
 
         <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-focus-within/doctor:grid-rows-[1fr] group-hover/doctor:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">

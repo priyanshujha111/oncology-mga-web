@@ -108,7 +108,7 @@ function NoDoctorsPanel({ onReset }) {
         <circle cx="104" cy="20" r="12" className="fill-lilac-300" />
         <circle cx="14" cy="62" r="9" className="fill-fern-300" />
       </svg>
-      <p className="mt-6 font-headline text-h3 font-medium text-fern-950">
+      <p className="mt-6 text-h3 font-medium text-fern-950">
         No doctors in this department yet
       </p>
       <button type="button" onClick={onReset} className="pill-fern mt-7">
@@ -170,7 +170,7 @@ export default function Doctor() {
             {departments.length > 1 && (
               <DepartmentTabs options={[ALL, ...departments]} active={department} onChange={setDepartment} />
             )}
-            <p role="status" aria-live="polite" className="font-headline text-h6 italic text-bark-600">
+            <p role="status" aria-live="polite" className="text-h6 font-medium text-bark-600">
               Showing {shown.length} of {oncologyDoctors.length} doctors
             </p>
           </div>
@@ -195,7 +195,7 @@ export default function Doctor() {
           {/* Only shown once the faculty and their credentials are confirmed. */}
           {FACULTY_CONFIRMED && (
             <Unveil className="mt-12">
-              <p className="flex items-center justify-center gap-3 rounded-[2rem] bg-fern-100 px-6 py-4 text-center font-headline text-h5 font-medium text-fern-900 md:rounded-full">
+              <p className="flex items-center justify-center gap-3 rounded-[2rem] bg-fern-100 px-6 py-4 text-center text-h5 font-medium text-fern-900 md:rounded-full">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-fern-900 text-cream-50">
                   <Icon path="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z M9 12l2 2 4-4" className="size-5" />
                 </span>

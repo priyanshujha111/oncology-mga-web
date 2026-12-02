@@ -200,7 +200,7 @@ export default function Courses() {
               <aside aria-label="Course filters" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
                 <SearchBox value={query} onChange={setQuery} disabled={!ready} />
                 <div className="mt-5 rounded-[2rem] bg-cream-100 p-3">
-                  <p className="px-3 pb-2 pt-1 font-headline text-h5 italic text-coral-700">Course type</p>
+                  <p className="px-3 pb-2 pt-1 text-h5 font-semibold text-coral-700">Course type</p>
                   {typeFilter}
                 </div>
                 {clearAll}
@@ -233,7 +233,7 @@ export default function Courses() {
           )}
 
           <div className="min-w-0">
-            <p role="status" aria-live="polite" className="min-h-7 font-headline text-h6 italic text-bark-600">
+            <p role="status" aria-live="polite" className="min-h-7 text-h6 font-medium text-bark-600">
               {status === 'loading' && 'Loading courses…'}
               {ready &&
                 visibleCourses.length > 0 &&
@@ -339,7 +339,7 @@ export default function Courses() {
                       </span>
                     </button>
                   ) : (
-                    <p className="font-headline text-h5 italic text-bark-600">
+                    <p className="text-h5 font-medium text-bark-600">
                       All {visibleCourses.length} courses shown
                     </p>
                   )}

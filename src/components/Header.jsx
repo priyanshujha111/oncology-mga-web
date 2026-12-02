@@ -22,7 +22,7 @@ function navClass(solid) {
 }
 
 const buttonBase =
-  'inline-flex h-10 items-center justify-center rounded-sm px-6 text-small font-semibold transition-colors duration-200'
+  'inline-flex h-10 items-center justify-center rounded-sm px-6 text-small font-semibold whitespace-nowrap transition-colors duration-200'
 
 export default function Header() {
   const { pathname } = useLocation()
@@ -105,7 +105,7 @@ export default function Header() {
           solid ? 'border-mist-200 bg-white shadow-sm' : 'border-white/10 bg-primary-900'
         }`}
       >
-        <div className="page-gutter flex items-center justify-between py-3 md:py-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 xl:grid-cols-[auto_auto_1fr] xl:gap-12">
+        <div className="page-gutter flex items-center justify-between py-3 md:py-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 xl:grid-cols-[auto_auto_1fr] xl:gap-8">
           <Link
             to="/"
             onClick={closeMenu}
@@ -126,7 +126,7 @@ export default function Header() {
             <span>
               {/* The name needs xl width next to the logo; without a logo it always shows. */}
               <span
-                className={`${logoFailed ? 'block' : 'hidden xl:block'} whitespace-nowrap font-display text-h6 font-bold leading-tight transition-colors duration-300 ${textColor}`}
+                className={`${logoFailed ? 'block' : 'hidden xl:block'} whitespace-nowrap text-h6 font-bold leading-tight transition-colors duration-300 ${textColor}`}
               >
                 {site.name}
               </span>
