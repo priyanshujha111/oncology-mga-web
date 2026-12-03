@@ -555,6 +555,95 @@ function useCourseRail(itemCount) {
   return { railRef, canScroll, scrollRail, dragHandlers }
 }
 
+// How long each course card stays before the next one comes in on its own (phones only).
+const COURSE_AUTOPLAY_MS = 8000
+// Below Tailwind's sm breakpoint: the widths where the rail shows one card at a time.
+const PHONE_QUERY = '(max-width: 39.99rem)'
+
+// Phones only: moves the rail one card along every 8 seconds, back to the first card after the last.
+// The timer restarts whenever the rail moves (arrows, swipe, drag, keys, or autoplay itself), so a
+// manual change gives the new card its full 8 seconds, as with the testimonials. It waits while a
+// finger or mouse is down on the rail, while a mouse hovers it, and while it has keyboard focus.
+// Off for prefers-reduced-motion, and off at tablet/desktop widths.
+function useRailAutoplay(railRef, enabled) {
+  useEffect(() => {
+    const rail = railRef.current
+    if (!enabled || !rail) return
+
+    const phone = window.matchMedia(PHONE_QUERY)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let timer
+    let pressed = false
+    let hovered = false
+    let keyboardFocus = false
+
+    const advance = () => {
+      const maxScroll = rail.scrollWidth - rail.clientWidth
+      if (rail.scrollLeft >= maxScroll - 4) {
+        rail.scrollTo({ left: 0, behavior: 'smooth' })
+      } else {
+        const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap)
+        rail.scrollBy({ left: step, behavior: 'smooth' })
+      }
+    }
+
+    const restart = () => {
+      clearTimeout(timer)
+      if (!phone.matches || reducedMotion.matches || pressed || hovered || keyboardFocus) return
+      timer = setTimeout(advance, COURSE_AUTOPLAY_MS)
+    }
+
+    const listeners = {
+      scroll: restart,
+      pointerdown: () => {
+        pressed = true
+        restart()
+      },
+      pointerup: () => {
+        pressed = false
+        restart()
+      },
+      pointercancel: () => {
+        pressed = false
+        restart()
+      },
+      // Mouse only: on touch screens a tap would count as a hover that never ends.
+      pointerenter: (event) => {
+        if (event.pointerType !== 'mouse') return
+        hovered = true
+        restart()
+      },
+      pointerleave: (event) => {
+        if (event.pointerType !== 'mouse') return
+        hovered = false
+        restart()
+      },
+      // Keyboard focus only, for the same reason: tapping a card would otherwise stop autoplay for good.
+      focusin: (event) => {
+        keyboardFocus = event.target.matches(':focus-visible')
+        restart()
+      },
+      focusout: (event) => {
+        if (rail.contains(event.relatedTarget)) return
+        keyboardFocus = false
+        restart()
+      },
+    }
+
+    for (const [name, listener] of Object.entries(listeners)) rail.addEventListener(name, listener, { passive: true })
+    phone.addEventListener('change', restart)
+    reducedMotion.addEventListener('change', restart)
+    restart()
+
+    return () => {
+      clearTimeout(timer)
+      for (const [name, listener] of Object.entries(listeners)) rail.removeEventListener(name, listener)
+      phone.removeEventListener('change', restart)
+      reducedMotion.removeEventListener('change', restart)
+    }
+  }, [railRef, enabled])
+}
+
 // A drag has to travel this far before it counts as a swipe; anything shorter springs back.
 const SWIPE_THRESHOLD_PX = 50
 // Mouse movement below this is still treated as a click.
@@ -617,6 +706,7 @@ function CourseCarousel() {
   const { status, courses } = useOncologyCourses()
   const featured = getFeaturedCourses(courses)
   const { railRef, canScroll, scrollRail, dragHandlers } = useCourseRail(status === 'ready' ? featured.length : 0)
+  useRailAutoplay(railRef, status === 'ready' && featured.length > 1)
 
   // The Courses page explains a failed load, so Home just leaves this section out.
   if (status === 'error' || (status === 'ready' && featured.length === 0)) return null
