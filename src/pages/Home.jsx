@@ -942,13 +942,44 @@ function HospitalStrip() {
   )
 }
 
+// How long each testimonial stays before the next one comes in on its own.
+const QUOTE_AUTOPLAY_MS = 10000
+
 function QuoteSlider() {
   const [active, setActive] = useState(0)
+  // true when the current slide came from autoplay: screen readers are then not interrupted.
+  const [autoAdvanced, setAutoAdvanced] = useState(false)
+  // Hovered or focused: autoplay waits so nobody loses the quote they are reading.
+  const [paused, setPaused] = useState(false)
   const total = testimonials.length
   const current = testimonials[active]
-  const showPrevious = () => setActive((active - 1 + total) % total)
-  const showNext = () => setActive((active + 1) % total)
+  const goTo = (index) => {
+    setAutoAdvanced(false)
+    setActive(index)
+  }
+  const showPrevious = () => goTo((active - 1 + total) % total)
+  const showNext = () => goTo((active + 1) % total)
   const swipeHandlers = useSwipe({ onNext: showNext, onPrevious: showPrevious })
+
+  // Runs again after every change, so a manual change also gives the new slide its full 10 seconds.
+  // Reduced-motion users get no autoplay.
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setTimeout(() => {
+      setAutoAdvanced(true)
+      setActive((index) => (index + 1) % total)
+    }, QUOTE_AUTOPLAY_MS)
+    return () => clearTimeout(timer)
+  }, [active, paused, total])
+
+  const pauseHandlers = {
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: (event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
+    },
+  }
 
   // Left/Right arrow keys move the carousel while focus is on any of its controls.
   const onKeyDown = (event) => {
@@ -968,6 +999,7 @@ function QuoteSlider() {
           aria-roledescription="carousel"
           aria-labelledby="testimonials-heading"
           onKeyDown={onKeyDown}
+          {...pauseHandlers}
           className="mx-auto max-w-4xl"
         >
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-fern-100 pb-8">
@@ -982,7 +1014,7 @@ function QuoteSlider() {
           </div>
 
           {/* Screen readers hear which testimonial is now showing; the slides themselves stay quiet. */}
-          <p aria-live="polite" className="sr-only">
+          <p aria-live={autoAdvanced ? 'off' : 'polite'} className="sr-only">
             Testimonial {active + 1} of {total}, by {current.name}
           </p>
 
@@ -1045,7 +1077,7 @@ function QuoteSlider() {
                 <li key={testimonial.name}>
                   <button
                     type="button"
-                    onClick={() => setActive(index)}
+                    onClick={() => goTo(index)}
                     aria-label={`Testimonial ${index + 1} of ${total}: ${testimonial.name}`}
                     aria-current={index === active || undefined}
                     className="group/dot grid size-7 place-items-center sm:size-8"
