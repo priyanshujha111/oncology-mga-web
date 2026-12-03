@@ -981,7 +981,7 @@ function QuoteSlider() {
             <h2 id="testimonials-heading" className="text-h2 font-medium text-fern-950">
               What Doctors Say
             </h2>
-            {/* On mobile these move onto the card itself (below). */}
+            {/* Below md these move into the card's bottom row, beside the dots. */}
             <div className="hidden gap-3 md:flex">
               <RailArrow label="Previous testimonial" path={backArrowPath} onClick={showPrevious} />
               <RailArrow label="Next testimonial" path={arrowPath} onClick={showNext} />
@@ -997,20 +997,8 @@ function QuoteSlider() {
           {/* Swiping or dragging across the card changes the testimonial, like the arrows. */}
           <div
             {...swipeHandlers}
-            className="relative mt-10 touch-pan-y rounded-[1.75rem] border border-fern-100 bg-white px-9 py-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:p-10 md:mt-12 md:p-12"
+            className="relative mt-10 touch-pan-y rounded-[1.75rem] border border-fern-100 bg-white px-5 py-6 shadow-[0_24px_48px_-32px_rgb(5_40_31/0.35)] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:p-10 md:mt-12 md:p-12"
           >
-          {/* Mobile only: the header arrows sit on the card's side edges instead, half over the edge.
-              The card's wider side padding (px-9) keeps the quote clear of them. */}
-          {[
-            { label: 'Previous testimonial', path: backArrowPath, onClick: showPrevious, side: '-left-3.5' },
-            { label: 'Next testimonial', path: arrowPath, onClick: showNext, side: '-right-3.5' },
-          ].map(({ side, ...arrow }) => (
-            <RailArrow
-              key={arrow.label}
-              {...arrow}
-              className={`absolute top-1/2 z-10 size-10 -translate-y-1/2 bg-white/90 shadow-[0_6px_16px_-6px_rgb(5_40_31/0.45)] backdrop-blur-sm md:hidden ${side}`}
-            />
-          ))}
           <div className="grid gap-3 md:grid-cols-[3rem_1fr] md:gap-6">
             {/* The glyph only fills ~40% of its em box, so display size reads as an accent about 1.5× the quote's cap height. */}
             <span
@@ -1057,8 +1045,9 @@ function QuoteSlider() {
 
           {/* Indented to line up with the quote text (3rem mark column + 1.5rem gap); -ml-3 offsets the first
               dot's tap-target padding so the dot itself sits on that line. */}
-          <div className="mt-8 flex items-center justify-between gap-4 border-t border-fern-100 pt-5 md:pl-[4.5rem]">
-            <ul aria-label="Choose a testimonial" className="-ml-3 flex">
+          {/* Below md the header arrows move here, beside the dots, so they never cover the quote. */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-fern-100 pt-5 sm:gap-x-4 md:pl-[4.5rem]">
+            <ul aria-label="Choose a testimonial" className="-ml-2.5 flex sm:-ml-3">
               {testimonials.map((testimonial, index) => (
                 <li key={testimonial.name}>
                   <button
@@ -1066,7 +1055,7 @@ function QuoteSlider() {
                     onClick={() => setActive(index)}
                     aria-label={`Testimonial ${index + 1} of ${total}: ${testimonial.name}`}
                     aria-current={index === active || undefined}
-                    className="group/dot grid size-8 place-items-center"
+                    className="group/dot grid size-7 place-items-center sm:size-8"
                   >
                     {/* Every dot is the same 8px circle in a 32px tap target, so spacing is even; colour marks the active one. */}
                     <span
@@ -1078,9 +1067,16 @@ function QuoteSlider() {
                 </li>
               ))}
             </ul>
-            <p aria-hidden="true" className="text-small font-medium tabular-nums tracking-widest text-fern-700">
-              {pad(active + 1)} / {pad(total)}
-            </p>
+            <div className="flex items-center gap-4">
+              {/* Phones drop the counter: the dots already show the position, and the arrows need the room. */}
+              <p aria-hidden="true" className="hidden text-small font-medium tabular-nums tracking-widest text-fern-700 sm:block">
+                {pad(active + 1)} / {pad(total)}
+              </p>
+              <div className="flex gap-2 md:hidden">
+                <RailArrow label="Previous testimonial" path={backArrowPath} onClick={showPrevious} className="size-10" />
+                <RailArrow label="Next testimonial" path={arrowPath} onClick={showNext} className="size-10" />
+              </div>
+            </div>
           </div>
           </div>
         </div>
