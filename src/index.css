@@ -39,40 +39,40 @@
      that exist; avoid arbitrary text-[…] values and add a token here instead.                  */
   --text-*: initial;
 
-  --text-display: clamp(2.375rem, 1.586rem + 3.238vw, 4.5rem); /* 38 → 72px: home hero, big numerals */
+  --text-display: clamp(2.125rem, 1.4286rem + 2.857vw, 4rem); /* 34 → 64px: home hero, big numerals */
   --text-display--line-height: 1.04;
-  --text-h1: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem); /* 36 → 56px: page titles */
+  --text-h1: clamp(2rem, 1.5821rem + 1.714vw, 3.125rem); /* 32 → 50px: page titles */
   --text-h1--line-height: 1.06;
   /* Between h2 and h1 at every width: an h1 that is a long name (course detail titles). */
-  --text-title: clamp(2.0625rem, 1.714rem + 1.429vw, 3rem); /* 33 → 48px */
+  --text-title: clamp(1.8125rem, 1.5107rem + 1.238vw, 2.625rem); /* 29 → 42px */
   --text-title--line-height: 1.1;
-  --text-h2: clamp(1.875rem, 1.596rem + 1.143vw, 2.625rem); /* 30 → 42px: section titles */
+  --text-h2: clamp(1.6875rem, 1.4321rem + 1.048vw, 2.375rem); /* 27 → 38px: section titles */
   --text-h2--line-height: 1.12;
-  --text-h3: clamp(1.3125rem, 1.15rem + 0.667vw, 1.75rem); /* 21 → 28px: sub-sections, panels */
+  --text-h3: clamp(1.2188rem, 1.0679rem + 0.619vw, 1.625rem); /* 19.5 → 26px: sub-sections, panels */
   --text-h3--line-height: 1.2;
-  --text-h4: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem); /* 18 → 20px: card titles */
+  --text-h4: clamp(1.0625rem, 1.0161rem + 0.19vw, 1.1875rem); /* 17 → 19px: card titles */
   --text-h4--line-height: 1.3;
-  --text-h5: clamp(1rem, 0.954rem + 0.19vw, 1.125rem); /* 16 → 18px: kickers, labels, small titles */
+  --text-h5: clamp(0.9375rem, 0.8911rem + 0.19vw, 1.0625rem); /* 15 → 17px: kickers, labels, small titles */
   --text-h5--line-height: 1.4;
-  --text-h6: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem); /* 15 → 16px: names, status lines */
+  --text-h6: clamp(0.9063rem, 0.883rem + 0.095vw, 0.9688rem); /* 14.5 → 15.5px: names, status lines */
   --text-h6--line-height: 1.45;
 
-  --text-lead: clamp(1.03125rem, 0.996rem + 0.143vw, 1.125rem); /* 16.5 → 18px: intro and long-form paragraphs */
+  --text-lead: clamp(0.9688rem, 0.9339rem + 0.143vw, 1.0625rem); /* 15.5 → 17px: intro and long-form paragraphs */
   --text-lead--line-height: 1.65;
-  --text-body: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem); /* 15 → 16px: default text */
+  --text-body: clamp(0.9063rem, 0.883rem + 0.095vw, 0.9688rem); /* 14.5 → 15.5px: default text */
   --text-body--line-height: 1.6;
-  --text-small: 0.875rem; /* 14px: meta text, chips, compact buttons */
+  --text-small: 0.84375rem; /* 13.5px: nav, meta text, chips, compact buttons */
   --text-small--line-height: 1.45;
-  --text-caption: 0.75rem; /* 12px: labels, fine print */
+  --text-caption: 0.75rem; /* 12px: labels, fine print (the floor; not reduced) */
   --text-caption--line-height: 1.35;
-  --text-button: 0.9375rem; /* 15px: call-to-action buttons */
+  --text-button: 0.875rem; /* 14px: call-to-action buttons */
   --text-button--line-height: 1.5;
   /* Form fields never go below 16px: smaller makes iPhones zoom the page when the field is tapped. */
   --text-input: 1rem;
   --text-input--line-height: 1.5;
 
   /* Decorative, never headings */
-  --text-stat: clamp(1.5rem, 1.268rem + 0.952vw, 2.125rem); /* 24 → 34px: counters, a clear step below h2 */
+  --text-stat: clamp(1.375rem, 1.1661rem + 0.857vw, 1.9375rem); /* 22 → 31px: counters, a clear step below h2 */
   --text-stat--line-height: 1;
 
   --shadow-card: 0 1px 3px rgb(11 58 68 / 0.08), 0 8px 24px rgb(11 58 68 / 0.06);
@@ -193,27 +193,6 @@
     to {
       transform: translateX(-50%);
     }
-  }
-}
-
-/* Phones (below sm): every size starts one step smaller at 390px and grows along its own line to
-   meet the scale above exactly at 640px, so there is still no jump, and sm and up are unchanged.
-   Values: clamp(new 390px size, line, the size the main scale gives at 640px). */
-@media (width < 40rem) {
-  :root {
-    --text-display: clamp(2.125rem, 0.9457rem + 4.838vw, 2.881rem); /* 34 → 46px (was 38 at 390px) */
-    --text-h1: clamp(2rem, 1.1457rem + 3.505vw, 2.5476rem); /* 32 → 40.8px (was 36) */
-    --text-title: clamp(1.8125rem, 1.0743rem + 3.029vw, 2.2857rem); /* 29 → 36.6px (was 33) */
-    --text-h2: clamp(1.6875rem, 1.1164rem + 2.343vw, 2.0536rem); /* 27 → 32.9px (was 30) */
-    --text-h3: clamp(1.2188rem, 0.91rem + 1.267vw, 1.4167rem); /* 19.5 → 22.7px (was 21) */
-    --text-h4: clamp(1.0625rem, 0.9186rem + 0.59vw, 1.1548rem); /* 17 → 18.5px (was 18) */
-    --text-h5: clamp(0.9375rem, 0.7936rem + 0.59vw, 1.0298rem); /* 15 → 16.5px (was 16) */
-    --text-h6: clamp(0.9063rem, 0.8343rem + 0.295vw, 0.9524rem); /* 14.5 → 15.2px (was 15) */
-    --text-lead: clamp(0.9688rem, 0.8364rem + 0.543vw, 1.0536rem); /* 15.5 → 16.9px (was 16.5) */
-    --text-body: clamp(0.9063rem, 0.8343rem + 0.295vw, 0.9524rem); /* 14.5 → 15.2px (was 15) */
-    --text-stat: clamp(1.375rem, 0.9479rem + 1.752vw, 1.6488rem); /* 22 → 26.4px (was 24) */
-    --text-button: clamp(0.875rem, 0.7775rem + 0.4vw, 0.9375rem); /* 14 → 15px (was 15) */
-    /* text-small, text-caption and text-input stay: 14/12px are the floor, and inputs must stay 16px. */
   }
 }
 
