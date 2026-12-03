@@ -958,7 +958,7 @@ function FacultyPortraits() {
 }
 
 const hospitalChipClass =
-  'inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-2 pl-2 pr-6 text-h5 font-medium text-fern-900'
+  'inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-3 pl-3 pr-6 text-h5 font-medium text-fern-900'
 
 // Every chip starts with the same 80×40 plate, a pill set inside the chip's pill, whatever the
 // logo's shape. Its padding leaves HospitalLogo's 64×32 logo area.
