@@ -152,7 +152,7 @@ export default function Header() {
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
-            className={`flex size-10 flex-col items-center justify-center gap-1.5 rounded-sm transition-colors lg:hidden ${
+            className={`flex size-11 flex-col items-center justify-center gap-1.5 rounded-sm transition-colors lg:hidden ${
               solid ? 'hover:bg-mist-100' : 'hover:bg-white/10'
             }`}
           >
@@ -165,9 +165,10 @@ export default function Header() {
         {menuOpen && (
           <div
             id={MOBILE_MENU_ID}
-            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-mist-200 bg-white px-5 pb-6 pt-4 sm:px-8 lg:hidden"
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-mist-200 bg-white px-5 pb-6 sm:px-8 lg:hidden"
           >
-            <nav aria-label="Primary mobile" className="flex flex-col items-start gap-4">
+            {/* Top padding instead of a gap makes each link a 44px tap target; the spacing looks the same. */}
+            <nav aria-label="Primary mobile" className="flex flex-col items-start [&>a]:pt-4.5">
               {navItems}
             </nav>
             <div className="mt-6 flex flex-col gap-3">{buttons}</div>

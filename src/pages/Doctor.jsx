@@ -71,7 +71,7 @@ function DepartmentTabs({ options, active, onChange }) {
       ref={railRef}
       role="group"
       aria-label="Filter doctors by department"
-      className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto rounded-full border-2 border-fern-900 bg-white p-1 lg:w-max"
+      className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto rounded-full border-2 border-fern-900 bg-white p-1 after:w-3 after:shrink-0 after:content-[''] lg:w-max lg:after:hidden"
     >
       <span
         ref={markerRef}

@@ -889,7 +889,8 @@ function HospitalChip({ hospital }) {
   const showLogo = hospital.logo && !logoFailed
 
   return (
-    <span className={hospitalChipClass}>
+    // Still in the reduced-motion list, so a long name may wrap there instead of running off a phone screen.
+    <span className={`${hospitalChipClass} motion-reduce:whitespace-normal`}>
       <span
         aria-hidden="true"
         className={`${hospitalPlateClass} ${showLogo ? 'bg-white ring-1 ring-fern-900/10' : 'bg-fern-100 font-bold'}`}

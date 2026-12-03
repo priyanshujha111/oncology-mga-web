@@ -79,7 +79,7 @@ export default function CourseCard({ course }) {
             <Link
               to={`/contact?course=${course.slug}`}
               aria-label={`Enquire: ${course.title}`}
-              className="flex-1 rounded-full bg-coral-100 px-6 py-3 text-center text-small font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 group-hover/course:bg-coral-500 hover:group-hover/course:bg-fern-900 @xl:flex-none"
+              className="flex-1 whitespace-nowrap rounded-full bg-coral-100 px-4 py-3 sm:px-6 text-center text-small font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 group-hover/course:bg-coral-500 hover:group-hover/course:bg-fern-900 @xl:flex-none"
             >
               Enquire Now
             </Link>

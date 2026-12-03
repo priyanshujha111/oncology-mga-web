@@ -196,6 +196,27 @@
   }
 }
 
+/* Phones (below sm): every size starts one step smaller at 390px and grows along its own line to
+   meet the scale above exactly at 640px, so there is still no jump, and sm and up are unchanged.
+   Values: clamp(new 390px size, line, the size the main scale gives at 640px). */
+@media (width < 40rem) {
+  :root {
+    --text-display: clamp(2.125rem, 0.9457rem + 4.838vw, 2.881rem); /* 34 → 46px (was 38 at 390px) */
+    --text-h1: clamp(2rem, 1.1457rem + 3.505vw, 2.5476rem); /* 32 → 40.8px (was 36) */
+    --text-title: clamp(1.8125rem, 1.0743rem + 3.029vw, 2.2857rem); /* 29 → 36.6px (was 33) */
+    --text-h2: clamp(1.6875rem, 1.1164rem + 2.343vw, 2.0536rem); /* 27 → 32.9px (was 30) */
+    --text-h3: clamp(1.2188rem, 0.91rem + 1.267vw, 1.4167rem); /* 19.5 → 22.7px (was 21) */
+    --text-h4: clamp(1.0625rem, 0.9186rem + 0.59vw, 1.1548rem); /* 17 → 18.5px (was 18) */
+    --text-h5: clamp(0.9375rem, 0.7936rem + 0.59vw, 1.0298rem); /* 15 → 16.5px (was 16) */
+    --text-h6: clamp(0.9063rem, 0.8343rem + 0.295vw, 0.9524rem); /* 14.5 → 15.2px (was 15) */
+    --text-lead: clamp(0.9688rem, 0.8364rem + 0.543vw, 1.0536rem); /* 15.5 → 16.9px (was 16.5) */
+    --text-body: clamp(0.9063rem, 0.8343rem + 0.295vw, 0.9524rem); /* 14.5 → 15.2px (was 15) */
+    --text-stat: clamp(1.375rem, 0.9479rem + 1.752vw, 1.6488rem); /* 22 → 26.4px (was 24) */
+    --text-button: clamp(0.875rem, 0.7775rem + 0.4vw, 0.9375rem); /* 14 → 15px (was 15) */
+    /* text-small, text-caption and text-input stay: 14/12px are the floor, and inputs must stay 16px. */
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -300,6 +321,15 @@
   /* Blobs and slide-in reveals start past the screen edge. clip, not hidden: hidden would make
      this a scroll container, and sticky elements inside it would stop sticking. */
   overflow-x: clip;
+}
+
+/* Safari before iOS 16 and older Android in-app browsers ignore clip, so nothing above holds content
+   in. Root causes are fixed (reveals never start past the page margin); this is the safety net.
+   On body only: it passes to the viewport, so body is not a scroll container and sticky still works. */
+@supports not (overflow-x: clip) {
+  body {
+    overflow-x: hidden;
+  }
 }
 
 /* A pill radius would cut into the corners of a modal. */
@@ -425,14 +455,28 @@
     clip-path: inset(-3rem -3rem 100% -3rem);
   }
 
+  /* The slide never starts further out than the page margin (page-gutter: 20px, 32px from sm), so
+     it can't push past the screen edge even where overflow-x: clip is not supported. */
+  .unveil {
+    --unveil-shift: 1rem;
+
+    @media (width >= 40rem) {
+      --unveil-shift: 1.75rem;
+    }
+
+    @media (width >= 80rem) {
+      --unveil-shift: 56px;
+    }
+  }
+
   .unveil[data-effect='left'][data-shown='false'] {
     opacity: 0;
-    transform: translateX(-56px);
+    transform: translateX(calc(-1 * var(--unveil-shift)));
   }
 
   .unveil[data-effect='right'][data-shown='false'] {
     opacity: 0;
-    transform: translateX(56px);
+    transform: translateX(var(--unveil-shift));
   }
 
   .unveil[data-effect='scale'][data-shown='false'] {

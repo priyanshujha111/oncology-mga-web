@@ -14,7 +14,8 @@ const HOME = { to: '/', label: ROUTE_LABELS['/'] }
 const NOT_FOUND_TRAIL = [HOME, { to: null, label: NOT_FOUND_LABEL }]
 
 const linkClass =
-  'inline-flex items-center gap-1.5 rounded-sm transition-colors duration-200 hover:text-primary-700 motion-reduce:transition-none'
+  // Phones: padding cancelled by a negative margin gives a 44px tap target without moving anything.
+  '-my-3 inline-flex items-center gap-1.5 rounded-sm py-3 transition-colors sm:my-0 sm:py-0 duration-200 hover:text-primary-700 motion-reduce:transition-none'
 
 // "fellowship-in-oncology" -> "Fellowship In Oncology", shown until the real course name is known
 function titleCase(slug) {

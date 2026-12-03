@@ -23,7 +23,7 @@ const shieldCheckPath = 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z M9
 // Column labels, not headings: a page-level <h2> here would outrank the page's own section titles.
 const labelClass = 'text-h5 font-semibold text-coral-300'
 const legalLinkClass =
-  'inline-block py-1 underline decoration-transparent underline-offset-4 transition-colors duration-300 hover:text-cream-50 hover:decoration-coral-500'
+  'inline-block py-2.5 underline decoration-transparent sm:py-1 underline-offset-4 transition-colors duration-300 hover:text-cream-50 hover:decoration-coral-500'
 
 function telHref(phone) {
   return `tel:${phone.replace(/\s/g, '')}`
@@ -124,13 +124,14 @@ export default function Footer() {
         {linkGroups.map((group) => (
           <nav key={group.heading} aria-label={group.heading}>
             <p className={labelClass}>{group.heading}</p>
-            <ul className="mt-4 grid gap-2.5">
+            {/* Phones: padding instead of the gap, so each link is a 40px tap target. */}
+            <ul className="mt-2 grid sm:mt-4 sm:gap-2.5">
               {group.links.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
                     onClick={scrollToTop}
-                    className="inline-block font-medium text-cream-50 transition-[color,translate] duration-300 hover:translate-x-1 hover:text-coral-300 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+                    className="inline-block py-2 font-medium sm:py-0 text-cream-50 transition-[color,translate] duration-300 hover:translate-x-1 hover:text-coral-300 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
                   >
                     {link.label}
                   </Link>
@@ -178,7 +179,7 @@ export default function Footer() {
             © {YEAR} {site.name}. All rights reserved.
           </p>
           <nav aria-label="Legal">
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-end">
+            <ul className="flex flex-wrap justify-center gap-x-6 sm:gap-y-2 lg:justify-end">
               {legalLinks.map((link) => (
                 <li key={link.label}>
                   <Link to={link.to} onClick={scrollToTop} className={legalLinkClass}>

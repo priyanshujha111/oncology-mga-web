@@ -31,7 +31,7 @@ function countLabel(count, noun) {
 
 function AllCoursesLink() {
   return (
-    <Link to="/courses" className="text-small text-primary-100 underline underline-offset-4 hover:text-accent-300">
+    <Link to="/courses" className="-my-3 inline-block py-3 text-small text-primary-100 sm:my-0 sm:py-0 underline underline-offset-4 hover:text-accent-300">
       All courses
     </Link>
   )

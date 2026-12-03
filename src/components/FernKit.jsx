@@ -104,7 +104,8 @@ export function LoopStrip({ label, items, renderChip, itemKey = (item) => item, 
             }`}
           >
             {items.map((item) => (
-              <li key={itemKey(item)} className="shrink-0">
+              // In the wrapped reduced-motion list a long name must shrink and wrap, not run off the screen.
+              <li key={itemKey(item)} className="shrink-0 motion-reduce:min-w-0 motion-reduce:max-w-full motion-reduce:shrink">
                 {renderChip(item)}
               </li>
             ))}

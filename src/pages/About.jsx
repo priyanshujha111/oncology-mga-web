@@ -405,7 +405,7 @@ function WhoWeAre() {
         <Unveil effect="right" className="relative isolate">
           <div
             aria-hidden="true"
-            className="absolute -right-6 -top-8 -z-10 size-56 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-coral-300 motion-safe:animate-morph sm:size-72"
+            className="absolute -top-8 right-0 -z-10 size-56 sm:-right-6 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-coral-300 motion-safe:animate-morph sm:size-72"
           />
           <div
             aria-hidden="true"
