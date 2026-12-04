@@ -1,15 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import FaqSection from '../components/FaqSection.jsx'
-import Field from '../components/Field.jsx'
+import EnquiryForm from '../components/EnquiryForm.jsx'
 import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
 import { typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyFaqs } from '../data/oncologyFaqs.js'
 import { courseTypeLinks, site, socialLinks } from '../data/site.js'
-
-const EMPTY_FORM = { name: '', email: '', phone: '', message: '' }
 
 const counsellorHref = `tel:${site.counsellorPhone.replace(/\s/g, '')}`
 const [emailName, emailDomain] = site.contact.email.split('@')
@@ -77,27 +75,6 @@ const accreditationNumbers = [
   { label: 'CPD provider no.', value: 'PDCD1106' },
   { label: 'ACTD accreditation no.', value: 'GNA452N' },
 ]
-
-function validate(values) {
-  const errors = {}
-  const phoneDigits = values.phone.replace(/\D/g, '')
-
-  if (values.name.trim().length < 2) errors.name = 'Please enter your full name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address.'
-  }
-  if (!/^\+?[\d\s-]+$/.test(values.phone.trim()) || phoneDigits.length < 10 || phoneDigits.length > 15) {
-    errors.phone = 'Please enter a valid phone number with 10 to 15 digits.'
-  }
-  if (values.message.trim().length < 10) errors.message = 'Please write at least 10 characters.'
-
-  return errors
-}
-
-// TODO: Replace this mock with a real API call or form service. Nothing is sent or stored yet.
-async function mockSubmitEnquiry(values) {
-  console.info('Mock enquiry submit:', values)
-}
 
 function ContactOptions() {
   return (
@@ -227,44 +204,6 @@ export default function Contact() {
   const { courses } = useOncologyCourses()
   const course = courses.find((item) => item.slug === searchParams.get('course'))
 
-  const [values, setValues] = useState(EMPTY_FORM)
-  const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState('idle')
-
-  // Courses load after the first render, so the message is filled in once the course is known.
-  const [prefilled, setPrefilled] = useState(false)
-  if (course && !prefilled) {
-    setPrefilled(true)
-    setValues((current) =>
-      current.message ? current : { ...current, message: `I would like to know more about the ${course.title}.` },
-    )
-  }
-
-  function handleChange(event) {
-    const { name, value } = event.target
-    setValues((current) => ({ ...current, [name]: value }))
-    setErrors((current) => ({ ...current, [name]: undefined }))
-    setStatus('idle')
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault()
-    const form = event.currentTarget
-    const nextErrors = validate(values)
-    setErrors(nextErrors)
-
-    const firstInvalid = Object.keys(nextErrors)[0]
-    if (firstInvalid) {
-      form.elements[firstInvalid].focus()
-      return
-    }
-
-    setStatus('submitting')
-    await mockSubmitEnquiry(values)
-    setValues(EMPTY_FORM)
-    setStatus('submitted')
-  }
-
   return (
     <>
       <Seo
@@ -314,52 +253,10 @@ export default function Contact() {
                 </p>
               )}
 
-              <form onSubmit={handleSubmit} noValidate className="fern-fields mt-6 space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field
-                    label="Name"
-                    name="name"
-                    autoComplete="name"
-                    value={values.name}
-                    onChange={handleChange}
-                    error={errors.name}
-                  />
-                  <Field
-                    label="Email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={values.email}
-                    onChange={handleChange}
-                    error={errors.email}
-                  />
-                </div>
-                <Field
-                  label="Phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  value={values.phone}
-                  onChange={handleChange}
-                  error={errors.phone}
-                />
-                <Field
-                  label="Message"
-                  name="message"
-                  as="textarea"
-                  rows={5}
-                  value={values.message}
-                  onChange={handleChange}
-                  error={errors.message}
-                />
-                <button type="submit" disabled={status === 'submitting'} className="pill-coral w-full disabled:opacity-60 sm:w-auto">
-                  {status === 'submitting' ? 'Sending...' : 'Send Enquiry'}
-                </button>
-                {/* TODO: Change this wording when mockSubmitEnquiry is replaced by a real submit. */}
-                <p role="status" className="text-small font-medium text-fern-700">
-                  {status === 'submitted' && 'Form validated. This is a demo, so your enquiry was not sent.'}
-                </p>
-              </form>
+              {/* fern-fields gives the inputs the fern form look (see index.css) */}
+              <div className="fern-fields mt-6">
+                <EnquiryForm layout="wide" />
+              </div>
             </div>
           </Unveil>
         </section>

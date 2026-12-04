@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navLinks, site } from '../data/site.js'
-import AuthModal from './AuthModal.jsx'
+import EnquiryModal from './EnquiryModal.jsx'
 
 const SCROLL_THRESHOLD = 12
 
@@ -29,9 +29,9 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(() => window.scrollY > SCROLL_THRESHOLD)
   const [logoFailed, setLogoFailed] = useState(false)
-  const [authMode, setAuthMode] = useState(null)
+  const [enquiryOpen, setEnquiryOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
-  const closeAuth = useCallback(() => setAuthMode(null), [])
+  const closeEnquiry = useCallback(() => setEnquiryOpen(false), [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD)
@@ -69,33 +69,17 @@ export default function Header() {
     </NavLink>
   ))
 
-  const buttons = (
-    <>
-      <button
-        type="button"
-        onClick={() => {
-          closeMenu()
-          setAuthMode('login')
-        }}
-        className={`${buttonBase} border ${
-          solid
-            ? 'border-mist-200 bg-white text-primary-900 hover:border-accent-500 hover:text-accent-700'
-            : 'border-white/35 text-white hover:border-accent-500 hover:bg-white/10'
-        }`}
-      >
-        Login
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          closeMenu()
-          setAuthMode('signup')
-        }}
-        className={`${buttonBase} border border-accent-500 bg-accent-500 text-ink-900 hover:border-accent-300 hover:bg-accent-300`}
-      >
-        Sign Up
-      </button>
-    </>
+  const enquiryButton = (
+    <button
+      type="button"
+      onClick={() => {
+        closeMenu()
+        setEnquiryOpen(true)
+      }}
+      className={`${buttonBase} border border-accent-500 bg-accent-500 text-ink-900 hover:border-accent-300 hover:bg-accent-300`}
+    >
+      Enquiry Now
+    </button>
   )
 
   return (
@@ -144,7 +128,7 @@ export default function Header() {
             {navItems}
           </nav>
 
-          <div className="hidden items-center justify-end gap-3 lg:flex">{buttons}</div>
+          <div className="hidden items-center justify-end gap-3 lg:flex">{enquiryButton}</div>
 
           <button
             type="button"
@@ -171,11 +155,11 @@ export default function Header() {
             <nav aria-label="Primary mobile" className="flex flex-col items-start [&>a]:pt-4.5">
               {navItems}
             </nav>
-            <div className="mt-6 flex flex-col gap-3">{buttons}</div>
+            <div className="mt-6 flex flex-col gap-3">{enquiryButton}</div>
           </div>
         )}
       </header>
-      <AuthModal mode={authMode} onClose={closeAuth} onSwitchMode={setAuthMode} />
+      <EnquiryModal open={enquiryOpen} onClose={closeEnquiry} />
     </>
   )
 }
