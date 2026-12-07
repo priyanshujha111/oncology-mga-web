@@ -12,7 +12,7 @@ import Seo from '../components/Seo.jsx'
 import { useHospitals } from '../data/hospitalApi.js'
 import { getFeaturedCourses, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyDoctors } from '../data/oncologyDoctors.js'
-import { oncologyFaqs } from '../data/oncologyFaqs.js'
+import { homeFaqs } from '../data/oncologyFaqs.js'
 import { courseTypeLinks } from '../data/site.js'
 import useSeenOnce from '../hooks/useSeenOnce.js'
 
@@ -66,7 +66,7 @@ const features = [
     icon: clipboardPath,
     title: 'Case-Based Learning',
     description:
-      'Go beyond theory with case discussions and tumour board style sessions, from diagnosis and staging to treatment planning.',
+      'Go beyond theory with case discussions and tumour-board sessions, from diagnosis and staging to treatment planning.',
   },
   {
     icon: ribbonPath,
@@ -82,9 +82,9 @@ const features = [
   },
   {
     icon: bookPath,
-    title: 'Current Curriculum',
+    title: 'Flexible, Skill-Focused Modules',
     description:
-      'Study modules that move from cancer biology and staging to systemic therapy and case-based management.',
+      'Our oncology skill development courses are structured for working doctors, with modules you can study around clinical duties.',
   },
   {
     icon: 'M3 17l6-6 4 4 8-8 M15 7h6v6',
@@ -218,6 +218,7 @@ const accreditationDetails = [
 
 // DRAFT COPY: text supplied by the academy, pending approval from each named doctor before
 // publishing. Names are spelled exactly as provided.
+// `course` (optional) names the program the doctor took; shown under the name.
 // `qualification` is shown under the name only when filled in. Add it only once verified
 // (e.g. 'MBBS, MD (Radiation Oncology)'); leave it '' otherwise.
 const testimonials = [
@@ -250,6 +251,41 @@ const testimonials = [
     qualification: '',
     quote:
       'I had a positive learning experience with this oncology programme. The course introduced several important concepts and provided a structured way to explore different aspects of cancer care. I found the educational material informative and appreciated how the topics were organised into manageable modules. It gave me an opportunity to revisit existing knowledge while learning more about important developments and approaches in oncology. The flexibility of the learning format was another useful aspect, making it easier to balance professional commitments with continued medical education.',
+  },
+  {
+    name: 'Dr. Ananya Reddy',
+    course: 'Fellowship in Adolescent and Young Adult Oncology',
+    qualification: '',
+    quote:
+      "This fellowship filled a real gap in my practice. AYA oncology sits in an odd space between paediatric and adult protocols, and the modules were the first place I found that addressed fertility preservation, psychosocial support and survivorship planning specifically for this age group, not just adapted from adult guidelines. The case discussions helped me think through management decisions I'd been unsure about for years.",
+  },
+  {
+    name: 'Dr. Siddharth Rao',
+    course: 'Fellowship in Biological Cancer Therapy',
+    qualification: '',
+    quote:
+      "I enrolled wanting to catch up on immunotherapy and targeted agents, since so much has changed since my MD. The structured modules on monoclonal antibodies, checkpoint inhibitors and CAR-T made a genuinely complex area approachable, and the case-based sessions tied the mechanisms back to actual treatment decisions. It's changed how I counsel patients on newer therapy options.",
+  },
+  {
+    name: 'Dr. Priya Nair',
+    course: 'Certificate in Dental Oncology',
+    qualification: '',
+    quote:
+      "As a dental surgeon, oral cancer screening was something I handled with more instinct than structured knowledge. This certificate gave me a clear framework for early detection, staging awareness and referral pathways, and the faculty's clinical examples made the content stick. Short enough to finish alongside my practice, but thorough enough to actually change how I examine patients.",
+  },
+  {
+    name: 'Dr. Kabir Malhotra',
+    course: 'PG Diploma in Oncology',
+    qualification: '',
+    quote:
+      "I wanted a broad foundation in oncology before deciding which sub-specialty fellowship to pursue, and this diploma gave me exactly that. The modules moved logically from cancer biology through to multidisciplinary management, and the pace worked well around my OPD schedule. It's also made the fellowship options much easier to choose between.",
+  },
+  {
+    name: 'Dr. Meera Iyer',
+    course: 'Certificate in Thoracic Oncology',
+    qualification: '',
+    quote:
+      "Lung cancer cases had become a growing part of my practice, and I needed structured, current knowledge rather than scattered reading. The course covered staging, multidisciplinary treatment planning and newer systemic therapies in a way that was easy to apply directly to my patients. The case discussions on borderline-resectable cases were particularly useful.",
   },
 ]
 
@@ -302,8 +338,9 @@ function Hero() {
           </span>
         </h1>
         <p className="mx-auto mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
-          Fellowships and courses with clear modules and specialist teaching, for doctors after MBBS who
-          want a stronger understanding of cancer care.
+          Explore accredited oncology courses for doctors and oncology courses for medical professionals —
+          fellowships, PG Diplomas and certificate programs in cancer care, delivered through flexible online
+          oncology courses for doctors and hybrid formats so you can learn without stepping away from practice.
         </p>
 
         <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border border-fern-900/15 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(5_40_31/0.45)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] md:flex-row md:items-center md:justify-between md:rounded-full md:p-2 md:pl-6">
@@ -405,8 +442,10 @@ function WhyBento() {
           </Unveil>
           <Unveil effect="right">
             <p className="text-lead leading-relaxed text-bark-600">
-              Medical Global Academy offers specialist-led oncology education, designed to help doctors build
-              their understanding of cancer care with confidence.
+              Medical Global Academy's oncology specialist courses are built for doctors who want real clinical
+              confidence in cancer care, not just theory. As one of the more comprehensive oncology professional
+              development courses available to MBBS graduates, our programs pair specialist-led teaching with
+              tumour-board-style case discussions across diagnosis, staging and treatment planning.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <ul aria-label="Accreditations" className="flex flex-wrap gap-2">
@@ -721,6 +760,10 @@ function CourseCarousel() {
             <SectionTitle id="courses-heading" kicker="Start here" align="text-center">
               Featured Oncology <Accent>Courses</Accent>
             </SectionTitle>
+            <p className="mx-auto mt-6 max-w-3xl text-center text-lead leading-relaxed text-bark-600">
+              Browse our full catalogue of oncology training programs online — including cancer treatment courses
+              for doctors such as Surgical Oncology, Hemato-Oncology and Medical Oncology fellowships.
+            </p>
           </Unveil>
           {status === 'ready' && (
             <div className="flex gap-3">
@@ -896,11 +939,11 @@ function CredentialsStrip() {
       <div className="fern-frame">
         <Unveil className="mx-auto max-w-3xl text-center">
           <SectionTitle id="accreditation-heading" kicker="Accreditation" align="text-center">
-            Globally recognised &amp; <Accent>CPD/ACTD</Accent> aligned certification
+            Globally Recognised &amp; <Accent>CPD/ACTD</Accent> Aligned Certification
           </SectionTitle>
           <p className="mt-6 text-lead leading-relaxed text-bark-600">
-            Our programs are backed by CPD accreditation and ACTD alignment. Open any badge or certificate to
-            view the official document in full size.
+            Our accredited oncology courses online are backed by CPD accreditation and ACTD alignment. Open any
+            badge or certificate below to view the official verification.
           </p>
         </Unveil>
 
@@ -1146,6 +1189,11 @@ function QuoteSlider() {
                       <span aria-hidden="true" className="h-px w-8 shrink-0 bg-coral-500" />
                       <span>
                         <span className="block text-h6 font-bold text-fern-900">{testimonial.name}</span>
+                        {testimonial.course && (
+                          <span className="mt-0.5 block text-small font-medium text-fern-700">
+                            {testimonial.course}
+                          </span>
+                        )}
                         {testimonial.qualification && (
                           <span className="mt-0.5 block text-small font-medium text-fern-700">
                             {testimonial.qualification}
@@ -1212,7 +1260,7 @@ function FaqPanel() {
         </div>
         {/* FaqSection drops its own top and bottom rules inside this frame. */}
         <div className="rounded-[1.75rem] border border-cream-200 bg-white px-6 sm:px-10 [&>div]:max-w-none [&>div]:border-y-0">
-          <FaqSection faqs={oncologyFaqs} />
+          <FaqSection faqs={homeFaqs} />
         </div>
       </div>
     </section>
@@ -1228,10 +1276,11 @@ function ClosingCard() {
             <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-coral-500/80" />
             <div aria-hidden="true" className="absolute -bottom-28 -left-16 -z-10 size-72 rounded-full bg-lilac-300/25" />
             <h2 id="cta-heading" className="mx-auto max-w-3xl text-h2 font-medium">
-              Ready to deepen your oncology knowledge?
+              Ready to Deepen Your Oncology Knowledge?
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-cream-50">
-              Compare courses, or send us your question and we will help you find the right fit.
+              Compare courses, or send us your question and we'll help you find the right fit among our oncology
+              courses online.
             </p>
             {/* Equal-width buttons: full width (capped) when stacked on phones, side by side from 640px. */}
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row [&>a]:w-full [&>a]:max-w-xs sm:[&>a]:w-56">
