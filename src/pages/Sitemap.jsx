@@ -79,6 +79,7 @@ export default function Sitemap() {
       <Seo
         title="Sitemap | Medical Global Academy"
         description="Every page on the Medical Global Academy oncology site, including all oncology courses, in one place."
+        robots="noindex, follow"
       />
 
       <section className="rounded-b-[3rem] bg-cream-200 py-16 md:rounded-b-[5rem] md:py-24">

@@ -84,7 +84,7 @@ export default function LegalPage({ seoTitle, seoDescription, titleLead, titleAc
 
   return (
     <>
-      <Seo title={seoTitle} description={seoDescription} />
+      <Seo title={seoTitle} description={seoDescription} robots="noindex, follow" />
 
       <section className="relative overflow-hidden rounded-b-[3rem] bg-cream-200 py-16 md:rounded-b-[5rem] md:py-24">
         <div

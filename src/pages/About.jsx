@@ -47,16 +47,20 @@ const specialties = [
 const offerings = [
   {
     title: 'PG Diplomas',
+    // Same ?type= values as the Courses page filter (see courseTypeLinks in data/site.js).
+    to: '/courses?type=Pg%20Diploma',
     line: 'Built for the professional development of healthcare practitioners.',
     icon: 'M12 3L2 8l10 5 10-5-10-5z M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5',
   },
   {
     title: 'Fellowships',
+    to: '/courses?type=Fellowship',
     line: 'Flexible learning with attending and non-attending classes.',
     icon: 'M12 15a4 4 0 100-8 4 4 0 000 8z M9 14.5L8 21l4-2 4 2-1-6.5',
   },
   {
     title: 'Certificates',
+    to: '/courses?type=Certificate',
     line: 'Pursue your education at your convenience, without compromising on quality.',
     icon: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5',
   },
@@ -309,7 +313,7 @@ function StoryIntro() {
               <li key={item.title}>
                 <Unveil effect="scale" delay={index * 90} className="h-full">
                   <Link
-                    to="/courses"
+                    to={item.to}
                     className="group/offer flex h-full items-center gap-4 rounded-[2rem] bg-white py-4 pl-4 pr-6 shadow-card transition-colors duration-300 hover:bg-fern-900"
                   >
                     <span className="grid size-14 shrink-0 place-items-center rounded-full bg-coral-500 text-fern-950">

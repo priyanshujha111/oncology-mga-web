@@ -1,9 +1,10 @@
-import { useCallback, useId, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Info } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
-import { FilterDrawer, SearchBox, TypeFilter } from '../components/CourseFilters.jsx'
+import { SearchBox, TypeFilter } from '../components/CourseFilters.jsx'
+import CoursesJsonLd from '../components/CoursesJsonLd.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
@@ -69,8 +70,6 @@ export default function Courses() {
   const { status, courses, retry } = useOncologyCourses()
   const [searchParams, setSearchParams] = useSearchParams()
   const [query, setQuery] = useState('')
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const closeDrawer = useCallback(() => setDrawerOpen(false), [])
   const headingId = useId()
 
   const types = useMemo(() => getCourseTypes(courses), [courses])
@@ -136,6 +135,19 @@ export default function Courses() {
     />
   )
 
+  // Below lg the sidebar is hidden, so the same filter shows as a row of chips above the list.
+  const typeChips = (
+    <TypeFilter
+      layout="chips"
+      options={[ALL, ...types]}
+      all={ALL}
+      selected={selectedType}
+      counts={countByType}
+      ready={ready}
+      onSelect={selectType}
+    />
+  )
+
   const clearAll = activeFilterCount > 0 && (
     <button type="button" onClick={clearFilters} className="pill-line mt-4 w-full">
       Clear filters
@@ -148,6 +160,7 @@ export default function Courses() {
         title="Oncology Courses for Doctors | Medical Global Academy"
         description="Browse oncology fellowships, PG diplomas and certificates from Medical Global Academy. Compare course type, duration and fees, then enquire."
       />
+      <CoursesJsonLd courses={visibleCourses.slice(0, displayedCount)} />
 
       <section className="relative overflow-hidden rounded-b-[3rem] bg-coral-100 py-16 md:rounded-b-[5rem] md:py-24">
         <div
@@ -208,27 +221,9 @@ export default function Courses() {
 
               <div className="mb-6 flex gap-2 lg:hidden">
                 <SearchBox value={query} onChange={setQuery} disabled={!ready} className="min-w-0 flex-1" />
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen(true)}
-                  disabled={!ready}
-                  aria-haspopup="dialog"
-                  className="pill-fern h-12 shrink-0 px-5 py-0 text-small disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  Filters
-                  {activeFilterCount > 0 && (
-                    <span className="grid size-5 place-items-center rounded-full bg-coral-500 text-caption text-fern-950">
-                      <span className="sr-only">, active: </span>
-                      {activeFilterCount}
-                    </span>
-                  )}
-                </button>
               </div>
 
-              <FilterDrawer open={drawerOpen} onClose={closeDrawer} resultCount={visibleCourses.length}>
-                {typeFilter}
-                {clearAll}
-              </FilterDrawer>
+              <div className="-mt-3 mb-6 lg:hidden">{typeChips}</div>
             </>
           )}
 

@@ -137,7 +137,7 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              {group.heading === 'Explore' && (
+              {group.heading === 'Course types' && (
                 <li className="pt-2">
                   <CoursesButton />
                 </li>
@@ -163,7 +163,6 @@ export default function Footer() {
               {emailDomain}
             </ContactRow>
           </ul>
-          <CoursesButton className="mt-5" />
         </div>
       </div>
 

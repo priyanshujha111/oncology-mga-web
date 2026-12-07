@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId } from 'react'
 import { typeLabel } from '../data/oncologyCourseApi.js'
 import Icon from './Icon.jsx'
 
@@ -27,9 +27,16 @@ export function SearchBox({ value, onChange, disabled, className = '' }) {
 }
 
 // `options` lists every choice, with `all` first. Counts only show once the courses have loaded.
-export function TypeFilter({ options, all, selected, counts, ready, onSelect }) {
+// `layout="chips"` shows the same buttons as one sideways-scrolling row of pills (phones and tablets).
+export function TypeFilter({ options, all, selected, counts, ready, onSelect, layout = 'list' }) {
+  const chips = layout === 'chips'
+
   return (
-    <div role="group" aria-label="Filter by course type" className="grid gap-1.5">
+    <div
+      role="group"
+      aria-label="Filter by course type"
+      className={chips ? 'no-scrollbar flex gap-2 overflow-x-auto' : 'grid gap-1.5'}
+    >
       {options.map((type) => {
         const active = selected === type
 
@@ -40,9 +47,9 @@ export function TypeFilter({ options, all, selected, counts, ready, onSelect }) 
             aria-pressed={active}
             disabled={!ready}
             onClick={() => onSelect(type)}
-            className={`flex min-h-11 items-center justify-between gap-3 rounded-full px-5 text-left text-small font-bold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${
-              active ? 'bg-fern-900 text-cream-50' : 'text-fern-900 hover:bg-fern-100'
-            }`}
+            className={`flex min-h-11 items-center rounded-full text-small font-bold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${
+              chips ? 'shrink-0 gap-2 whitespace-nowrap px-4' : 'justify-between gap-3 px-5 text-left'
+            } ${active ? 'bg-fern-900 text-cream-50' : `text-fern-900 hover:bg-fern-100 ${chips ? 'bg-cream-100' : ''}`}`}
           >
             {type === all ? all : typeLabel(type)}
             {ready && (
@@ -54,53 +61,5 @@ export function TypeFilter({ options, all, selected, counts, ready, onSelect }) 
         )
       })}
     </div>
-  )
-}
-
-// Bottom sheet for phones and tablets. The native dialog handles the focus trap and Escape.
-export function FilterDrawer({ open, onClose, resultCount, children }) {
-  const dialogRef = useRef(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (open) {
-      if (!dialog.open) dialog.showModal()
-    } else if (dialog.open) {
-      dialog.close()
-    }
-  }, [open])
-
-  // The sidebar takes over from lg, so a sheet left open when the screen widens closes itself.
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 64rem)')
-    const onChange = (event) => event.matches && onClose()
-    desktop.addEventListener('change', onChange)
-    return () => desktop.removeEventListener('change', onChange)
-  }, [onClose])
-
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-label="Course filters"
-      onClose={onClose}
-      onMouseDown={(event) => event.target === dialogRef.current && onClose()}
-      className="m-0 mt-auto max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[2rem] bg-cream-50 p-6 backdrop:bg-fern-950/60 motion-safe:animate-sheet-up"
-    >
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-h4 font-medium text-fern-950">Filters</p>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close filters"
-          className="grid size-11 place-items-center rounded-full border-2 border-fern-900 text-fern-900 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50"
-        >
-          <Icon path="M6 6l12 12 M18 6L6 18" className="size-4" strokeWidth={2.4} />
-        </button>
-      </div>
-      <div className="mt-5">{children}</div>
-      <button type="button" onClick={onClose} className="pill-coral mt-6 w-full">
-        Show {resultCount} courses
-      </button>
-    </dialog>
   )
 }

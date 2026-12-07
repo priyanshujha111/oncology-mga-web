@@ -1,9 +1,35 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navLinks, site } from '../data/site.js'
 import EnquiryModal from './EnquiryModal.jsx'
 
 const SCROLL_THRESHOLD = 12
+
+// The enquiry modal opens once per browser session on its own, 10s after the visitor arrives.
+// Any opening (auto or the button) sets the flag, so it never auto-opens again that session.
+const AUTO_ENQUIRY_KEY = 'enquiryModalShown'
+const AUTO_ENQUIRY_DELAY_MS = 10_000
+// If another dialog (sign-in, image lightbox) is open at that moment, wait and try again.
+const AUTO_ENQUIRY_RETRY_MS = 3_000
+// The Contact page already shows the same form inline, so it never auto-opens there.
+const AUTO_ENQUIRY_SKIP_PATH = '/contact'
+
+// sessionStorage can throw (storage disabled); then it simply behaves as not yet shown.
+function enquiryAlreadyShown() {
+  try {
+    return sessionStorage.getItem(AUTO_ENQUIRY_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markEnquiryShown() {
+  try {
+    sessionStorage.setItem(AUTO_ENQUIRY_KEY, '1')
+  } catch {
+    // Storage unavailable: nothing to remember.
+  }
+}
 
 const MOBILE_MENU_ID = 'primary-nav'
 
@@ -32,6 +58,35 @@ export default function Header() {
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const closeEnquiry = useCallback(() => setEnquiryOpen(false), [])
+  const openEnquiry = useCallback(() => {
+    markEnquiryShown()
+    setMenuOpen(false)
+    setEnquiryOpen(true)
+  }, [])
+
+  // Read by the timer below, which is set up once and so can't see later route changes itself.
+  const pathnameRef = useRef(pathname)
+  useEffect(() => {
+    pathnameRef.current = pathname
+  }, [pathname])
+
+  // Header stays mounted across page changes, so this runs once per visit, not once per page.
+  useEffect(() => {
+    if (enquiryAlreadyShown()) return
+    let timer
+    const tryOpen = () => {
+      if (enquiryAlreadyShown()) return // opened from the button in the meantime
+      // On Contact (or behind another dialog): wait, and open once the visitor is elsewhere.
+      const onContact = pathnameRef.current.replace(/\/+$/, '') === AUTO_ENQUIRY_SKIP_PATH
+      if (onContact || document.querySelector('dialog[open]')) {
+        timer = setTimeout(tryOpen, AUTO_ENQUIRY_RETRY_MS)
+        return
+      }
+      openEnquiry()
+    }
+    timer = setTimeout(tryOpen, AUTO_ENQUIRY_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [openEnquiry])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD)
@@ -72,10 +127,7 @@ export default function Header() {
   const enquiryButton = (
     <button
       type="button"
-      onClick={() => {
-        closeMenu()
-        setEnquiryOpen(true)
-      }}
+      onClick={openEnquiry}
       className={`${buttonBase} border border-accent-500 bg-accent-500 text-ink-900 hover:border-accent-300 hover:bg-accent-300`}
     >
       Enquiry Now

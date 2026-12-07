@@ -4,6 +4,7 @@ import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import DoctorCard from '../components/DoctorCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import { Accent, LoopStrip, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
+import HomeJsonLd from '../components/HomeJsonLd.jsx'
 import HospitalLogo from '../components/HospitalLogo.jsx'
 import Icon from '../components/Icon.jsx'
 import ImageLightbox from '../components/ImageLightbox.jsx'
@@ -222,36 +223,6 @@ const accreditationDetails = [
 // `qualification` is shown under the name only when filled in. Add it only once verified
 // (e.g. 'MBBS, MD (Radiation Oncology)'); leave it '' otherwise.
 const testimonials = [
-  {
-    name: 'Dr. Rikesh Raj',
-    qualification: '',
-    quote:
-      'The oncology programme has been a valuable learning experience for me. I really appreciated the structured approach to the course, as it made complex topics easier to understand and follow. The study materials were informative, and the modules covered several important areas of oncology in a well-organised manner. I particularly liked how the programme encouraged me to revisit key concepts and develop a broader understanding of cancer care. Overall, it has been a positive addition to my professional learning journey.',
-  },
-  {
-    name: 'Dr. Sumitra',
-    qualification: '',
-    quote:
-      'My experience with the programme has been very positive. The course content was presented in a clear and organised manner, making it easier to understand different aspects of oncology. I found the learning resources useful, especially when revisiting important concepts and exploring topics in greater detail. The structured modules also made it convenient to continue learning alongside my professional responsibilities. I appreciate the effort put into developing an educational programme that supports doctors in expanding their medical knowledge and understanding of oncology.',
-  },
-  {
-    name: 'Dr. Rina',
-    qualification: '',
-    quote:
-      'What I enjoyed most about this programme was the way different oncology topics were explained in a simple and structured format. The course provided an opportunity to explore important subjects related to cancer diagnosis, treatment approaches, and patient care. I also appreciated having organised study material that I could refer to during my learning journey. The overall learning experience was engaging and informative, and I feel it helped me strengthen my understanding of several important areas within oncology.',
-  },
-  {
-    name: 'Dr. Suman Shekahr',
-    qualification: '',
-    quote:
-      'The programme offered a well-structured learning experience and covered several important topics related to modern oncology. I particularly appreciated the detailed study material and the organised presentation of different modules. Understanding complex subjects becomes easier when information is explained step by step, and I found this approach helpful throughout the course. It was also convenient to access the learning resources and study at a manageable pace. Overall, I found the programme informative, engaging, and worthwhile for my continued medical education.',
-  },
-  {
-    name: 'Dr. Ramish Thakur',
-    qualification: '',
-    quote:
-      'I had a positive learning experience with this oncology programme. The course introduced several important concepts and provided a structured way to explore different aspects of cancer care. I found the educational material informative and appreciated how the topics were organised into manageable modules. It gave me an opportunity to revisit existing knowledge while learning more about important developments and approaches in oncology. The flexibility of the learning format was another useful aspect, making it easier to balance professional commitments with continued medical education.',
-  },
   {
     name: 'Dr. Ananya Reddy',
     course: 'Fellowship in Adolescent and Young Adult Oncology',
@@ -1167,7 +1138,7 @@ function QuoteSlider() {
               “
             </span>
     
-            {/* All five slides share one grid cell, so the block is always as tall as the longest quote at the
+            {/* All slides share one grid cell, so the block is always as tall as the longest quote at the
                 current width: switching never moves the dots or the section below, whatever the quote lengths. */}
             <div className="grid">
               {testimonials.map((testimonial, index) => {
@@ -1302,7 +1273,10 @@ export default function Home() {
       <Seo
         title="Oncology Fellowships for MBBS Doctors | MGA India"
         description="Explore oncology fellowships and courses for doctors after MBBS at Medical Global Academy. Compare modules, duration, mode and eligibility."
+        canonical="https://oncologycourses.com/"
+        robots="index, follow, max-image-preview:large"
       />
+      <HomeJsonLd />
 
       <Hero />
       <NumbersBand />
