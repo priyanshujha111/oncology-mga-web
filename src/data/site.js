@@ -3,7 +3,11 @@ export const site = {
   name: 'Medical Global Academy',
   shortName: 'MGA',
   specialty: 'Oncology',
+  // Full-size original: kept for structured data (JSON-LD), which needs an absolute URL.
   logoUrl: 'https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png',
+  // The same logo at 128px WebP (public/logo-128.webp), for the header and footer, which show it
+  // at 44–52px: about a third of the original's bytes, still sharp on 2x–3x screens.
+  logoSrc: '/logo-128.webp',
   counsellorPhone: '+91 93100 27474',
   contact: {
     email: 'support@medicalglobalacademy.com',
@@ -25,10 +29,11 @@ export const navLinks = [
   { to: '/contact', label: 'Contact Us' },
 ]
 
+// The course-type listing pages (see data/courseTypes.js and the routes in App.jsx).
 export const courseTypeLinks = [
-  { to: '/courses?type=Certificate', label: 'Certificate' },
-  { to: '/courses?type=Fellowship', label: 'Fellowship' },
-  { to: '/courses?type=Pg%20Diploma', label: 'PG Diploma' },
+  { to: '/courses/certificate', label: 'Certificate' },
+  { to: '/courses/fellowship', label: 'Fellowship' },
+  { to: '/courses/pg-diploma', label: 'PG Diploma' },
 ]
 
 export const legalLinks = [

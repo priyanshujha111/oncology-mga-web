@@ -39,23 +39,26 @@ export default function ValuesSection() {
           </SectionTitle>
         </Unveil>
 
-        <ul className="mt-12 border-b-2 border-fern-900 md:mt-16">
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-5">
           {values.map((value, index) => (
-            <li key={value.title} className="border-t-2 border-fern-900">
-              <Unveil effect={index % 2 === 0 ? 'left' : 'right'}>
-                <div className="group/value grid items-center gap-x-8 gap-y-3 py-7 transition-colors duration-300 hover:bg-lilac-100 sm:px-4 md:grid-cols-[3.5rem_1fr_1.3fr] md:py-9 lg:px-8">
-                  <span className="grid size-12 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/value:rotate-[18deg] motion-reduce:transition-none md:size-14">
-                    <Icon path={value.icon} className="size-6" />
-                  </span>
-                  <h3 className="text-h3 font-medium text-fern-950 transition-colors duration-300 group-hover/value:text-coral-700">
-                    {value.title}
-                  </h3>
-                  <p className="text-lead leading-relaxed text-bark-600">{value.description}</p>
+            <li key={value.title}>
+              <Unveil effect="scale" delay={index * 90} className="h-full">
+                <div className="group/value flex h-full flex-col rounded-[2rem] bg-white p-7 transition-shadow duration-300 hover:shadow-stamp lg:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="grid size-12 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/value:rotate-[18deg] motion-reduce:transition-none md:size-14">
+                      <Icon path={value.icon} className="size-6" />
+                    </span>
+                    <span aria-hidden="true" className="text-h2 font-medium tabular-nums text-coral-500">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-h4 font-medium text-fern-950">{value.title}</h3>
+                  <p className="mt-3 text-body leading-relaxed text-bark-600">{value.description}</p>
                 </div>
               </Unveil>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   )

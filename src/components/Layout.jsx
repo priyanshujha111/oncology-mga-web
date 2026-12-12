@@ -1,21 +1,29 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { DUMMY_MARKER, SHOW_DUMMY_BANNER } from '../data/site.js'
+import { isCourseListPath } from '../data/courseTypes.js'
 import Breadcrumbs from './Breadcrumbs.jsx'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 
 // Every page uses the fern brand except the course detail pages, which are not redesigned yet.
 // Listing the exceptions (not the fern pages) means the 404 page, which can be at any path, is fern too.
+// The course-type listings (/courses/fellowship …) share the prefix but are the fern Courses page.
 const CLASSIC_PREFIXES = ['/courses/']
 
 export default function Layout() {
   const { pathname } = useLocation()
-  const isFern = !CLASSIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+  const isFern = isCourseListPath(pathname) || !CLASSIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
 
   // A link to a section (#cookies) is left to the page, which scrolls to that section.
+  // Switching the course-type filter changes the path (/courses → /courses/fellowship) but stays on
+  // the same page, so the visitor keeps their place in the list.
+  const previousPath = useRef(pathname)
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
+    const filterChange = isCourseListPath(previousPath.current) && isCourseListPath(pathname)
+    previousPath.current = pathname
+    if (filterChange || window.location.hash) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
 
   return (
@@ -35,7 +43,11 @@ export default function Layout() {
       {/* Same container as the page below it: fern pages use fern-frame, the others page-gutter */}
       <Breadcrumbs frameClass={isFern ? 'fern-frame' : 'page-gutter'} />
       <main id="main" className="flex-1">
-        <Outlet />
+        {/* Pages are lazy-loaded (App.jsx). While a page's chunk downloads, this screen-tall placeholder
+            keeps the footer below the fold, so it does not jump down when the page arrives (layout shift). */}
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

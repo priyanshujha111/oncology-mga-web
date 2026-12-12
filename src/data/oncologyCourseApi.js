@@ -83,8 +83,20 @@ function loadOncologyCourses() {
   return pendingRequest
 }
 
+// Resolves once the page has finished loading and the browser is idle (or after 2s at most).
+function afterPageLoad() {
+  return new Promise((resolve) => {
+    const whenIdle = () =>
+      window.requestIdleCallback ? window.requestIdleCallback(() => resolve(), { timeout: 2000 }) : setTimeout(resolve, 0)
+    if (document.readyState === 'complete') whenIdle()
+    else window.addEventListener('load', whenIdle, { once: true })
+  })
+}
+
 // status is 'loading', 'ready' or 'error'.
-export function useOncologyCourses() {
+// afterLoad: wait until the page has loaded before downloading the (large) list. For pages where
+// the list is not what the visitor sees first (Home), so it does not compete with the first paint.
+export function useOncologyCourses({ afterLoad = false } = {}) {
   const [state, setState] = useState(() =>
     cachedCourses ? { status: 'ready', courses: cachedCourses } : { status: 'loading', courses: [] },
   )
@@ -94,7 +106,8 @@ export function useOncologyCourses() {
     if (cachedCourses) return
     let active = true
 
-    loadOncologyCourses()
+    ;(afterLoad ? afterPageLoad() : Promise.resolve())
+      .then(() => loadOncologyCourses())
       .then((courses) => {
         if (active) setState({ status: 'ready', courses })
       })
@@ -106,7 +119,7 @@ export function useOncologyCourses() {
     return () => {
       active = false
     }
-  }, [attempt])
+  }, [attempt, afterLoad])
 
   function retry() {
     setState({ status: 'loading', courses: [] })

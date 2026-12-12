@@ -18,13 +18,15 @@ function countCourses(list) {
 }
 
 // Returns { stats, loading, error }. On failure, stats holds FALLBACK_STATS and error is set.
-export default function useCourseStats() {
+// The full course list is a ~280 KB download, so nothing is fetched until `enabled` is true (StatsCounter
+// turns it on as its section nears the screen); until then it reports loading.
+export default function useCourseStats(enabled = true) {
   const [state, setState] = useState(() =>
     cachedStats ? { stats: cachedStats, loading: false, error: null } : { stats: null, loading: true, error: null },
   )
 
   useEffect(() => {
-    if (cachedStats) return
+    if (cachedStats || !enabled) return
     let active = true
 
     loadCourseList()
@@ -40,7 +42,7 @@ export default function useCourseStats() {
     return () => {
       active = false
     }
-  }, [])
+  }, [enabled])
 
   return state
 }

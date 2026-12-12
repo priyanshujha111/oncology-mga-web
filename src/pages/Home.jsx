@@ -405,41 +405,40 @@ function WhyBento() {
   return (
     <section aria-labelledby="why-heading" className="bg-cream-50 py-20 md:py-28 lg:py-36">
       <div className="fern-frame">
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <Unveil effect="left">
-            <SectionTitle id="why-heading" kicker="Why Choose Us" align="text-center md:text-left">
-              Learn Oncology the Way <Accent>Specialists Teach It</Accent>
-            </SectionTitle>
-          </Unveil>
-          <Unveil effect="right">
-            <p className="text-lead leading-relaxed text-bark-600">
-              Medical Global Academy's oncology specialist courses are built for doctors who want real clinical
-              confidence in cancer care, not just theory. As one of the more comprehensive oncology professional
-              development courses available to MBBS graduates, our programs pair specialist-led teaching with
-              tumour-board-style case discussions across diagnosis, staging and treatment planning.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ul aria-label="Accreditations" className="flex flex-wrap gap-2">
-                {['CPD', 'ACTD'].map((badge) => (
-                  <li
-                    key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-lilac-100 px-3.5 py-2 text-small font-bold text-fern-950"
-                  >
-                    <Icon path={shieldCheckPath} className="size-4" strokeWidth={2} />
-                    {badge} Accredited
-                  </li>
-                ))}
-              </ul>
-              <PillLink to="/courses" variant="pill-line">
-                Explore Courses
-              </PillLink>
-            </div>
-          </Unveil>
-        </div>
+        {/* One centred column, the same rhythm as the other MGA specialty sites: kicker and heading, the
+            intro under them, then badges and the button. A side-by-side split left the short heading
+            sitting low in a mostly empty column. */}
+        <Unveil className="mx-auto max-w-3xl text-center">
+          <SectionTitle id="why-heading" kicker="Why Choose Us" align="text-center">
+            Learn Oncology the Way <Accent>Specialists Teach It</Accent>
+          </SectionTitle>
+          <p className="mx-auto mt-6 max-w-2xl text-lead leading-relaxed text-bark-600">
+            Medical Global Academy's oncology specialist courses are built for doctors who want real clinical
+            confidence in cancer care, not just theory. As one of the more comprehensive oncology professional
+            development courses available to MBBS graduates, our programs pair specialist-led teaching with
+            tumour-board-style case discussions across diagnosis, staging and treatment planning.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <ul aria-label="Accreditations" className="flex flex-wrap justify-center gap-2">
+              {['CPD', 'ACTD'].map((badge) => (
+                <li
+                  key={badge}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-lilac-100 px-3.5 py-2 text-small font-bold text-fern-950"
+                >
+                  <Icon path={shieldCheckPath} className="size-4" strokeWidth={2} />
+                  {badge} Accredited
+                </li>
+              ))}
+            </ul>
+            <PillLink to="/courses" variant="pill-line">
+              Explore Courses
+            </PillLink>
+          </div>
+        </Unveil>
 
         {/* Six cards, one design: same soft cream card, border, icon and text colours. Even grid, equal
             heights per row (3 × 2 on desktop, 2 columns on tablet, 1 on phones). */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-5">
           {features.map((feature, index) => (
             <Unveil key={feature.title} effect="scale" delay={index * 70} className="h-full">
               <article className="group/tile flex h-full flex-col rounded-[1.75rem] border border-cream-200 bg-cream-100 p-6 transition-[translate,box-shadow,border-color] duration-300 md:p-8 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
@@ -713,7 +712,8 @@ function RailArrow({ label, path, disabled, onClick, className = 'size-13' }) {
 }
 
 function CourseCarousel() {
-  const { status, courses } = useOncologyCourses()
+  // Below the fold: the list downloads after the page has loaded, so it does not delay the hero.
+  const { status, courses } = useOncologyCourses({ afterLoad: true })
   const featured = getFeaturedCourses(courses)
   const { railRef, canScroll, scrollRail, dragHandlers } = useCourseRail(status === 'ready' ? featured.length : 0)
   useRailAutoplay(railRef, status === 'ready' && featured.length > 1)
@@ -971,13 +971,16 @@ function FacultyPortraits() {
   )
 }
 
-// Phones get 12px padding round the plate for a taller chip; tablet and desktop keep 8px.
+// A rounded rectangle, not a pill. The radii are in px because the fern theme turns the radius tokens
+// (rounded-sm, -md, -xl) into pills or large curves. Phones get 10px padding round the plate for a
+// slightly taller card; tablet and desktop 8px. The name stays on one line in the moving strip; in
+// the still, wrapped reduced-motion list a long name may wrap instead of running off a phone screen.
 const hospitalChipClass =
-  'inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-fern-900/10 bg-white py-3 pl-3 pr-6 sm:py-2 sm:pl-2 text-h5 font-medium text-fern-900'
+  'inline-flex items-center gap-3 whitespace-nowrap text-balance rounded-[12px] border border-fern-900/10 bg-white py-2.5 pl-2.5 pr-4 motion-reduce:whitespace-normal sm:py-2 sm:pl-2 text-h6 font-medium text-fern-900'
 
-// Every chip starts with the same 80×40 plate, a pill set inside the chip's pill, whatever the
-// logo's shape. Its padding leaves HospitalLogo's 64×32 logo area.
-const hospitalPlateClass = 'grid h-10 w-20 shrink-0 place-items-center overflow-hidden rounded-full px-2 py-1'
+// Every card starts with the same 80×40 plate, whatever the logo's shape. Its padding leaves
+// HospitalLogo's 68×32 logo area (LOGO_BOX there), so a wide logo is 68px across, a square one 32px tall.
+const hospitalPlateClass = 'grid h-10 w-20 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1'
 
 // The plate shows the hospital's logo, or its initial when there is no logo or the image fails to
 // load (several logos are hot-linked from the hospitals' own sites). Until the logo is ready the
@@ -987,11 +990,10 @@ function HospitalChip({ hospital }) {
   const showLogo = hospital.logo && !logoFailed
 
   return (
-    // Still in the reduced-motion list, so a long name may wrap there instead of running off a phone screen.
-    <span className={`${hospitalChipClass} motion-reduce:whitespace-normal`}>
+    <span className={hospitalChipClass}>
       <span
         aria-hidden="true"
-        className={`${hospitalPlateClass} ${showLogo ? 'bg-white ring-1 ring-fern-900/10' : 'bg-fern-100 font-bold'}`}
+        className={`${hospitalPlateClass} ${showLogo ? 'bg-white ring-1 ring-fern-900/15' : 'bg-fern-100 font-bold'}`}
       >
         {showLogo ? <HospitalLogo src={hospital.logo} onError={() => setLogoFailed(true)} /> : hospital.name[0]}
       </span>
@@ -1005,7 +1007,7 @@ const SKELETON_NAME_WIDTHS = ['w-40', 'w-28', 'w-48', 'w-32', 'w-44', 'w-36', 'w
 
 function HospitalStripSkeleton() {
   return (
-    <div className="flex gap-3 overflow-hidden motion-safe:animate-pulse">
+    <div className="flex gap-2 overflow-hidden motion-safe:animate-pulse">
       <span className="sr-only">Loading hospitals…</span>
       {SKELETON_NAME_WIDTHS.map((width, index) => (
         <span key={index} aria-hidden="true" className={`${hospitalChipClass} shrink-0`}>
@@ -1017,28 +1019,38 @@ function HospitalStripSkeleton() {
   )
 }
 
-// One chip passes in about 19s, the reading speed of the original strip (585s for 31 names, ~47px/s),
-// so the strip moves at the same pace however many hospitals the API returns.
-const SECONDS_PER_HOSPITAL = 585 / 31
+// About 7s per hospital, so the strip moves at the same pace however many hospitals the API returns
+// (~45px/s, the pace of the other MGA specialty sites). LoopStrip's `seconds` is one full loop, which
+// moves the strip through three copies of the list (half of its six copies), hence the 3.
+const SECONDS_PER_HOSPITAL = 7
+const COPIES_PER_LOOP = 3
 
 function HospitalStrip() {
   // Fetched after the first render, so the rest of the page never waits for it.
-  const { hospitals, loading } = useHospitals()
+  const { hospitals, loading: listLoading } = useHospitals()
+  // The logos are hot-linked from each hospital's site, some of them hundreds of KB, and every chip
+  // starts loading its logo as soon as it renders. So the chips render (and the logos download) only
+  // once the strip is about a screen away; until then it shows the skeleton.
+  const [sectionRef, nearView] = useSeenOnce(0, '800px 0px')
+  const loading = listLoading || !nearView
 
   return (
-    <section aria-labelledby="hospitals-heading" aria-busy={loading} className="bg-cream-100 py-16 md:py-20">
+    <section ref={sectionRef} aria-labelledby="hospitals-heading" aria-busy={loading} className="bg-cream-100 py-16 md:py-20">
       <h2 id="hospitals-heading" className="text-center text-h3 font-medium text-fern-950">
         Our Hospital Network
       </h2>
-      {/* Edges fade out, so the strip reads as continuing past the screen rather than being cut off. */}
-      <div className="mt-10 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      {/* Full-width strip that keeps moving (pauses on hover), as on the other MGA specialty sites. No
+          fade, mask or blur at the edges: a card there is simply cut off by the screen edge. With
+          reduced motion it is a still, wrapped list instead (LoopStrip). */}
+      <div className="mt-10">
         {loading ? (
           <HospitalStripSkeleton />
         ) : (
           <LoopStrip
             items={hospitals}
             itemKey={(hospital) => hospital.name}
-            seconds={Math.round(hospitals.length * SECONDS_PER_HOSPITAL)}
+            seconds={Math.round(hospitals.length * SECONDS_PER_HOSPITAL * COPIES_PER_LOOP)}
+            gapClass="gap-2 pr-2"
             renderChip={(hospital) => <HospitalChip hospital={hospital} />}
           />
         )}
@@ -1280,15 +1292,34 @@ export default function Home() {
 
       <Hero />
       <NumbersBand />
-      <WhyBento />
-      <CourseCarousel />
-      <PathwayTimeline />
-      <CredentialsStrip />
-      <FacultyPortraits />
-      <HospitalStrip />
-      <QuoteSlider />
-      <FaqPanel />
-      <ClosingCard />
+      {/* Below the fold on first load: layout and paint are skipped until each nears the screen (cv-auto in index.css). */}
+      <div className="cv-auto">
+        <WhyBento />
+      </div>
+      <div className="cv-auto">
+        <CourseCarousel />
+      </div>
+      <div className="cv-auto">
+        <PathwayTimeline />
+      </div>
+      <div className="cv-auto">
+        <CredentialsStrip />
+      </div>
+      <div className="cv-auto">
+        <FacultyPortraits />
+      </div>
+      <div className="cv-auto">
+        <HospitalStrip />
+      </div>
+      <div className="cv-auto">
+        <QuoteSlider />
+      </div>
+      <div className="cv-auto">
+        <FaqPanel />
+      </div>
+      <div className="cv-auto">
+        <ClosingCard />
+      </div>
     </>
   )
 }

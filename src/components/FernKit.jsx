@@ -87,7 +87,9 @@ export function SectionTitle({ id, kicker, align = 'text-left', children }) {
 // `seconds` is how long one loop takes (the default suits a short list); a longer list needs more
 // time to scroll at the same speed.
 // Items are strings by default; for objects, `itemKey` returns a unique string for each.
-export function LoopStrip({ label, items, renderChip, itemKey = (item) => item, seconds = 70 }) {
+// `gapClass` spaces the chips: the gap between them plus the same space after the last one, so the
+// seam between the copies matches every other gap.
+export function LoopStrip({ label, items, renderChip, itemKey = (item) => item, seconds = 70, gapClass = 'gap-3 pr-3' }) {
   return (
     <div className="overflow-hidden">
       <div
@@ -99,7 +101,7 @@ export function LoopStrip({ label, items, renderChip, itemKey = (item) => item, 
             key={copy}
             aria-label={copy === 0 ? label : undefined}
             aria-hidden={copy === 0 ? undefined : true}
-            className={`flex shrink-0 gap-3 pr-3 motion-reduce:w-full motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-4 ${
+            className={`flex shrink-0 ${gapClass} motion-reduce:w-full motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-4 ${
               copy === 0 ? '' : 'motion-reduce:hidden'
             }`}
           >

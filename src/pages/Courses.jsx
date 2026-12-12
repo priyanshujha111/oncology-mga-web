@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Info } from 'lucide-react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import { SearchBox, TypeFilter } from '../components/CourseFilters.jsx'
 import CoursesJsonLd from '../components/CoursesJsonLd.jsx'
@@ -10,11 +10,19 @@ import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/Fe
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
 import { DISCLAIMER_BODY, DISCLAIMER_LABEL } from '../constants/disclaimer.js'
+import {
+  COURSE_TYPE_SLUGS,
+  COURSES_PATH,
+  courseTypeFromName,
+  courseTypeFromSlug,
+  courseTypePath,
+} from '../data/courseTypes.js'
 import { getCourseTypes, typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyFaqs } from '../data/oncologyFaqs.js'
 import { site } from '../data/site.js'
 
 const ALL = 'All'
+const SITE_URL = 'https://oncologycourses.com'
 const CARD_STAGGER_MS = 70
 const MAX_STAGGERED_CARDS = 5
 // Cards shown at first and added by each "Load more" press.
@@ -66,9 +74,11 @@ function FilterChip({ label, removeLabel, onRemove }) {
   )
 }
 
-export default function Courses() {
+// `typeSlug` is set on the type pages (/courses/fellowship …, see App.jsx) and absent on /courses.
+export default function Courses({ typeSlug }) {
   const { status, courses, retry } = useOncologyCourses()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const headingId = useId()
 
@@ -80,9 +90,10 @@ export default function Courses() {
     return counts
   }, [courses])
 
-  // The type filter lives in the URL (?type=Fellowship), so the back button and shared links
-  // work. A type that isn't in the loaded data falls back to All, with a note.
-  const typeParam = (searchParams.get('type') || '').trim()
+  // The type filter lives in the URL path (/courses/fellowship), so the back button and shared links
+  // work. ?type= is still read: for an old link (redirected below to its path) and for a type that
+  // has no slug yet. A type that isn't in the loaded data falls back to All, with a note.
+  const typeParam = typeSlug ? courseTypeFromSlug(typeSlug) : (searchParams.get('type') || '').trim()
   const matchedType = types.find((type) => type.toLowerCase() === typeParam.toLowerCase())
   const selectedType = matchedType ?? ALL
 
@@ -114,8 +125,19 @@ export default function Courses() {
   }
 
   function selectType(type) {
-    setSearchParams(type === ALL ? {} : { type }, { replace: true })
+    navigate(courseTypePath(type === ALL ? null : type), { replace: true })
   }
+
+  // An old /courses?type=Fellowship link moves to /courses/fellowship. Known types only, so it
+  // happens at once, without waiting for the course list.
+  const legacyType = !typeSlug && typeParam ? courseTypeFromName(typeParam) : null
+  const legacyRedirect = legacyType && COURSE_TYPE_SLUGS[legacyType] ? courseTypePath(legacyType) : null
+
+  // Each type page is its own page for search engines: its own canonical URL, title and description.
+  // Anything else (/courses, or a ?type= with no page of its own) points at /courses.
+  const pageType = typeSlug ? courseTypeFromSlug(typeSlug) : null
+  const pageLabel = pageType ? typeLabel(pageType) : ''
+  const canonical = `${SITE_URL}${pageType ? courseTypePath(pageType) : COURSES_PATH}`
 
   function clearFilters() {
     selectType(ALL)
@@ -154,11 +176,23 @@ export default function Courses() {
     </button>
   )
 
+  // After every hook, so the hooks run the same way on every render.
+  if (legacyRedirect) return <Navigate to={legacyRedirect} replace />
+
   return (
     <>
       <Seo
-        title="Oncology Courses for Doctors | Medical Global Academy"
-        description="Browse oncology fellowships, PG diplomas and certificates from Medical Global Academy. Compare course type, duration and fees, then enquire."
+        title={
+          pageType
+            ? `Oncology ${pageLabel} Courses for Doctors | Medical Global Academy`
+            : 'Oncology Courses for Doctors | Medical Global Academy'
+        }
+        description={
+          pageType
+            ? `Browse oncology ${pageLabel} courses from Medical Global Academy. Compare duration and fees, then enquire.`
+            : 'Browse oncology fellowships, PG diplomas and certificates from Medical Global Academy. Compare course type, duration and fees, then enquire.'
+        }
+        canonical={canonical}
       />
       <CoursesJsonLd courses={visibleCourses.slice(0, displayedCount)} />
 

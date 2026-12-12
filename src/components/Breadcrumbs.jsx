@@ -5,10 +5,12 @@ import {
   BREADCRUMB_BASE_URL,
   DYNAMIC_PARENTS,
   NOT_FOUND_LABEL,
+  PAGES_WITH_OWN_BREADCRUMB_SCHEMA,
   REDIRECT_PREFIXES,
   ROUTE_LABELS,
 } from '../config/breadcrumbs.js'
-import { useOncologyCourses } from '../data/oncologyCourseApi.js'
+import { courseTypeFromSlug, courseTypePath } from '../data/courseTypes.js'
+import { typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
 
 const HOME = { to: '/', label: ROUTE_LABELS['/'] }
 const NOT_FOUND_TRAIL = [HOME, { to: null, label: NOT_FOUND_LABEL }]
@@ -118,6 +120,17 @@ export default function Breadcrumbs({ label, frameClass = 'page-gutter' }) {
 
   const segments = path.split('/').filter(Boolean)
 
+  // A course-type listing (/courses/fellowship): Home › Courses › Fellowship.
+  const courseType = segments.length === 2 && segments[0] === 'courses' ? courseTypeFromSlug(segments[1]) : null
+  if (courseType) {
+    const items = [
+      HOME,
+      { to: '/courses', label: ROUTE_LABELS['/courses'] },
+      { to: courseTypePath(courseType), label: label ?? typeLabel(courseType) },
+    ]
+    return <Trail items={items} frameClass={frameClass} />
+  }
+
   if (segments.length === 2 && DYNAMIC_PARENTS[segments[0]]) {
     // Matched exactly as written in the URL, the same way CourseDetail matches it
     const slug = safeDecode(pathname.replace(/\/+$/, '').split('/').pop())
@@ -125,7 +138,13 @@ export default function Breadcrumbs({ label, frameClass = 'page-gutter' }) {
   }
 
   if (segments.length === 1 && ROUTE_LABELS[path]) {
-    return <Trail items={[HOME, { to: path, label: label ?? ROUTE_LABELS[path] }]} frameClass={frameClass} />
+    return (
+      <Trail
+        items={[HOME, { to: path, label: label ?? ROUTE_LABELS[path] }]}
+        frameClass={frameClass}
+        structuredData={!PAGES_WITH_OWN_BREADCRUMB_SCHEMA.includes(path)}
+      />
+    )
   }
 
   return <Trail items={NOT_FOUND_TRAIL} frameClass={frameClass} structuredData={false} />

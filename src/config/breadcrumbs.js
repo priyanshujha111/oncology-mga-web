@@ -22,3 +22,7 @@ export const DYNAMIC_PARENTS = {
 export const REDIRECT_PREFIXES = ['/programs']
 
 export const NOT_FOUND_LABEL = 'Page Not Found'
+
+// Pages that ship their own BreadcrumbList JSON-LD (e.g. AboutJsonLd.jsx). The visible trail still shows,
+// but the generated BreadcrumbList is skipped so the page has only one.
+export const PAGES_WITH_OWN_BREADCRUMB_SCHEMA = ['/about']

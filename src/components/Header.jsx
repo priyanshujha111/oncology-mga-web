@@ -150,11 +150,12 @@ export default function Header() {
           >
             {!logoFailed && (
               <img
-                src={site.logoUrl}
+                src={site.logoSrc}
                 alt={site.name}
                 loading="eager"
-                width="256"
-                height="256"
+                fetchPriority="high"
+                width="128"
+                height="128"
                 onError={() => setLogoFailed(true)}
                 className="h-11 w-auto object-contain md:h-[52px]"
               />

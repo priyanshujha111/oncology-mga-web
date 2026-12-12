@@ -1,6 +1,7 @@
 import { Award, BookOpen, GraduationCap, ScrollText } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import useCourseStats from '../hooks/useCourseStats.js'
+import useSeenOnce from '../hooks/useSeenOnce.js'
 
 const DURATION_MS = 2000
 
@@ -104,11 +105,13 @@ function SkeletonCard() {
 }
 
 export default function StatsCounter() {
-  const { stats, loading } = useCourseStats()
+  // Start the course-list download about a screen before the section is reached, not on page load.
+  const [sectionRef, nearView] = useSeenOnce(0, '800px 0px')
+  const { stats, loading } = useCourseStats(nearView)
   const [ref, inView] = useInViewOnce()
 
   return (
-    <section aria-labelledby="stats-heading" className="bg-fern-900 py-16 text-cream-50 md:py-24">
+    <section ref={sectionRef} aria-labelledby="stats-heading" className="bg-fern-900 py-16 text-cream-50 md:py-24">
       <div className="fern-frame">
         <div className="text-center">
           <h2 id="stats-heading" className="text-h2 font-medium">

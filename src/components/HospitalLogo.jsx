@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 // The logo area inside a hospital chip's plate, in CSS pixels. Every chip uses the same plate, so
 // the strip looks even whatever each logo's shape; a wide logo fills the width, a square one the height.
-const LOGO_BOX = { width: 64, height: 32 }
+// Must match the plate's size less its padding (hospitalPlateClass in Home.jsx).
+const LOGO_BOX = { width: 68, height: 32 }
 
 // Hospital logos arrive at anything from ~200px to ~2000px wide. Shrinking them that far in one go,
 // inside a strip that is always moving (where browsers use their fastest, roughest scaling), leaves

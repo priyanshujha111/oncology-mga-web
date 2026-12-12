@@ -78,10 +78,10 @@ export default function Footer() {
               </span>
             ) : (
               <img
-                src={site.logoUrl}
+                src={site.logoSrc}
                 alt=""
-                width="256"
-                height="256"
+                width="128"
+                height="128"
                 loading="lazy"
                 onError={() => setLogoFailed(true)}
                 className="h-12 w-auto object-contain"

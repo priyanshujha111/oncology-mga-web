@@ -91,8 +91,8 @@ function jsonLd(data, key) {
 
 export default function HomeJsonLd() {
   // Same cached list the course carousel uses: no extra request. Until it loads (or if it fails,
-  // when the carousel is hidden too) there is no course list.
-  const { status, courses } = useOncologyCourses()
+  // when the carousel is hidden too) there is no course list. Waits for page load, as the carousel does.
+  const { status, courses } = useOncologyCourses({ afterLoad: true })
   const schemaCourses =
     status === 'ready'
       ? SCHEMA_COURSE_SLUGS.flatMap((slug) => courses.find((course) => course.slug === slug) ?? [])

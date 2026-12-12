@@ -401,6 +401,16 @@
   @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream-50/60 px-7 py-3 text-button font-bold text-cream-50 transition-colors duration-300 hover:border-cream-50 hover:bg-cream-50 hover:text-fern-900;
 }
 
+/* For sections below the fold. The browser skips their layout and paint until they come near the
+   screen, which cuts the work of the first render (Lighthouse "Total Blocking Time"). `auto 900px`
+   is a stand-in height until a section has been drawn once; after that the real height is kept.
+   Like overflow: hidden, it clips anything drawn outside the section's box, so use it only on
+   sections whose content stays inside them. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
 
