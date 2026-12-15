@@ -18,7 +18,8 @@ Then open the local URL shown in the terminal, usually `http://localhost:5173`.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the development server |
-| `npm run build` | Creates the production site in `dist/` |
+| `npm run build` | Creates the production site in `dist/`, with an HTML file for every page |
+| `npm run sitemap` | Rewrites `public/sitemap.xml` from the live course list |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Checks the code with ESLint |
 
@@ -70,10 +71,16 @@ The FAQ answers are in `src/data/oncologyFaqs.js`.
 
 The modal only validates input for now. Nothing is sent or saved, and nobody is actually logged in. To connect a real service, search `src/components/AuthModal.jsx` for `TODO`.
 
-## Deployment
+`npm run build` runs `vite build`, then `scripts/prerender.mjs`. That script renders every page to its own file (`/terms` becomes `dist/terms/index.html`), so crawlers that do not run JS get the content and head tags. It needs the course API: if the course list cannot be loaded, the build fails.
 
-This site uses client-side routing, so the host must send every URL to `index.html`. Otherwise, opening a link like `/courses` directly can return the host's own 404 page.
+The host must serve those files without adding a trailing slash, because the canonical URLs have none. Every other URL must get `app-shell.html`, the empty page the app starts from. Do not use `index.html` for that, because it is now the Home page. For nginx:
 
-- **Netlify:** Add a `public/_redirects` file containing `/* /index.html 200`.
-- **Vercel:** Add a `vercel.json` file containing `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }`.
-- **Other hosts:** Set up an equivalent fallback to `index.html`.
+```nginx
+location / {
+    try_files $uri $uri/index.html /app-shell.html /index.html;
+}
+```
+
+- **Course added or removed:** Run `npm run sitemap`, commit `public/sitemap.xml`, then build and deploy. The build prints a warning when the sitemap is out of date.
+- **Fees or text changed:** Visitors see the change straight away. The prerendered HTML has the old text until the next build.
+- **New page in `src/App.jsx`:** Add it to `scripts/routes.mjs` too.

@@ -587,7 +587,7 @@ function HowItWorks() {
     <section aria-labelledby="steps-heading" className="mb-20 rounded-[3rem] bg-fern-50 py-20 md:mb-28 md:rounded-[5rem] md:py-28">
       <div className="fern-frame">
         <Unveil effect="left">
-          <SectionTitle id="steps-heading" kicker="How It Works">
+          <SectionTitle id="steps-heading" kicker="How It Works" align="text-center">
             Four Steps to Your <Accent>Certification</Accent>
           </SectionTitle>
         </Unveil>
@@ -623,6 +623,7 @@ export default function About() {
         title="About Medical Global Academy | MGA India"
         description="Learn about Medical Global Academy, its focus on medical education for doctors after MBBS, and the mission behind its oncology programs."
         canonical="https://oncologycourses.com/about"
+        robots="index, follow, max-image-preview:large"
       />
       <AboutJsonLd />
 
@@ -645,7 +646,7 @@ export default function About() {
       <section aria-labelledby="approach-heading" className="cv-auto py-20 md:py-28">
         <div className="fern-frame">
           <Unveil effect="left">
-            <SectionTitle id="approach-heading" kicker="Our Teaching Approach">
+            <SectionTitle id="approach-heading" kicker="Our Teaching Approach" align="text-center">
               How Our <Accent>Programs Work</Accent>
             </SectionTitle>
           </Unveil>
@@ -665,7 +666,7 @@ export default function About() {
       <section aria-labelledby="areas-heading" className="cv-auto py-20 md:py-28">
         <div className="fern-frame">
           <Unveil effect="left">
-            <SectionTitle id="areas-heading" kicker="Programs">
+            <SectionTitle id="areas-heading" kicker="Programs" align="text-center">
               High-Demand <Accent>Oncology Specializations</Accent>
             </SectionTitle>
           </Unveil>
@@ -682,7 +683,7 @@ export default function About() {
       <section aria-labelledby="eligibility-heading" className="cv-auto pb-20 md:pb-28">
         <div className="fern-frame">
           <Unveil effect="left">
-            <SectionTitle id="eligibility-heading" kicker="Eligibility">
+            <SectionTitle id="eligibility-heading" kicker="Eligibility" align="text-center">
               Who Can <Accent>Enroll</Accent>
             </SectionTitle>
           </Unveil>
@@ -729,11 +730,11 @@ export default function About() {
 
       <section aria-labelledby="flexible-heading" className="cv-auto pb-20 md:pb-28">
         <div className="fern-frame">
-          <Unveil className="max-w-4xl">
+          <Unveil className="mx-auto max-w-4xl text-center">
             <h2 id="flexible-heading" className="text-h2 font-medium text-fern-950">
               Designed for <Accent>Working Medical Professionals</Accent>
             </h2>
-            <p className="mt-6 max-w-2xl text-lead leading-relaxed text-bark-600">
+            <p className="mx-auto mt-6 max-w-2xl text-lead leading-relaxed text-bark-600">
               We know doctors don&apos;t have time to step away from practice. Our programs combine live sessions,
               recorded lectures and mentorship so you can build oncology knowledge on a schedule that works around your
               shifts.

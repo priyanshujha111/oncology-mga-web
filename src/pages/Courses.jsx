@@ -19,10 +19,9 @@ import {
 } from '../data/courseTypes.js'
 import { getCourseTypes, typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyFaqs } from '../data/oncologyFaqs.js'
-import { site } from '../data/site.js'
+import { SITE_URL, site } from '../data/site.js'
 
 const ALL = 'All'
-const SITE_URL = 'https://oncologycourses.com'
 const CARD_STAGGER_MS = 70
 const MAX_STAGGERED_CARDS = 5
 // Cards shown at first and added by each "Load more" press.
@@ -193,10 +192,11 @@ export default function Courses({ typeSlug }) {
             : 'Browse oncology fellowships, PG diplomas and certificates from Medical Global Academy. Compare course type, duration and fees, then enquire.'
         }
         canonical={canonical}
+        robots="index, follow, max-image-preview:large"
       />
       <CoursesJsonLd courses={visibleCourses.slice(0, displayedCount)} />
 
-      <section className="relative overflow-hidden rounded-b-[3rem] bg-coral-100 py-16 md:rounded-b-[5rem] md:py-24">
+      <section className="relative overflow-hidden rounded-b-[3rem] bg-coral-100 pb-16 pt-20 md:rounded-b-[5rem] md:pb-24 md:pt-28">
         <div
           aria-hidden="true"
           className="absolute -right-24 -top-32 hidden size-56 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-coral-300/60 motion-safe:animate-morph lg:block"
@@ -206,7 +206,7 @@ export default function Courses({ typeSlug }) {
             <div className="motion-safe:animate-wipe-in">
               <Kicker>Courses</Kicker>
             </div>
-            <h1 className="mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+            <h1 className="mt-4 text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms] max-sm:text-[clamp(2rem,9.4vw,2.5625rem)]">
               Oncology <Accent>Courses</Accent>
             </h1>
           </div>

@@ -155,6 +155,7 @@ export default function Terms() {
     <LegalPage
       seoTitle="Terms & Conditions | Medical Global Academy"
       seoDescription="The terms and conditions for using the Medical Global Academy website and enrolling in its courses."
+      canonical="https://oncologycourses.com/terms"
       titleLead="Terms &"
       titleAccent="Conditions"
       updated={LAST_UPDATED}

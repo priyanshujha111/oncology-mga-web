@@ -53,7 +53,7 @@ const buttonBase =
 export default function Header() {
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(() => window.scrollY > SCROLL_THRESHOLD)
+  const [scrolled, setScrolled] = useState(false)
   const [logoFailed, setLogoFailed] = useState(false)
   const [enquiryOpen, setEnquiryOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
@@ -90,6 +90,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD)
+    onScroll() // A reload can start part-way down the page.
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])

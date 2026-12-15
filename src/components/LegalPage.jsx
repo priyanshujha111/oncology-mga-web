@@ -72,7 +72,7 @@ function SectionLinks({ sections, activeId, onPick }) {
 // Shared page for the legal documents. `sections` is [{ id, title, content }]; each id is also the
 // link target in the "On this page" list. The heading reads `titleLead` then `titleAccent` in
 // the bold coral accent, and the closing card does the same with `ctaLead` and `ctaAccent`.
-export default function LegalPage({ seoTitle, seoDescription, titleLead, titleAccent, updated, intro, sections, ctaLead, ctaAccent }) {
+export default function LegalPage({ seoTitle, seoDescription, canonical, titleLead, titleAccent, updated, intro, sections, ctaLead, ctaAccent }) {
   const { hash } = useLocation()
   const activeId = useActiveSection(sections)
   const [listOpen, setListOpen] = useState(false)
@@ -84,7 +84,7 @@ export default function LegalPage({ seoTitle, seoDescription, titleLead, titleAc
 
   return (
     <>
-      <Seo title={seoTitle} description={seoDescription} robots="noindex, follow" />
+      <Seo title={seoTitle} description={seoDescription} canonical={canonical} robots="noindex, follow" />
 
       <section className="relative overflow-hidden rounded-b-[3rem] bg-cream-200 py-16 md:rounded-b-[5rem] md:py-24">
         <div

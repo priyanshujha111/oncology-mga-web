@@ -209,6 +209,8 @@ export default function Contact() {
       <Seo
         title=" Oncology MGA"
         description="Send an enquiry to Medical Global Academy about oncology fellowships and courses for doctors after MBBS. Share your details and your question."
+        canonical="https://oncologycourses.com/contact"
+        robots="index, follow, max-image-preview:large"
       />
 
       <section className="relative overflow-hidden rounded-b-[3rem] bg-fern-100 py-16 md:rounded-b-[5rem] md:py-24">

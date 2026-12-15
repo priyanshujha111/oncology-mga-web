@@ -34,7 +34,7 @@ export default function ValuesSection() {
     <section aria-labelledby="values-heading" className="rounded-[3rem] bg-cream-100 py-20 md:rounded-[5rem] md:py-28">
       <div className="fern-frame">
         <Unveil effect="left">
-          <SectionTitle id="values-heading" kicker="Our Values">
+          <SectionTitle id="values-heading" kicker="Our Values" align="text-center">
             What We <Accent>Stand For</Accent>
           </SectionTitle>
         </Unveil>

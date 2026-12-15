@@ -174,7 +174,8 @@ export default function Footer() {
 
       <div className="relative bg-fern-950">
         <div className="fern-frame flex flex-col items-center gap-2 py-4 text-center text-small lg:flex-row lg:justify-between lg:text-left">
-          <p>
+          {/* The prerendered HTML can hold last year's date until the next build. */}
+          <p suppressHydrationWarning>
             © {YEAR} {site.name}. All rights reserved.
           </p>
           <nav aria-label="Legal">

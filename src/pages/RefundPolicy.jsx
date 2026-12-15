@@ -116,6 +116,7 @@ export default function RefundPolicy() {
     <LegalPage
       seoTitle="Refund & Cancellation Policy | Medical Global Academy"
       seoDescription="When Medical Global Academy issues refunds, how course cancellations and duplicate payments are handled, and how to contact support."
+      canonical="https://oncologycourses.com/refund"
       titleLead="Refund &"
       titleAccent="Cancellation Policy"
       updated={LAST_UPDATED}

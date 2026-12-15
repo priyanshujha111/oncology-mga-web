@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { StatePanel } from '../components/CourseCard.jsx'
+import CourseHeroArt from '../components/CourseHeroArt.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
 import { formatFee, typeLabel, useCourseDetail, useOncologyCourses } from '../data/oncologyCourseApi.js'
-import { site } from '../data/site.js'
+import { SITE_URL, site } from '../data/site.js'
 import NotFound from './NotFound.jsx'
 
 const headingClass = 'text-h2 font-medium text-primary-900'
@@ -186,10 +187,17 @@ export default function CourseDetail() {
 
   if (status === 'ready' && !course) return <NotFound />
 
+  // Set while the course is still loading too, so a crawler that does not wait for the API sees it.
+  const canonical = `${SITE_URL}/courses/${encodeURIComponent(slug)}`
+
   if (!course) {
     return (
       <>
-        <Seo title="Oncology Course | Medical Global Academy" description="Oncology course details from Medical Global Academy." />
+        <Seo
+          title="Oncology Course | Medical Global Academy"
+          description="Oncology course details from Medical Global Academy."
+          canonical={canonical}
+        />
         <section className="bg-primary-900 text-white">
           <div className="page-gutter py-12 md:py-16">
             <AllCoursesLink />
@@ -219,9 +227,15 @@ export default function CourseDetail() {
 
   return (
     <>
-      <Seo title={`${course.title} | MGA`} description={metaDescription(course.description)} />
+      <Seo
+        title={`${course.title} | MGA`}
+        description={metaDescription(course.description)}
+        canonical={canonical}
+        robots="index, follow, max-image-preview:large"
+      />
 
-      <section className="bg-linear-to-b from-primary-900 to-primary-800 text-white">
+      <section className="relative isolate overflow-hidden bg-linear-to-b from-primary-900 to-primary-800 text-white">
+        <CourseHeroArt />
         <div className="page-gutter py-12 md:py-16">
           <AllCoursesLink />
           <p className="mt-8 text-caption font-bold uppercase tracking-[0.16em] text-accent-300">

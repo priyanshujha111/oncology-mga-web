@@ -251,6 +251,7 @@ export default function PrivacyPolicy() {
     <LegalPage
       seoTitle="Privacy Policy | Medical Global Academy"
       seoDescription="How Medical Global Academy collects, uses, stores and shares information when you use its website, learning platforms and mobile app."
+      canonical="https://oncologycourses.com/privacy-policy"
       titleLead="Privacy"
       titleAccent="Policy"
       updated={LAST_UPDATED}

@@ -45,6 +45,14 @@ function toCourse(course) {
 // The full list is large, so it is fetched once and shared by every page until a reload.
 let cachedCourses = null
 let pendingRequest = null
+// False while cachedCourses is only the list saved at build time (see seedCourses).
+let coursesAreLive = false
+
+// Prerendered pages start from the list they were built with, so the first render matches their HTML.
+// The hook below still loads the live list, so fees and text changed since the build show up.
+export function seedCourses(courses) {
+  cachedCourses = courses
+}
 
 let rawListRequest = null
 
@@ -66,13 +74,14 @@ export function loadCourseList() {
   return rawListRequest
 }
 
-function loadOncologyCourses() {
+export function loadOncologyCourses() {
   pendingRequest ??= loadCourseList()
     .then((list) => {
       cachedCourses = list
         .filter(isOncologyCourse)
         .map(toCourse)
         .sort((a, b) => typeRank(a.type) - typeRank(b.type) || a.title.localeCompare(b.title))
+      coursesAreLive = true
       return cachedCourses
     })
     .catch((error) => {
@@ -103,7 +112,7 @@ export function useOncologyCourses({ afterLoad = false } = {}) {
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (cachedCourses) return
+    if (coursesAreLive) return
     let active = true
 
     ;(afterLoad ? afterPageLoad() : Promise.resolve())
@@ -113,7 +122,8 @@ export function useOncologyCourses({ afterLoad = false } = {}) {
       })
       .catch((error) => {
         console.error('Could not load courses:', error)
-        if (active) setState({ status: 'error', courses: [] })
+        // With a list from the build on screen, keep showing it.
+        if (active && !cachedCourses) setState({ status: 'error', courses: [] })
       })
 
     return () => {
@@ -199,7 +209,14 @@ function toCourseDetail(raw) {
 
 const detailRequests = new Map()
 
-function loadCourseDetail(slug) {
+// Details saved at build time for a prerendered course page. Used until the live ones arrive.
+const seededDetails = new Map()
+
+export function seedCourseDetail(slug, detail) {
+  seededDetails.set(slug, detail)
+}
+
+export function loadCourseDetail(slug) {
   if (!detailRequests.has(slug)) {
     const request = fetch(`${API_URL.replace('course-list', 'course-details')}/${encodeURIComponent(slug)}`, {
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -249,7 +266,8 @@ export function useCourseDetail(slug) {
     setAttempt((current) => current + 1)
   }
 
-  const current = state.slug === slug ? state : { status: 'loading', detail: null }
+  let current = state.slug === slug ? state : { status: 'loading', detail: null }
+  if (!current.detail && seededDetails.has(slug)) current = { status: 'ready', detail: seededDetails.get(slug) }
   return { status: current.status, detail: current.detail, retry }
 }
 

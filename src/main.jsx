@@ -1,19 +1,60 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App.jsx'
+import { seedCourseDetail, seedCourses } from './data/oncologyCourseApi.js'
 import './index.css'
 
-// index.html keeps a fallback title for non-JS readers. Each page sets its own after this.
-document.head.querySelector('title')?.remove()
+const container = document.getElementById('root')
 
-createRoot(document.getElementById('root')).render(
+// Keep this tree in step with the one in entry-server.jsx.
+const app = (
   <StrictMode>
     <HelmetProvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
     </HelmetProvider>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// These query strings change what the page first shows, and the prerendered HTML was made without them.
+const CONTENT_PARAMS = ['type', 'course']
+const SEED_TIMEOUT_MS = 5000
+
+const trimSlash = (path) => path.replace(/\/+$/, '') || '/'
+
+// True when the HTML in the document was prerendered (scripts/prerender.mjs) for this exact URL and
+// the course data it was made from is loaded, so React can take it over as it is.
+async function loadPrerenderedData() {
+  const script = document.getElementById('prerender-data')
+  if (!script) return false
+  const { path, coursesUrl, detail } = JSON.parse(script.textContent)
+  const params = new URLSearchParams(window.location.search)
+  if (trimSlash(window.location.pathname) !== path || CONTENT_PARAMS.some((name) => params.has(name))) return false
+
+  if (coursesUrl) {
+    const response = await fetch(coursesUrl, { signal: AbortSignal.timeout(SEED_TIMEOUT_MS) })
+    if (!response.ok) return false
+    seedCourses(await response.json())
+  }
+  if (detail) seedCourseDetail(detail.slug, detail.data)
+  return true
+}
+
+loadPrerenderedData()
+  .catch(() => false)
+  .then((prerendered) => {
+    if (prerendered) {
+      hydrateRoot(container, app)
+      return
+    }
+    // Start from an empty page. The head tags already here (the fallback title, or another page's
+    // prerendered tags) go too, because each page adds its own and they would be duplicated.
+    document.head
+      .querySelectorAll('title, link[rel="canonical"], meta[name="description"], meta[name="robots"]')
+      .forEach((tag) => tag.remove())
+    container.replaceChildren()
+    createRoot(container).render(app)
+  })

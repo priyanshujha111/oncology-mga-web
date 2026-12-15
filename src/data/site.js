@@ -1,4 +1,7 @@
 // Site-wide details. Replace the placeholders here before going live.
+// The live site's address, with no trailing slash. Canonical URLs are built from it.
+export const SITE_URL = 'https://oncologycourses.com'
+
 export const site = {
   name: 'Medical Global Academy',
   shortName: 'MGA',

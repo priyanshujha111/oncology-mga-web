@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import DoctorCard from '../components/DoctorCard.jsx'
 import { Accent, Kicker, PillLink, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
+import Seo from '../components/Seo.jsx'
 import { oncologyDoctors } from '../data/oncologyDoctors.js'
 import { site } from '../data/site.js'
 
@@ -121,10 +122,6 @@ function NoDoctorsPanel({ onReset }) {
 export default function Doctor() {
   const [department, setDepartment] = useState(ALL)
 
-  useEffect(() => {
-    document.title = 'Our Oncology Doctors | Medical Global Academy'
-  }, [])
-
   // Departments in the order they first appear in the list above
   const departments = useMemo(
     () => [...new Set(oncologyDoctors.map((doctor) => doctor.department).filter(Boolean))],
@@ -136,6 +133,12 @@ export default function Doctor() {
 
   return (
     <>
+      <Seo
+        title="Our Oncology Doctors | Medical Global Academy"
+        canonical="https://oncologycourses.com/doctor"
+        robots="index, follow, max-image-preview:large"
+      />
+
       <section className="relative overflow-hidden rounded-b-[3rem] bg-lilac-100 py-16 md:rounded-b-[5rem] md:py-24">
         <CellMotif />
         <div className="fern-frame relative grid gap-8 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-16">
