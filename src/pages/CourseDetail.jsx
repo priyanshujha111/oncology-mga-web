@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import ChristmasOfferPopup from '../components/ChristmasOfferPopup.jsx'
 import { StatePanel } from '../components/CourseCard.jsx'
 import CourseHeroArt from '../components/CourseHeroArt.jsx'
 import Icon from '../components/Icon.jsx'
@@ -179,7 +180,8 @@ function DetailSkeleton() {
   )
 }
 
-export default function CourseDetail() {
+// onClaimOffer opens the enquiry modal (in App.jsx) with the Christmas offer attached.
+export default function CourseDetail({ onClaimOffer }) {
   const { slug } = useParams()
   const { status, courses, retry } = useOncologyCourses()
   const [imageFailed, setImageFailed] = useState(false)
@@ -238,6 +240,7 @@ export default function CourseDetail() {
         ogDescription={courseSeoOverrides[course.slug]?.ogDescription}
       />
 
+      <ChristmasOfferPopup onClaim={onClaimOffer} />
       <section className="relative isolate overflow-hidden bg-linear-to-b from-primary-900 to-primary-800 text-white">
         <CourseHeroArt />
         <div className="page-gutter py-12 md:py-16">

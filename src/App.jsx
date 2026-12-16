@@ -1,7 +1,10 @@
-import { lazy } from 'react'
+import { lazy, useCallback, useState } from 'react'
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
+import EnquiryModal from './components/EnquiryModal.jsx'
 import Layout from './components/Layout.jsx'
+import { CHRISTMAS_OFFER } from './config/christmasOffer.js'
 import { COURSE_TYPE_SLUGS } from './data/courseTypes.js'
+import { markEnquiryShown } from './data/enquiryShown.js'
 
 // Each page is its own JS chunk, downloaded only when that page is visited, so (for example) the
 // About page does not load the Home page's code. Layout shows a placeholder while a chunk loads.
@@ -24,18 +27,34 @@ function ProgramRedirect() {
 }
 
 export default function App() {
+  // The one enquiry modal. The Header opens it plain; the Christmas popup and the Courses page
+  // banner/badges open it with the offer, which is what adds the campaign to the request.
+  const [enquiry, setEnquiry] = useState({ open: false, offer: null })
+  const openEnquiry = useCallback(() => {
+    markEnquiryShown()
+    setEnquiry({ open: true, offer: null })
+  }, [])
+  const openOfferEnquiry = useCallback(() => {
+    markEnquiryShown()
+    setEnquiry({ open: true, offer: CHRISTMAS_OFFER })
+  }, [])
+  const closeEnquiry = useCallback(() => setEnquiry({ open: false, offer: null }), [])
+
+  // Layout places it inside its theme wrapper, so the modal keeps the fern brand on fern pages.
+  const enquiryModal = <EnquiryModal open={enquiry.open} onClose={closeEnquiry} offer={enquiry.offer} />
+
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="courses" element={<Courses />} />
+      <Route element={<Layout onEnquire={openEnquiry} enquiryModal={enquiryModal} />}>
+        <Route index element={<Home onClaimOffer={openOfferEnquiry} />} />
+        <Route path="courses" element={<Courses onClaimOffer={openOfferEnquiry} />} />
         {/* One listing page per course type (/courses/fellowship …). A fixed path outranks :slug below,
             so these win over a course page. Same Courses element, so moving between them keeps its
             state (the search box) rather than starting the page again. */}
         {Object.values(COURSE_TYPE_SLUGS).map((typeSlug) => (
-          <Route key={typeSlug} path={`courses/${typeSlug}`} element={<Courses typeSlug={typeSlug} />} />
+          <Route key={typeSlug} path={`courses/${typeSlug}`} element={<Courses typeSlug={typeSlug} onClaimOffer={openOfferEnquiry} />} />
         ))}
-        <Route path="courses/:slug" element={<CourseDetail />} />
+        <Route path="courses/:slug" element={<CourseDetail onClaimOffer={openOfferEnquiry} />} />
         <Route path="programs" element={<Navigate to="/courses" replace />} />
         <Route path="programs/:slug" element={<ProgramRedirect />} />
         <Route path="doctor" element={<Doctor />} />

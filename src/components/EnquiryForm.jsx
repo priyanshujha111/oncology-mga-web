@@ -1,10 +1,11 @@
 import { useId, useRef, useState } from 'react'
 import { useOncologyCourses } from '../data/oncologyCourseApi.js'
 import Field from './Field.jsx'
+import PromoCodeResult from './PromoCodeResult.jsx'
 
 // Lead / enquiry form. The one place the enquiry is sent from; rendered by:
 //   - the Contact page (pages/Contact.jsx)
-//   - the "Enquiry Now" modal opened from the Header (components/EnquiryModal.jsx)
+//   - the "Enquiry Now" modal opened from the Header or the Christmas offer (components/EnquiryModal.jsx)
 // Styled with the theme tokens (Field, btn-primary), so it follows the fern brand and the classic
 // course pages alike.
 
@@ -38,7 +39,12 @@ function validate({ name, email, phone, country, course, qualification }) {
 
 // `layout="wide"` puts the fields in two columns from the sm breakpoint (Contact page);
 // the default single column suits the modal.
-export default function EnquiryForm({ layout = 'compact', submitLabel = 'Send Enquiry' }) {
+//
+// offer (optional): { campaign, leadTag } from config/christmasOffer.js, only when the form was
+// opened from the offer. `campaign` makes the backend reply with a promo code, which is shown
+// instead of the usual thank-you (onPromoCode(code) is called then). `leadTag` is added after the
+// course name, e.g. "Fellowship in Oncology [20% Christmas offer]", so the lead stands out in the CSV.
+export default function EnquiryForm({ layout = 'compact', submitLabel = 'Send Enquiry', offer = null, onPromoCode }) {
   const baseId = useId()
   const formRef = useRef(null)
   const sendingRef = useRef(false) // blocks a second submit before the disabled state renders
@@ -47,6 +53,7 @@ export default function EnquiryForm({ layout = 'compact', submitLabel = 'Send En
   const [website, setWebsite] = useState('') // honeypot: humans never see or fill this
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [submitError, setSubmitError] = useState('')
+  const [promoCode, setPromoCode] = useState('')
   // Course names come from the same live course list as the Courses page.
   // If it can't load (or is empty), the field falls back to a text box.
   const { status: coursesStatus, courses } = useOncologyCourses()
@@ -99,9 +106,10 @@ export default function EnquiryForm({ layout = 'compact', submitLabel = 'Send En
           email: values.email.trim(),
           mobile_number: values.phone.trim(),
           country: values.country.trim(),
-          course_programme: values.course.trim(),
+          course_programme: values.course.trim() + (offer ? ` [${offer.leadTag}]` : ''),
           highest_qualification: values.qualification,
           website,
+          ...(offer && { campaign: offer.campaign }),
         }),
         signal: AbortSignal.timeout(20000),
       })
@@ -115,6 +123,11 @@ export default function EnquiryForm({ layout = 'compact', submitLabel = 'Send En
       setValues(EMPTY)
       setWebsite('')
       setStatus('success')
+      // No code in the reply: the usual thank-you is shown instead.
+      if (offer && data.promoCode) {
+        setPromoCode(data.promoCode)
+        onPromoCode?.(data.promoCode)
+      }
     } catch {
       setSubmitError(NETWORK_ERROR)
       setStatus('error')
@@ -122,6 +135,8 @@ export default function EnquiryForm({ layout = 'compact', submitLabel = 'Send En
       sendingRef.current = false
     }
   }
+
+  if (promoCode) return <PromoCodeResult code={promoCode} />
 
   const coursesListed = coursesStatus === 'ready' && courses.length > 0
   const coursesLoading = coursesStatus === 'loading'

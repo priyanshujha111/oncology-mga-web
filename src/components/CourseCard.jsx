@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatFee, typeLabel } from '../data/oncologyCourseApi.js'
+import { OfferBadge } from './ChristmasOfferBanner.jsx'
 import Icon from './Icon.jsx'
 
 const clockPath = 'M12 21a9 9 0 100-18 9 9 0 000 18z M12 7v5l3 2'
@@ -21,7 +22,8 @@ function CellPlaceholder() {
 
 // Stacked in a narrow space (the Home carousel) and horizontal in a wide one (the Courses list).
 // This is decided by the width of the card itself, so callers pass only the course.
-export default function CourseCard({ course }) {
+// onClaimOffer (optional): shows the Christmas "Up to 20% OFF" badge, which calls it when clicked.
+export default function CourseCard({ course, onClaimOffer }) {
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
@@ -45,6 +47,9 @@ export default function CourseCard({ course }) {
           <p className="absolute left-3 top-3 rounded-full bg-white px-3.5 py-1.5 text-caption font-bold text-fern-900">
             {typeLabel(course.type)}
           </p>
+          {onClaimOffer && (
+            <OfferBadge courseTitle={course.title} onClaim={onClaimOffer} className="absolute right-3 top-3" />
+          )}
         </div>
 
         <div className="flex flex-1 flex-col p-5 @xl:px-7 @xl:py-5">

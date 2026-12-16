@@ -11,7 +11,8 @@ import Header from './Header.jsx'
 // The course-type listings (/courses/fellowship …) share the prefix but are the fern Courses page.
 const CLASSIC_PREFIXES = ['/courses/']
 
-export default function Layout() {
+// enquiryModal: the site's one enquiry modal, created in App.jsx, which holds its state.
+export default function Layout({ onEnquire, enquiryModal }) {
   const { pathname } = useLocation()
   const isFern = isCourseListPath(pathname) || !CLASSIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
 
@@ -39,7 +40,7 @@ export default function Layout() {
           {DUMMY_MARKER}
         </p>
       )}
-      <Header />
+      <Header onEnquire={onEnquire} />
       {/* Same container as the page below it: fern pages use fern-frame, the others page-gutter */}
       <Breadcrumbs frameClass={isFern ? 'fern-frame' : 'page-gutter'} />
       <main id="main" className="flex-1">
@@ -50,6 +51,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      {enquiryModal}
     </div>
   )
 }

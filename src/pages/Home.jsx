@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ChristmasOfferPopup from '../components/ChristmasOfferPopup.jsx'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import DoctorCard from '../components/DoctorCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
@@ -1279,7 +1280,8 @@ function ClosingCard() {
   )
 }
 
-export default function Home() {
+// onClaimOffer opens the enquiry modal (in App.jsx) with the Christmas offer attached.
+export default function Home({ onClaimOffer }) {
   return (
     <>
       <Seo
@@ -1290,6 +1292,7 @@ export default function Home() {
       />
       <HomeJsonLd />
 
+      <ChristmasOfferPopup onClaim={onClaimOffer} />
       <Hero />
       <NumbersBand />
       {/* Below the fold on first load: layout and paint are skipped until each nears the screen (cv-auto in index.css). */}
