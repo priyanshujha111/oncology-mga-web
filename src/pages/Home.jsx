@@ -1283,8 +1283,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Oncology Fellowships for MBBS Doctors | MGA India"
-        description="Explore oncology fellowships and courses for doctors after MBBS at Medical Global Academy. Compare modules, duration, mode and eligibility."
+        title="Oncology Courses for Doctors | CPD-Accredited Learning"
+        description="Explore oncology courses for doctors covering cancer biology, staging and treatment. Build clinical knowledge with flexible, CPD-accredited learning."
         canonical="https://oncologycourses.com/"
         robots="index, follow, max-image-preview:large"
       />

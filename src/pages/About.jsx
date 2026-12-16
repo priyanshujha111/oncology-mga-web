@@ -620,8 +620,8 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About Medical Global Academy | MGA India"
-        description="Learn about Medical Global Academy, its focus on medical education for doctors after MBBS, and the mission behind its oncology programs."
+        title="About Oncology Courses | Medical Oncology Education"
+        description="Learn about Oncology Courses, our vision for medical education and commitment to helping doctors develop knowledge in cancer diagnosis and treatment."
         canonical="https://oncologycourses.com/about"
         robots="index, follow, max-image-preview:large"
       />
