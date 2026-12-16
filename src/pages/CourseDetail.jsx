@@ -4,6 +4,7 @@ import { StatePanel } from '../components/CourseCard.jsx'
 import CourseHeroArt from '../components/CourseHeroArt.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
+import { courseSeoOverrides } from '../data/courseSeoOverrides.js'
 import { formatFee, typeLabel, useCourseDetail, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { SITE_URL, site } from '../data/site.js'
 import NotFound from './NotFound.jsx'
@@ -232,6 +233,9 @@ export default function CourseDetail() {
         description={metaDescription(course.description)}
         canonical={canonical}
         robots="index, follow, max-image-preview:large"
+        image={course.image}
+        ogTitle={courseSeoOverrides[course.slug]?.ogTitle}
+        ogDescription={courseSeoOverrides[course.slug]?.ogDescription}
       />
 
       <section className="relative isolate overflow-hidden bg-linear-to-b from-primary-900 to-primary-800 text-white">
