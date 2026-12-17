@@ -5,7 +5,7 @@ import { StatePanel } from '../components/CourseCard.jsx'
 import CourseHeroArt from '../components/CourseHeroArt.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
-import { courseSeoOverrides } from '../data/courseSeoOverrides.js'
+import { COURSE_SEO_OVERRIDES } from '../data/courseSeoOverrides.js'
 import { formatFee, typeLabel, useCourseDetail, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { SITE_URL, site } from '../data/site.js'
 import NotFound from './NotFound.jsx'
@@ -236,8 +236,8 @@ export default function CourseDetail({ onClaimOffer }) {
         canonical={canonical}
         robots="index, follow, max-image-preview:large"
         image={course.image}
-        ogTitle={courseSeoOverrides[course.slug]?.ogTitle}
-        ogDescription={courseSeoOverrides[course.slug]?.ogDescription}
+        ogTitle={COURSE_SEO_OVERRIDES[course.slug]?.ogTitle}
+        ogDescription={COURSE_SEO_OVERRIDES[course.slug]?.ogDescription}
       />
 
       <ChristmasOfferPopup onClaim={onClaimOffer} />
