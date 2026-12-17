@@ -290,7 +290,7 @@ function HeroCollage() {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream-50 pt-14 md:pt-20">
+    <section className="relative isolate overflow-hidden bg-cream-50 pt-20 md:pt-28">
       {/* Soft background washes, kept light so the headline leads. */}
       <div aria-hidden="true" className="absolute -left-48 top-32 -z-10 size-[26rem] rounded-full bg-lilac-100/60" />
       <div aria-hidden="true" className="absolute -right-52 -top-28 -z-10 size-[28rem] rounded-full bg-coral-100/60" />
@@ -404,7 +404,7 @@ function NumbersBand() {
 
 function WhyBento() {
   return (
-    <section aria-labelledby="why-heading" className="bg-cream-50 py-20 md:py-28 lg:py-36">
+    <section aria-labelledby="why-heading" className="bg-cream-50 py-20 md:py-28">
       <div className="fern-frame">
         {/* One centred column, the same rhythm as the other MGA specialty sites: kicker and heading, the
             intro under them, then badges and the button. A side-by-side split left the short heading
@@ -437,17 +437,17 @@ function WhyBento() {
           </div>
         </Unveil>
 
-        {/* Six cards, one design: same soft cream card, border, icon and text colours. Even grid, equal
+        {/* Six cards, one design: same compact white card, border, icon and text colours. Even grid, equal
             heights per row (3 × 2 on desktop, 2 columns on tablet, 1 on phones). */}
         <div className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-5">
           {features.map((feature, index) => (
             <Unveil key={feature.title} effect="scale" delay={index * 70} className="h-full">
-              <article className="group/tile flex h-full flex-col rounded-[1.75rem] border border-cream-200 bg-cream-100 p-6 transition-[translate,box-shadow,border-color] duration-300 md:p-8 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
-                  <Icon path={feature.icon} className="size-6" />
+              <article className="group/tile flex h-full flex-col rounded-2xl border border-cream-200 bg-white p-5 shadow-card transition-[translate,box-shadow,border-color] duration-300 md:p-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[0.75rem] bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
+                  <Icon path={feature.icon} className="size-5" />
                 </span>
-                <h3 className="mt-6 text-h4 font-medium text-balance text-fern-950">{feature.title}</h3>
-                <p className="mt-3 leading-relaxed text-bark-600">{feature.description}</p>
+                <h3 className="mt-4 text-h5 font-medium text-balance text-fern-950">{feature.title}</h3>
+                <p className="mt-2 text-small leading-relaxed text-bark-600">{feature.description}</p>
               </article>
             </Unveil>
           ))}
@@ -737,12 +737,6 @@ function CourseCarousel() {
               for doctors such as Surgical Oncology, Hemato-Oncology and Medical Oncology fellowships.
             </p>
           </Unveil>
-          {status === 'ready' && (
-            <div className="flex gap-3">
-              <RailArrow label="Previous courses" path={backArrowPath} disabled={!canScroll.back} onClick={() => scrollRail(-1)} />
-              <RailArrow label="Next courses" path={arrowPath} disabled={!canScroll.forward} onClick={() => scrollRail(1)} />
-            </div>
-          )}
         </div>
 
         <ul
@@ -765,6 +759,13 @@ function CourseCarousel() {
                 </li>
               ))}
         </ul>
+
+        {status === 'ready' && (
+          <div className="mt-6 flex justify-center gap-3">
+            <RailArrow label="Previous courses" path={backArrowPath} disabled={!canScroll.back} onClick={() => scrollRail(-1)} />
+            <RailArrow label="Next courses" path={arrowPath} disabled={!canScroll.forward} onClick={() => scrollRail(1)} />
+          </div>
+        )}
 
         {status === 'ready' && (
           <div className="mt-10 flex justify-center">
@@ -1237,15 +1238,23 @@ function FaqPanel() {
   return (
     <section aria-labelledby="faq-heading" className="bg-cream-50 py-20 md:py-28">
       <div className="fern-frame grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="relative isolate lg:sticky lg:top-28 lg:self-start">
+          {/* Faded award ribbon behind the heading: decoration only, like the Hero's soft washes. */}
+          <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-12 -z-10 text-cream-200 opacity-70 lg:-left-24">
+            <Icon path={ribbonPath} className="size-64 -rotate-12 lg:size-80" strokeWidth={1} />
+          </div>
           <SectionTitle id="faq-heading" kicker="Good to know">
-            Frequently Asked Questions
+            {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
+            <span className="block">Frequently</span>{' '}
+            <span className="block">
+              <Accent>Asked Questions</Accent>
+            </span>
           </SectionTitle>
+          <p className="mt-6 max-w-md text-lead leading-relaxed text-bark-600">
+            Find quick answers to common queries about our oncology courses.
+          </p>
         </div>
-        {/* FaqSection drops its own top and bottom rules inside this frame. */}
-        <div className="rounded-[1.75rem] border border-cream-200 bg-white px-6 sm:px-10 [&>div]:max-w-none [&>div]:border-y-0">
-          <FaqSection faqs={homeFaqs} />
-        </div>
+        <FaqSection faqs={homeFaqs} variant="cards" />
       </div>
     </section>
   )
