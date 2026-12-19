@@ -34,10 +34,13 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
-function ContactRow({ icon, label, href, children }) {
+// Pass `to` for a page on this site, or `href` for a tel: or mailto: link.
+function ContactRow({ icon, label, to, href, children }) {
+  const RowLink = to ? Link : 'a'
+  const linkProps = to ? { to, onClick: scrollToTop } : { href }
   return (
     <li>
-      <a href={href} className="group/contact flex min-w-0 items-center gap-3.5">
+      <RowLink {...linkProps} className="group/contact flex min-w-0 items-center gap-3.5">
         <span className="grid size-11 shrink-0 place-items-center rounded-full bg-cream-50/10 text-coral-300 transition-colors duration-300 group-hover/contact:bg-coral-500 group-hover/contact:text-fern-950">
           <Icon path={icon} className="size-5" />
         </span>
@@ -47,7 +50,7 @@ function ContactRow({ icon, label, href, children }) {
             {children}
           </span>
         </span>
-      </a>
+      </RowLink>
     </li>
   )
 }
@@ -151,8 +154,8 @@ export default function Footer() {
             Contact us
           </p>
           <ul aria-labelledby="footer-contact-label" className="mt-4 grid gap-3">
-            <ContactRow icon={peoplePath} label="Talk to Counsellor" href={telHref(site.counsellorPhone)}>
-              {site.counsellorPhone}
+            <ContactRow icon={peoplePath} label="Contact Us" to="/contact">
+              Send us an enquiry
             </ContactRow>
             <ContactRow icon={phonePath} label="Phone" href={telHref(site.contact.phone)}>
               {site.contact.phone}

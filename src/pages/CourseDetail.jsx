@@ -12,7 +12,6 @@ import NotFound from './NotFound.jsx'
 
 const headingClass = 'text-h2 font-medium text-primary-900'
 const checkPath = 'M5 12.5l4.5 4.5L19 7.5'
-const counsellorHref = `tel:${site.counsellorPhone.replace(/\s/g, '')}`
 
 function metaDescription(text) {
   if (text.length <= 155) return text
@@ -317,12 +316,12 @@ export default function CourseDetail({ onClaimOffer }) {
                 </div>
               ))}
             </dl>
-            <Link to={`/contact?course=${course.slug}`} className="btn-primary mt-6 w-full">
+            <Link to="/contact" state={{ course: course.slug }} className="btn-primary mt-6 w-full">
               Enquire Now
             </Link>
-            <a href={counsellorHref} className="btn-secondary mt-3 w-full">
-              Talk to Counsellor
-            </a>
+            <Link to="/contact" className="btn-secondary mt-3 w-full">
+              Contact Us
+            </Link>
           </div>
         </aside>
       </div>
@@ -337,11 +336,12 @@ export default function CourseDetail({ onClaimOffer }) {
             your enrolment in the {course.title}.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href={counsellorHref} className="btn-primary">
-              Talk to Counsellor
-            </a>
+            <Link to="/contact" className="btn-primary">
+              Contact Us
+            </Link>
             <Link
-              to={`/contact?course=${course.slug}`}
+              to="/contact"
+              state={{ course: course.slug }}
               className="inline-flex items-center justify-center rounded-sm border border-white/35 px-6 py-3 text-button font-bold text-white transition-colors hover:border-accent-500 hover:bg-white/10"
             >
               Enquire Now

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Info } from 'lucide-react'
 import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import AboutJsonLd from '../components/AboutJsonLd.jsx'
 import Icon from '../components/Icon.jsx'
@@ -60,13 +61,12 @@ const offerings = [
   },
 ]
 
-// The credibility badges under the Who We Are card. The label-less one is a plain decorative circle.
+// The credibility badges under the Who We Are card.
 const CHECK_ICON = 'M5 12.5l4.5 4.5L19 7.5'
 const recognitions = [
   { label: 'CPD Accredited', icon: CHECK_ICON, look: 'bg-fern-900 text-cream-50 -rotate-6' },
   { label: 'ACTD Accredited', icon: CHECK_ICON, look: 'bg-coral-500 text-fern-950 rotate-3' },
   { label: 'Global Recognition', icon: CHECK_ICON, look: 'bg-white text-fern-900 -rotate-3' },
-  { look: 'bg-fern-100 rotate-6' },
   { label: 'Established 2020', icon: 'M4 6h16v15H4z M4 10h16 M8 3v4 M16 3v4', look: 'bg-lilac-300 text-fern-950 -rotate-2' },
 ]
 
@@ -184,49 +184,55 @@ const specializations = [
 const learningModes = [
   {
     label: 'Live Online Classes',
+    line: 'Participate in interactive online sessions covering important oncology concepts, clinical developments and treatment approaches. Engage with faculty, discuss key topics and clarify your questions in a structured learning environment.',
     icon: 'M3 5h18v11H3z M8 20h8 M12 16v4 M10 8.5v4l3.5-2-3.5-2z',
     tint: 'bg-lilac-100',
     disc: 'bg-fern-900 text-cream-50',
   },
   {
     label: 'Self-Paced Learning',
+    line: 'Learn at your own convenience with recorded lectures and accessible study resources. Revisit important topics, revise complex concepts and organise your learning around your clinical and professional schedule.',
     icon: 'M12 21a9 9 0 100-18 9 9 0 000 18z M12 7v5l3 2',
     tint: 'bg-coral-100',
     disc: 'bg-coral-500 text-fern-950',
   },
   {
     label: 'Clinical Mentorship',
+    line: 'Strengthen your understanding of oncology through academic mentorship, case-based discussions and expert guidance. Explore clinical perspectives and develop a deeper understanding of cancer diagnosis and management.',
     icon: 'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1 M9.5 10a3 3 0 100-6 3 3 0 000 6z M21 19v-1a4 4 0 00-3-3.87 M16 4.13a3 3 0 010 5.74',
     tint: 'bg-fern-100',
     disc: 'bg-fern-700 text-cream-50',
   },
 ]
 
+const STETHOSCOPE_ICON = 'M6 3v6a4 4 0 008 0V3 M10 13v3a5 5 0 0010 0v-2 M20 14a2 2 0 100-4 2 2 0 000 4z'
+
 // Eligibility groups, same degree lists as the Neurology site.
 // TODO: confirm these apply to every oncology program, or link to per-course eligibility.
+// TODO: confirm the `line` descriptions with the academic team too.
 const eligibility = [
   {
     group: 'NMC',
+    line: 'Doctors holding an NMC-recognised medical degree can enroll in our oncology courses.',
     degrees: ['MBBS', 'MD', 'MS', 'DGO', 'DCH', 'DNB', 'DM', 'MCh'],
     // Stethoscope (same icon as the "Practicing Physicians" stat)
-    icon: 'M6 3v6a4 4 0 008 0V3 M10 13v3a5 5 0 0010 0v-2 M20 14a2 2 0 100-4 2 2 0 000 4z',
-    tint: 'bg-lilac-100',
+    icon: STETHOSCOPE_ICON,
     disc: 'bg-fern-900 text-cream-50',
   },
   {
     group: 'AYUSH',
+    line: 'Doctors holding an AYUSH degree (Ayurveda, Homeopathy or Unani) can enroll in eligible courses.',
     degrees: ['BAMS', 'BHMS', 'BUMS'],
     // Leaf
     icon: 'M11 20A7 7 0 014 13c0-5 4-9 16-10-1 12-5 16-10 16z M4 21c4-4 7-7 11-11',
-    tint: 'bg-coral-100',
     disc: 'bg-coral-500 text-fern-950',
   },
   {
     group: 'Dental',
+    line: 'Dental graduates and postgraduates can enroll in courses open to the Dental stream.',
     degrees: ['BDS', 'MDS'],
     // Tooth
     icon: 'M12 5.5C10.5 4 8.5 3 6.5 3.5 4 4.2 3.5 7 4 9.5c.5 2.6 1.5 4.5 2 7 .4 2 1 4 2.3 4 1.6 0 1.7-3.5 2.2-5 .3-1 .7-1.5 1.5-1.5s1.2.5 1.5 1.5c.5 1.5.6 5 2.2 5 1.3 0 1.9-2 2.3-4 .5-2.5 1.5-4.4 2-7 .5-2.5 0-5.3-2.5-6-2-.5-4 .5-5.5 2z',
-    tint: 'bg-fern-100',
     disc: 'bg-fern-700 text-cream-50',
   },
 ]
@@ -297,9 +303,6 @@ function StoryIntro() {
           <span className="block">About Medical</span>
           <Accent>Global Academy</Accent>
         </h1>
-        <p className="mt-5 text-h5 font-medium text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
-          Trusted · Accredited · Career focused
-        </p>
       </div>
 
       {/* TODO: verify the "200 doctors" and "150 programs" figures in this story (same as the stats). */}
@@ -395,7 +398,7 @@ function HelixDivider() {
 // 4. Institution stats: five tiles (the fifth spans both columns on phones)
 function InstitutionStats() {
   return (
-    <section aria-label="Academy in numbers" className="py-16 md:py-24">
+    <section aria-label="Academy in numbers" className="py-12 md:py-20">
       <div className="fern-frame">
         {/* TODO: verify these company numbers before launch. */}
         <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
@@ -406,12 +409,12 @@ function InstitutionStats() {
               delay={index * 80}
               className="last:col-span-2 lg:last:col-span-1"
             >
-              <div className="flex h-full flex-col items-center rounded-[2rem] bg-white px-3 py-7 text-center shadow-card sm:py-8">
-                <span className="grid size-11 place-items-center rounded-full bg-coral-100 text-coral-700">
+              <div className="flex h-full flex-col items-center rounded-[2rem] border border-cream-200 bg-white px-3 py-6 text-center shadow-card transition-[translate,box-shadow,border-color] duration-300 sm:py-7 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+                <span className="grid size-10 place-items-center rounded-full bg-coral-100 text-coral-700">
                   <Icon path={stat.icon} className="size-5" />
                 </span>
-                <dd className="mt-4 text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
-                <dt className="mt-2 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small">
+                <dd className="mt-3 text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
+                <dt className="mt-1.5 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small">
                   {stat.label}
                 </dt>
               </div>
@@ -426,7 +429,7 @@ function InstitutionStats() {
 // 5. Who We Are, with the Credibility & Recognition card and its badges
 function WhoWeAre() {
   return (
-    <section aria-labelledby="who-heading" className="pb-20 md:pb-32">
+    <section aria-labelledby="who-heading" className="pb-14 md:pb-24">
       <div className="fern-frame grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <Unveil effect="left">
           <SectionTitle id="who-heading" kicker="Who We Are">
@@ -450,10 +453,6 @@ function WhoWeAre() {
             aria-hidden="true"
             className="absolute -top-8 right-0 -z-10 size-56 sm:-right-6 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-coral-300 motion-safe:animate-morph sm:size-72"
           />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-6 -left-4 -z-10 size-40 rounded-[47%_53%_58%_42%/56%_44%_54%_46%] bg-fern-100 motion-safe:animate-morph sm:size-52"
-          />
           <div className="rounded-[2.5rem] bg-lilac-100 p-7 pb-24 sm:p-10 sm:pb-28">
             <h3 className="text-h3 font-medium text-fern-950">Credibility &amp; Recognition</h3>
             <p className="mt-4 text-lead leading-relaxed text-bark-600">
@@ -461,7 +460,7 @@ function WhoWeAre() {
               your continuing professional development wherever you practise.
             </p>
           </div>
-          {/* Wraps to three badges over two on every width, so each circle keeps a readable size. */}
+          {/* Wraps to three badges over one on phones and desktop (one row on tablets), so each circle keeps a readable size. */}
           <ul className="-mt-16 flex flex-wrap justify-center gap-2 sm:-mt-20 sm:gap-4">
             {recognitions.map((badge, index) => (
               <li
@@ -493,17 +492,17 @@ function WhoWeAre() {
 // 7. Teaching approach: four static cards, two by two
 function ApproachGrid() {
   return (
-    <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:gap-5">
+    <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-4">
       {approach.map((step, index) => (
         <li key={step.title}>
           <Unveil effect="scale" delay={index * 90} className="h-full">
-            <div className="group/step flex h-full flex-col gap-6 rounded-[2.5rem] bg-coral-100 p-8 sm:flex-row sm:items-start lg:p-10">
-              <span className="grid size-16 shrink-0 place-items-center rounded-full bg-coral-500 text-fern-950 transition-transform duration-500 group-hover/step:rotate-[18deg] motion-reduce:transition-none lg:size-20">
-                <Icon path={step.icon} className="size-8 lg:size-9" strokeWidth={1.6} />
+            <div className="group/step flex h-full flex-col gap-4 rounded-[1.75rem] bg-coral-100 p-6 sm:flex-row sm:items-start lg:p-7">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-coral-500 text-fern-950 transition-transform duration-500 group-hover/step:rotate-[18deg] motion-reduce:transition-none lg:size-14">
+                <Icon path={step.icon} className="size-6 lg:size-7" strokeWidth={1.6} />
               </span>
               <div>
-                <h3 className="text-h3 font-medium text-fern-950">{step.title}</h3>
-                <p className="mt-3 text-lead leading-relaxed text-bark-600">{step.line}</p>
+                <h3 className="text-h4 font-medium text-fern-950">{step.title}</h3>
+                <p className="mt-2 text-small leading-relaxed text-bark-600">{step.line}</p>
               </div>
             </div>
           </Unveil>
@@ -516,7 +515,7 @@ function ApproachGrid() {
 // 8. Our Faculty (new)
 function FacultySection() {
   return (
-    <section aria-labelledby="faculty-heading" className="pb-20 md:pb-28">
+    <section aria-labelledby="faculty-heading" className="pb-14 md:pb-20">
       <div className="fern-frame">
         <Unveil className="mx-auto max-w-3xl text-center">
           <SectionTitle id="faculty-heading" kicker="Our Faculty" align="text-center">
@@ -552,19 +551,19 @@ function FacultySection() {
 // 10. Specializations: six cards, each linking to its group's flagship course
 function SpecializationGrid() {
   return (
-    <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
       {specializations.map((item, index) => (
         <li key={item.title}>
           <Unveil effect="scale" delay={(index % 3) * 90} className="h-full">
-            <div className="group/area flex h-full flex-col rounded-[2rem] bg-white p-7 shadow-card lg:p-8">
-              <span className="grid size-12 place-items-center rounded-full bg-fern-100 text-fern-900 transition-colors duration-300 group-hover/area:bg-coral-500 group-hover/area:text-fern-950">
-                <Icon path={item.icon} className="size-6" />
+            <div className="group/area flex h-full flex-col rounded-[1.5rem] border border-cream-200 bg-white p-5 shadow-card transition-[translate,box-shadow,border-color] duration-300 lg:p-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+              <span className="grid size-10 place-items-center rounded-full bg-fern-100 text-fern-900 transition-colors duration-300 group-hover/area:bg-coral-500 group-hover/area:text-fern-950">
+                <Icon path={item.icon} className="size-5" />
               </span>
-              <h3 className="mt-6 text-h4 font-medium text-fern-950">{item.title}</h3>
-              <p className="mt-3 flex-1 text-body leading-relaxed text-bark-600">{item.line}</p>
+              <h3 className="mt-4 text-h5 font-medium text-fern-950">{item.title}</h3>
+              <p className="mt-2 flex-1 text-small leading-relaxed text-bark-600">{item.line}</p>
               <Link
                 to={item.to}
-                className="group/more mt-6 inline-flex items-center gap-2 self-start text-button font-bold text-coral-700 hover:text-fern-900"
+                className="group/more mt-4 inline-flex items-center gap-2 self-start text-button font-bold text-coral-700 hover:text-fern-900"
               >
                 Learn more<span className="sr-only"> about {item.title}</span>
                 <Icon
@@ -584,7 +583,7 @@ function SpecializationGrid() {
 // 12. How It Works (new): four numbered steps, joined by a dashed line on large screens
 function HowItWorks() {
   return (
-    <section aria-labelledby="steps-heading" className="mb-20 rounded-[3rem] bg-fern-50 py-20 md:mb-28 md:rounded-[5rem] md:py-28">
+    <section aria-labelledby="steps-heading" className="mb-20 rounded-[3rem] bg-fern-50 py-14 md:mb-28 md:rounded-[5rem] md:py-20">
       <div className="fern-frame">
         <Unveil effect="left">
           <SectionTitle id="steps-heading" kicker="How It Works" align="text-center">
@@ -628,7 +627,7 @@ export default function About() {
       <AboutJsonLd />
 
       {/* 1–3: hero, what we offer and the helix ribbon share the soft green panel */}
-      <section className="overflow-hidden rounded-b-[3rem] bg-fern-50 pt-16 md:rounded-b-[5rem] md:pt-24">
+      <section className="overflow-hidden rounded-b-[3rem] bg-fern-50 pt-10 md:rounded-b-[5rem] md:pt-16">
         <StoryIntro />
         <WhatWeOffer />
         <HelixDivider />
@@ -643,7 +642,7 @@ export default function About() {
         <ValuesSection />
       </div>
 
-      <section aria-labelledby="approach-heading" className="cv-auto py-20 md:py-28">
+      <section aria-labelledby="approach-heading" className="cv-auto py-14 md:py-20">
         <div className="fern-frame">
           <Unveil effect="left">
             <SectionTitle id="approach-heading" kicker="Our Teaching Approach" align="text-center">
@@ -663,7 +662,7 @@ export default function About() {
         <StatsCounter />
       </div>
 
-      <section aria-labelledby="areas-heading" className="cv-auto py-20 md:py-28">
+      <section aria-labelledby="areas-heading" className="cv-auto py-14 md:py-20">
         <div className="fern-frame">
           <Unveil effect="left">
             <SectionTitle id="areas-heading" kicker="Programs" align="text-center">
@@ -679,8 +678,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* Same tinted 3-card pattern as "Designed for Working Medical Professionals", with chips per card */}
-      <section aria-labelledby="eligibility-heading" className="cv-auto pb-20 md:pb-28">
+      {/* A dashed frame holding one row-card per group, with its degrees as chips */}
+      <section aria-labelledby="eligibility-heading" className="cv-auto pb-14 md:pb-20">
         <div className="fern-frame">
           <Unveil effect="left">
             <SectionTitle id="eligibility-heading" kicker="Eligibility" align="text-center">
@@ -688,37 +687,51 @@ export default function About() {
             </SectionTitle>
           </Unveil>
 
-          <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:gap-5">
-            {eligibility.map((item, index) => (
-              <li key={item.group}>
-                <Unveil effect="scale" delay={index * 90} className="h-full">
-                  <div
-                    className={`group/elig flex h-full flex-col rounded-[2.5rem] p-8 transition-shadow duration-300 hover:shadow-stamp lg:p-10 ${item.tint}`}
-                  >
-                    <span
-                      className={`grid size-14 place-items-center rounded-full transition-transform duration-500 group-hover/elig:rotate-[18deg] motion-reduce:transition-none ${item.disc}`}
-                    >
-                      <Icon path={item.icon} className="size-6" />
-                    </span>
-                    <h3 className="mt-6 text-h3 font-medium text-fern-950">{item.group}</h3>
-                    <ul aria-label={`${item.group} degrees`} className="mt-5 flex flex-wrap gap-2">
-                      {item.degrees.map((degree) => (
-                        <li
-                          key={degree}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-small font-bold text-fern-900"
-                        >
-                          <Icon path={CHECK_ICON} className="size-3.5 text-coral-700" strokeWidth={2.6} />
-                          {degree}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Unveil>
-              </li>
-            ))}
-          </ul>
+          <div className="relative isolate mt-12 overflow-hidden rounded-[2rem] border-2 border-dashed border-fern-300 bg-white p-6 sm:p-8">
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-20 -left-16 -z-10 size-56 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-coral-300/20 motion-safe:animate-morph sm:size-72"
+            />
+            <div aria-hidden="true" className="absolute -right-10 -top-12 -z-10 text-fern-600 opacity-10">
+              <Icon path={STETHOSCOPE_ICON} className="size-56 sm:size-72" strokeWidth={1.2} />
+            </div>
 
-          <p className="mt-6 text-small text-bark-600">
+            <ul className="grid gap-4">
+              {eligibility.map((item) => (
+                <li
+                  key={item.group}
+                  className="flex flex-col gap-4 rounded-[1.5rem] border border-cream-200 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-6"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-full ${item.disc}`}>
+                      <Icon path={item.icon} className="size-5" />
+                    </span>
+                    <div className="max-w-md">
+                      <h3 className="text-h5 font-medium text-fern-950">{item.group}</h3>
+                      <p className="mt-1 text-small leading-relaxed text-bark-600">{item.line}</p>
+                    </div>
+                  </div>
+                  <ul
+                    aria-label={`${item.group} degrees`}
+                    className="flex flex-wrap gap-2 sm:w-2/5 sm:shrink-0 sm:justify-end xl:w-auto"
+                  >
+                    {item.degrees.map((degree) => (
+                      <li
+                        key={degree}
+                        className="inline-flex items-center gap-1 rounded-full bg-fern-50 px-2.5 py-1 text-caption font-bold text-fern-900"
+                      >
+                        <Icon path={CHECK_ICON} className="size-3" strokeWidth={2.6} />
+                        {degree}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-6 flex items-center gap-3 rounded-full bg-fern-50 px-5 py-3 text-small text-bark-600">
+            <Info size={18} strokeWidth={2} aria-hidden="true" className="shrink-0 text-coral-700" />
             Eligibility can vary by program. Check the course page for its specific requirements.
           </p>
         </div>
@@ -728,7 +741,7 @@ export default function About() {
         <HowItWorks />
       </div>
 
-      <section aria-labelledby="flexible-heading" className="cv-auto pb-20 md:pb-28">
+      <section aria-labelledby="flexible-heading" className="cv-auto pb-14 md:pb-20">
         <div className="fern-frame">
           <Unveil className="mx-auto max-w-4xl text-center">
             <h2 id="flexible-heading" className="text-h2 font-medium text-fern-950">
@@ -746,14 +759,15 @@ export default function About() {
               <li key={mode.label}>
                 <Unveil effect="scale" delay={index * 90} className="h-full">
                   <div
-                    className={`group/mode flex h-full flex-col justify-between gap-16 rounded-[2.5rem] p-8 transition-shadow duration-300 hover:shadow-stamp md:min-h-[22rem] lg:p-10 ${mode.tint}`}
+                    className={`group/mode flex h-full flex-col rounded-[1.75rem] border border-cream-200/60 p-6 shadow-card transition-shadow duration-300 hover:shadow-stamp lg:p-7 ${mode.tint}`}
                   >
                     <span
-                      className={`grid size-20 place-items-center rounded-full transition-transform duration-500 group-hover/mode:rotate-[18deg] motion-reduce:transition-none lg:size-24 ${mode.disc}`}
+                      className={`grid size-11 place-items-center rounded-full transition-transform duration-500 group-hover/mode:rotate-[18deg] motion-reduce:transition-none ${mode.disc}`}
                     >
-                      <Icon path={mode.icon} className="size-9 lg:size-11" strokeWidth={1.5} />
+                      <Icon path={mode.icon} className="size-5" strokeWidth={1.5} />
                     </span>
-                    <h3 className="text-h3 font-medium text-fern-950">{mode.label}</h3>
+                    <h3 className="mt-4 text-h4 font-medium text-fern-950">{mode.label}</h3>
+                    <p className="mt-2 flex-1 text-small leading-relaxed text-bark-600">{mode.line}</p>
                   </div>
                 </Unveil>
               </li>
@@ -762,40 +776,40 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="mission-heading" className="cv-auto pb-20 md:pb-28">
+      <section aria-labelledby="mission-heading" className="cv-auto pb-14 md:pb-20">
         <div className="fern-frame">
           <Unveil effect="scale">
-            <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-linear-to-tr from-fern-950 via-fern-800 to-fern-600 px-6 py-16 text-center text-cream-50 md:rounded-[4rem] md:px-16 md:py-24">
+            <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-tr from-fern-950 via-fern-800 to-fern-600 px-6 py-12 text-center text-cream-50 md:rounded-[3rem] md:px-10 md:py-16">
               <div aria-hidden="true" className="absolute -bottom-24 -right-16 -z-10 size-72 rounded-full bg-coral-500/80" />
-              <div aria-hidden="true" className="absolute -left-20 -top-24 -z-10 size-72 rounded-full border-[3rem] border-lilac-300/25" />
+              <div aria-hidden="true" className="absolute -left-20 -top-24 -z-10 size-72 rounded-full bg-lilac-300/25" />
               <Kicker tone="text-coral-300">Mission &amp; Vision</Kicker>
               <h2 id="mission-heading" className="mx-auto mt-4 max-w-4xl text-h2 font-medium">
                 Empowering <Accent tone="text-coral-300">Oncology</Accent> Excellence
               </h2>
               {/* TODO: confirm the oncology mission and vision wording with the academic team. */}
-              <div className="mx-auto mt-10 grid max-w-4xl gap-4 text-left md:grid-cols-2">
-                <div className="rounded-[2rem] border border-cream-50/15 bg-fern-950/30 p-7 md:p-8">
-                  <span className="grid size-12 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
-                    <Icon path={MISSION_ICON} className="size-6" />
+              <div className="mx-auto mt-8 grid max-w-4xl gap-3 text-left md:grid-cols-2">
+                <div className="rounded-[1.5rem] border border-cream-50/15 bg-fern-950/30 p-5 md:p-6">
+                  <span className="grid size-10 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
+                    <Icon path={MISSION_ICON} className="size-5" />
                   </span>
-                  <h3 className="mt-5 text-h4 font-medium text-coral-300">Our Mission</h3>
-                  <p className="mt-3 text-lead leading-relaxed text-cream-50">
+                  <h3 className="mt-4 text-h5 font-medium text-coral-300">Our Mission</h3>
+                  <p className="mt-2 text-body leading-relaxed text-cream-50">
                     Our mission is to equip healthcare professionals with the oncology knowledge, clinical judgement and
                     confidence they need to deliver better care for every patient they treat.
                   </p>
                 </div>
-                <div className="rounded-[2rem] border border-cream-50/15 bg-fern-950/30 p-7 md:p-8">
-                  <span className="grid size-12 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
-                    <Icon path={VISION_ICON} className="size-6" />
+                <div className="rounded-[1.5rem] border border-cream-50/15 bg-fern-950/30 p-5 md:p-6">
+                  <span className="grid size-10 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
+                    <Icon path={VISION_ICON} className="size-5" />
                   </span>
-                  <h3 className="mt-5 text-h4 font-medium text-coral-300">Our Vision</h3>
-                  <p className="mt-3 text-lead leading-relaxed text-cream-50">
+                  <h3 className="mt-4 text-h5 font-medium text-coral-300">Our Vision</h3>
+                  <p className="mt-2 text-body leading-relaxed text-cream-50">
                     To be a trusted name in oncology education, helping every doctor diagnose and treat cancer with
                     confidence.
                   </p>
                 </div>
               </div>
-              <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <PillLink to="/courses">Enroll Today</PillLink>
                 <Link to="/contact" className="pill-line-light">
                   Contact Us

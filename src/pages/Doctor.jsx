@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import DoctorCard from '../components/DoctorCard.jsx'
 import { Accent, Kicker, PillLink, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
 import { oncologyDoctors } from '../data/oncologyDoctors.js'
-import { site } from '../data/site.js'
 
 const ALL = 'All'
 
@@ -139,7 +139,7 @@ export default function Doctor() {
         robots="index, follow, max-image-preview:large"
       />
 
-      <section className="relative overflow-hidden rounded-b-[3rem] bg-lilac-100 py-16 md:rounded-b-[5rem] md:py-24">
+      <section className="relative overflow-hidden rounded-b-[3rem] bg-lilac-100 pb-16 pt-10 md:rounded-b-[5rem] md:pb-24 md:pt-16">
         <CellMotif />
         <div className="fern-frame relative grid gap-8 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-16">
           <div>
@@ -220,9 +220,9 @@ export default function Doctor() {
               </h2>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0">
                 <PillLink to="/courses">View Courses</PillLink>
-                <a href={`tel:${site.counsellorPhone.replace(/\s/g, '')}`} className="pill-line-light">
-                  Talk to Counsellor
-                </a>
+                <Link to="/contact" className="pill-line-light">
+                  Contact Us
+                </Link>
               </div>
             </div>
           </Unveil>

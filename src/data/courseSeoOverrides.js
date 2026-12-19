@@ -213,4 +213,200 @@ export const COURSE_SEO_OVERRIDES = {
     ogTitle: 'Molecular Neuro-Oncology Fellowship | Explore the Course',
     ogDescription: 'Discover specialised learning in molecular neuro-oncology. Understand brain tumour genetics, molecular profiling, diagnostic approaches and emerging developments in cancer treatment.',
   },
+  'fellowship-in-molecular-oncology': {
+    ogTitle: 'Fellowship in Molecular Oncology for Doctors | Advanced Training',
+    ogDescription: 'Explore the Fellowship in Molecular Oncology for doctors. Develop knowledge of cancer genetics, molecular diagnostics, tumour biology, biomarkers and personalised approaches to modern cancer care.',
+  },
+  'fellowship-in-molecularly-targeted-therapy': {
+    ogTitle: 'Fellowship in Molecularly Targeted Therapy for Doctors',
+    ogDescription: 'Explore specialised learning in molecularly targeted therapy, including cancer biomarkers, molecular pathways, precision medicine and targeted treatment approaches.',
+  },
+  'fellowship-in-multiple-myeloma': {
+    ogTitle: 'Multiple Myeloma Fellowship Course for Doctors',
+    ogDescription: 'Explore multiple myeloma education covering disease mechanisms, diagnostic workup, risk classification, therapeutic approaches and developments in personalised patient care.',
+  },
+  'fellowship-in-myelodysplastic-syndromes': {
+    ogTitle: 'Fellowship in Myelodysplastic Syndromes for Doctors | Advanced Learning',
+    ogDescription: 'Explore the Fellowship in Myelodysplastic Syndromes for doctors. Learn about bone marrow disorders, molecular diagnostics, disease classification, risk assessment and emerging treatment approaches in haematology.',
+  },
+  'fellowship-in-myeloproliferative-neoplasms': {
+    ogTitle: 'Fellowship in Myeloproliferative Neoplasms for Doctors',
+    ogDescription: 'Explore the Fellowship in Myeloproliferative Neoplasms for doctors. Develop knowledge of bone marrow disorders, molecular mutations, disease classification, diagnostic evaluation and emerging treatment approaches in haematology.',
+  },
+  'fellowship-in-neuro-oncology': {
+    ogTitle: 'Neuro-Oncology Fellowship | Explore the Course',
+    ogDescription: 'Discover specialised learning in neuro-oncology, covering brain tumour classification, molecular diagnostics, cancer therapies and evolving approaches to neurological cancer care.',
+  },
+  'fellowship-in-neuro-oncology-imaging': {
+    ogTitle: 'Fellowship in Neuro-Oncology Imaging | Advanced Learning',
+    ogDescription: 'Strengthen your understanding of neuro-oncology imaging through specialised learning in central nervous system tumours, radiological findings and advanced diagnostic techniques.',
+  },
+  'fellowship-in-nuclear-medicine-oncology': {
+    ogTitle: 'Fellowship in Nuclear Medicine Oncology | Specialised Training',
+    ogDescription: 'Advance your knowledge of nuclear medicine oncology with focused learning in cancer imaging, radiopharmaceuticals, diagnostic evaluation and targeted therapies.',
+  },
+  'fellowship-in-ocular-oncology': {
+    ogTitle: 'Ocular Oncology Fellowship | Explore the Course',
+    ogDescription: 'Discover specialised learning in ocular oncology, covering intraocular tumours, eye cancer diagnosis, clinical evaluation and emerging approaches to ocular cancer management.',
+  },
+  'fellowship-in-oncogynecology': {
+    ogTitle: 'Oncogynecology Fellowship | Explore the Course',
+    ogDescription: "Discover advanced concepts in oncogynecology, including gynecological tumour biology, cancer diagnosis, treatment planning and emerging approaches to women's cancer care.",
+  },
+  'fellowship-in-oncology': {
+    ogTitle: 'Fellowship in Oncology | Specialised Learning for Doctors',
+    ogDescription: 'Advance your oncology knowledge with focused learning in cancer diagnosis, treatment approaches, tumour biology and modern developments in oncology practice.',
+  },
+  'fellowship-in-oncopathology': {
+    ogTitle: 'Fellowship in Oncopathology | Advanced Medical Learning',
+    ogDescription: 'Strengthen your understanding of oncopathology through specialised learning in tumour pathology, histopathological evaluation, molecular diagnostics and cancer classification.',
+  },
+  'fellowship-in-oncosurgery': {
+    ogTitle: 'Oncosurgery Fellowship for Medical Professionals',
+    ogDescription: 'Explore important concepts in oncosurgery, including cancer assessment, surgical decision-making, tumour resection principles and multidisciplinary treatment strategies.',
+  },
+  'fellowship-in-oral-oncology': {
+    ogTitle: 'Oral Oncology Fellowship | Explore the Course',
+    ogDescription: 'Discover specialised learning in oral oncology, covering oral cancer diagnosis, tumour assessment, clinical evaluation and modern approaches to oral cancer management.',
+  },
+  'fellowship-in-orthopedic-oncology': {
+    ogTitle: 'Fellowship in Orthopedic Oncology | Specialised Training',
+    ogDescription: 'Advance your knowledge of musculoskeletal cancers with focused learning in bone tumours, soft tissue sarcomas, diagnostic methods and treatment approaches.',
+  },
+  'fellowship-in-paediatric-cancer-supportive-care': {
+    ogTitle: 'Paediatric Cancer Supportive Care Course for Doctors',
+    ogDescription: 'Explore key areas of paediatric supportive oncology, including treatment-related complications, rehabilitation, palliative care and comprehensive support for children with cancer.',
+  },
+  'fellowship-in-paediatric-cancer-survivorship': {
+    ogTitle: 'Fellowship in Paediatric Cancer Survivorship | Specialised Training',
+    ogDescription: 'Advance your knowledge of childhood cancer survivorship with specialised learning in long-term care, late treatment effects, rehabilitation and survivor well-being.',
+  },
+  'fellowship-in-paediatric-haemato-oncology': {
+    ogTitle: 'Paediatric Haemato-Oncology Course for Doctors',
+    ogDescription: 'Explore paediatric haemato-oncology education covering childhood blood cancers, bone marrow disorders, diagnostic evaluation, treatment protocols and supportive care.',
+  },
+  'fellowship-in-paediatric-leukaemia': {
+    ogTitle: 'Fellowship in Paediatric Leukaemia | Specialised Training',
+    ogDescription: 'Advance your knowledge of childhood blood cancers with specialised learning in leukaemia diagnosis, disease monitoring and contemporary treatment approaches.',
+  },
+  'fellowship-in-paediatric-lymphoma': {
+    ogTitle: 'Paediatric Lymphoma Course | Fellowship for Doctors',
+    ogDescription: 'Explore paediatric lymphoma education covering Hodgkin lymphoma, non-Hodgkin lymphoma, diagnostic evaluation, risk assessment and contemporary cancer management.',
+  },
+  'fellowship-in-paediatric-solid-tumour-oncology': {
+    ogTitle: 'Paediatric Solid Tumour Oncology Fellowship | Explore the Course',
+    ogDescription: 'Discover specialised learning in childhood solid tumours, covering tumour classification, diagnostic imaging, disease staging and evolving paediatric cancer treatment strategies.',
+  },
+  'fellowship-in-palliative-oncology': {
+    ogTitle: 'Fellowship in Palliative Oncology | Specialised Training',
+    ogDescription: 'Advance your knowledge of palliative cancer care with specialised learning in symptom relief, pain control, supportive therapies and patient quality of life.',
+  },
+  'fellowship-in-pediatric-neuro-oncology': {
+    ogTitle: 'Fellowship in Pediatric Neuro-Oncology | Advanced Learning',
+    ogDescription: 'Strengthen your understanding of childhood neurological cancers through focused learning in tumour biology, molecular diagnostics, clinical assessment and therapeutic approaches.',
+  },
+  'fellowship-in-pediatric-oncology': {
+    ogTitle: 'Pediatric Oncology Course | Fellowship for Doctors',
+    ogDescription: 'Explore pediatric oncology education covering childhood blood cancers, brain tumours, solid malignancies, molecular profiling and contemporary treatment approaches.',
+  },
+  'fellowship-in-precision-cancer-medicine': {
+    ogTitle: 'Fellowship in Precision Cancer Medicine | Advanced Learning',
+    ogDescription: 'Strengthen your understanding of precision oncology through focused learning in cancer genetics, molecular profiling, biomarker analysis and emerging therapeutic strategies.',
+  },
+  'fellowship-in-precision-diagnostic-oncology': {
+    ogTitle: 'Precision Diagnostic Oncology Fellowship for Doctors',
+    ogDescription: 'Explore the Precision Diagnostic Oncology Fellowship, covering molecular diagnostics, cancer biomarkers, genomic profiling and advanced approaches to cancer diagnosis.',
+  },
+  'fellowship-in-precision-oncology': {
+    ogTitle: 'Fellowship in Precision Oncology | Specialised Training',
+    ogDescription: 'Advance your oncology knowledge with specialised learning in cancer genomics, precision diagnostics, molecular testing and modern targeted treatment approaches.',
+  },
+  'fellowship-in-preventive-oncology': {
+    ogTitle: 'Preventive Oncology Course | Fellowship for Doctors',
+    ogDescription: 'Explore preventive oncology education covering cancer epidemiology, lifestyle factors, genetic risks, screening protocols and evidence-based prevention strategies.',
+  },
+  'fellowship-in-proton-beam-therapy': {
+    ogTitle: 'Proton Beam Therapy Course | Fellowship for Doctors',
+    ogDescription: 'Explore proton beam therapy education covering particle radiation, treatment protocols, clinical indications, dosimetric principles and modern radiation oncology applications.',
+  },
+  'fellowship-in-radiation-oncology': {
+    ogTitle: 'Radiation Oncology Fellowship | Explore the Course',
+    ogDescription: 'Discover specialised learning in radiation oncology, covering radiotherapy techniques, treatment delivery, tumour targeting and modern approaches to cancer treatment.',
+  },
+  'fellowship-in-radiation-treatment-planning': {
+    ogTitle: 'Radiation Treatment Planning Course | Fellowship for Doctors',
+    ogDescription: 'Explore radiation treatment planning education covering IMRT, VMAT, IGRT, treatment verification, radiation dosimetry and advanced planning approaches.',
+  },
+  'fellowship-in-robotic-gynaecological-oncology': {
+    ogTitle: 'Fellowship in Robotic Gynaecological Oncology for Doctors',
+    ogDescription: 'Explore the Fellowship in Robotic Gynaecological Oncology for doctors. Understand robotic-assisted surgical approaches, gynaecological cancer management and advancements in oncology care.',
+  },
+  'fellowship-in-skin-cancer-medical-oncology': {
+    ogTitle: 'Fellowship in Skin Cancer Oncology – Explore the Course',
+    ogDescription: 'Discover the Fellowship in Skin Cancer Medical Oncology, covering melanoma, skin cancer management, medical oncology approaches and emerging treatment developments.',
+  },
+  'fellowship-in-stereotactic-body-radiotherapy': {
+    ogTitle: 'SBRT Fellowship Course for Medical Professionals',
+    ogDescription: 'Explore specialised learning in stereotactic body radiotherapy, with a focus on clinical principles, radiation planning, treatment delivery and oncology applications.',
+  },
+  'fellowship-in-stereotactic-radiosurgery': {
+    ogTitle: 'Fellowship in Stereotactic Radiosurgery for Physicians',
+    ogDescription: 'Develop knowledge of stereotactic radiosurgery, including clinical principles, patient selection, radiation dose planning and image-guided treatment approaches.',
+  },
+  'fellowship-in-supportive-oncology': {
+    ogTitle: 'Fellowship in Supportive Oncology – Explore the Course',
+    ogDescription: 'Discover supportive oncology concepts, including pain management, symptom control, palliative care principles and improving quality of life for cancer patients.',
+  },
+  'fellowship-in-surgical-oncology': {
+    ogTitle: 'Surgical Oncology Fellowship Course for Doctors',
+    ogDescription: 'Explore the Surgical Oncology Fellowship, covering cancer surgery principles, tumour management, surgical approaches and advancements in oncological care.',
+  },
+  'fellowship-in-systemic-cancer-therapy': {
+    ogTitle: 'Fellowship in Systemic Cancer Therapy for Doctors',
+    ogDescription: 'Explore the Fellowship in Systemic Cancer Therapy for doctors. Develop knowledge of chemotherapy, targeted therapy, immunotherapy and modern approaches to cancer treatment.',
+  },
+  'fellowship-in-targeted-cancer-therapy': {
+    ogTitle: 'Fellowship in Targeted Cancer Therapy – Explore the Course',
+    ogDescription: 'Discover targeted cancer therapy concepts, including molecular profiling, targeted treatment options and their role in modern oncology care.',
+  },
+  'fellowship-in-theranostics': {
+    ogTitle: 'Theranostics Fellowship – Advanced Oncology Course',
+    ogDescription: 'Understand the principles of theranostics, combining diagnostic imaging and targeted radionuclide therapy for precision-based cancer management.',
+  },
+  'fellowship-in-thoracic-oncology': {
+    ogTitle: 'Thoracic Oncology Fellowship – Course for Doctors',
+    ogDescription: 'Understand thoracic cancers, diagnostic methods and treatment approaches through the Fellowship in Thoracic Oncology.',
+  },
+  'fellowship-in-tobacco-cessation-and-cancer-prevention': {
+    ogTitle: 'Fellowship in Tobacco Cessation – Explore the Course',
+    ogDescription: 'Discover tobacco cessation and cancer prevention approaches, including tobacco dependence management, behavioural interventions and cancer risk awareness.',
+  },
+  'fellowship-in-tumour-immunology': {
+    ogTitle: 'Tumour Immunology Fellowship – Course for Doctors',
+    ogDescription: 'Understand tumour-immune interactions, immune surveillance and cancer immunology through the Fellowship in Tumour Immunology.',
+  },
+  'fellowship-in-urologic-oncology': {
+    ogTitle: 'Urologic Oncology Fellowship Course for Doctors',
+    ogDescription: 'Explore the Urologic Oncology Fellowship, covering prostate, bladder and kidney cancers, diagnostic approaches, treatment strategies and advances in cancer care.',
+  },
+  'pg-diploma-in-oncology': {
+    ogTitle: 'PG Diploma in Oncology – Course for Doctors',
+    ogDescription: 'Understand cancer biology, diagnostic approaches and treatment principles through the PG Diploma in Oncology programme.',
+  },
+  'certificate-in-dental-oncology': {
+    ogTitle: 'Certificate in Dental Oncology – Explore the Course',
+    ogDescription: 'Discover dental oncology concepts, including oral cancer awareness, early detection, oral health assessment and supportive care for cancer patients.',
+  },
+  'certificate-in-oncology': {
+    ogTitle: 'Certificate in Oncology – Explore the Course',
+    ogDescription: 'Discover oncology fundamentals, including cancer evaluation, diagnostic methods, treatment options and multidisciplinary approaches to cancer care.',
+  },
+  'certificate-in-oncopathology': {
+    ogTitle: 'Certificate in Oncopathology – Course for Doctors',
+    ogDescription: 'Explore specialised learning in oncopathology, focusing on cancer tissue analysis, tumour classification, diagnostic pathology and laboratory-based evaluation.',
+  },
+  'certificate-in-thoracic-oncology': {
+    ogTitle: 'Thoracic Oncology Certificate Course for Doctors',
+    ogDescription: 'Explore specialised learning in thoracic oncology, focusing on lung cancer, mediastinal tumours, diagnostic methods and multidisciplinary cancer management.',
+  },
 }
