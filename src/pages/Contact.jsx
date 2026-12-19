@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import EnquiryForm from '../components/EnquiryForm.jsx'
 import { Accent, Kicker, PillLink, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
@@ -135,8 +135,23 @@ export default function Contact() {
   const { courses } = useOncologyCourses()
   // Links pass the course as navigation state, so the URL stays a plain /contact. Old links with
   // ?course= in the URL still work.
-  const courseSlug = location.state?.course || searchParams.get('course')
+  const queryCourse = searchParams.get('course')
+  const courseSlug = location.state?.course || queryCourse
   const course = courses.find((item) => item.slug === courseSlug)
+
+  // Move an old ?course= into navigation state and drop it from the address bar, so the URL
+  // reads a plain /contact. The banner keeps working because it reads the state first.
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (!queryCourse) return
+    const rest = new URLSearchParams(searchParams)
+    rest.delete('course')
+    const search = rest.toString()
+    navigate(
+      { pathname: '/contact', search: search ? `?${search}` : '', hash: location.hash },
+      { replace: true, state: { ...location.state, course: courseSlug } },
+    )
+  }, [queryCourse, courseSlug, searchParams, location.hash, location.state, navigate])
 
   return (
     <>
@@ -177,13 +192,7 @@ export default function Contact() {
 
               {course && (
                 <p className="mt-4 rounded-[1.5rem] bg-coral-100 px-5 py-3 text-small text-fern-950">
-                  Enquiring about <strong className="font-bold">{course.title}</strong>.{' '}
-                  <Link
-                    to={`/courses/${course.slug}`}
-                    className="whitespace-nowrap font-bold underline decoration-coral-500 decoration-2 underline-offset-4"
-                  >
-                    View Details
-                  </Link>
+                  Enquiring about <strong className="font-bold">{course.title}</strong>.
                 </p>
               )}
 
