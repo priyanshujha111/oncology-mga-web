@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App.jsx'
 import { seedCourseDetail, seedCourses } from './data/oncologyCourseApi.js'
+import { seedCourseStats } from './hooks/useCourseStats.js'
 import './index.css'
 
 const container = document.getElementById('root')
@@ -30,9 +31,13 @@ const trimSlash = (path) => path.replace(/\/+$/, '') || '/'
 async function loadPrerenderedData() {
   const script = document.getElementById('prerender-data')
   if (!script) return false
-  const { path, coursesUrl, detail } = JSON.parse(script.textContent)
+  const { path, coursesUrl, detail, stats } = JSON.parse(script.textContent)
+  // The catalogue counts are the same for every URL, so they are used even when the HTML is not.
+  if (stats) seedCourseStats(stats)
   const params = new URLSearchParams(window.location.search)
   if (trimSlash(window.location.pathname) !== path || CONTENT_PARAMS.some((name) => params.has(name))) return false
+  // Link state (React Router keeps it under `usr`) survives a reload and changes the page in the same way.
+  if (CONTENT_PARAMS.some((name) => window.history.state?.usr?.[name])) return false
 
   if (coursesUrl) {
     const response = await fetch(coursesUrl, { signal: AbortSignal.timeout(SEED_TIMEOUT_MS) })

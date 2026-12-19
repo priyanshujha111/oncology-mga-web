@@ -92,6 +92,12 @@ const courses = await withRetry(server.loadOncologyCourses)
 if (courses.length === 0) throw new Error('The course API returned no oncology courses')
 server.seedCourses(courses)
 
+// The catalogue counts ("MGA at a Glance" on Home, and About) are fixed here, once per build, so they are the
+// same on every visit. loadOncologyCourses has already downloaded the full list, so this sends no request.
+const stats = server.countCourses(await server.loadCourseList())
+if (stats.total === 0) throw new Error('The course API returned an empty course list')
+server.seedCourseStats(stats)
+
 const details = new Map()
 const failedDetails = []
 const queue = courses.map((course) => course.slug)
@@ -123,7 +129,7 @@ const pages = [
   ...courses.map((course) => ({ route: courseRoute(course), slug: course.slug })),
 ]
 for (const { route, slug } of pages) {
-  const data = { path: route }
+  const data = { path: route, stats }
   if (!ROUTES_WITHOUT_COURSES.includes(route)) data.coursesUrl = coursesUrl
   if (details.has(slug)) data.detail = { slug, data: details.get(slug) }
 
@@ -137,3 +143,4 @@ for (const { route, slug } of pages) {
 await warnIfSitemapIsOld([...INDEXED_ROUTES, ...courses.map(courseRoute)], SITE_URL)
 await rm(serverDir, { recursive: true, force: true })
 console.log(`Prerendered ${pages.length} pages (${courses.length} courses)`)
+console.log(`Catalogue stats: ${JSON.stringify(stats)}`)

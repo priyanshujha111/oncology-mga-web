@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 
-// The logo area inside a hospital chip's plate, in CSS pixels. Every chip uses the same plate, so
-// the strip looks even whatever each logo's shape; a wide logo fills the width, a square one the height.
+// The logo area inside a hospital card's plate, in CSS pixels. Every card uses the same plate, so
+// the row looks even whatever each logo's shape; a wide logo fills the width, a square one the height.
 // Must match the plate's size less its padding (hospitalPlateClass in Home.jsx).
-const LOGO_BOX = { width: 68, height: 32 }
+const LOGO_BOX = { width: 104, height: 48 }
 
-// Hospital logos arrive at anything from ~200px to ~2000px wide. Shrinking them that far in one go,
-// inside a strip that is always moving (where browsers use their fastest, roughest scaling), leaves
-// them soft. So each logo is scaled once, in halving steps, to the exact number of screen pixels it
-// covers, and drawn 1:1 from then on. It is never drawn bigger than the original, so a small logo
-// stays sharp, just smaller.
+// Hospital logos arrive at anything from ~200px to ~2000px wide. Shrinking them that far in one go
+// (browsers use their fastest, roughest scaling while a row is moving) leaves them soft. So each
+// logo is scaled once, in halving steps, to the exact number of screen pixels it covers, and drawn
+// 1:1 from then on. It is never drawn bigger than the original, so a small logo stays sharp, just
+// smaller.
 
 const images = new Map() // url -> Promise<HTMLImageElement>
 
@@ -83,7 +83,7 @@ function useDevicePixelRatio() {
   return ratio
 }
 
-// Renders the logo, or nothing until it is ready. Calls onError if it cannot be loaded, so the chip
+// Renders the logo, or nothing until it is ready. Calls onError if it cannot be loaded, so the card
 // can show the hospital's initial instead of a broken image.
 export default function HospitalLogo({ src, onError }) {
   const canvasRef = useRef(null)

@@ -5,7 +5,14 @@ import { StaticRouter } from 'react-router-dom'
 import App from './App.jsx'
 
 // Used only at build time, by scripts/prerender.mjs.
-export { loadCourseDetail, loadOncologyCourses, seedCourseDetail, seedCourses } from './data/oncologyCourseApi.js'
+export {
+  loadCourseDetail,
+  loadCourseList,
+  loadOncologyCourses,
+  seedCourseDetail,
+  seedCourses,
+} from './data/oncologyCourseApi.js'
+export { countCourses, seedCourseStats } from './hooks/useCourseStats.js'
 
 // Returns the HTML of one page. The tree must match the one in main.jsx, which takes this HTML over.
 export async function renderPage(path) {

@@ -11,7 +11,7 @@ export default function NotFound() {
         noindex
       />
 
-      <section className="rounded-b-[3rem] bg-cream-200 py-16 md:rounded-b-[5rem] md:py-24">
+      <section className="rounded-b-[3rem] bg-cream-200 pb-16 pt-10 md:rounded-b-[5rem] md:pb-24 md:pt-16">
         <div className="fern-frame">
           <div className="motion-safe:animate-wipe-in">
             <Kicker>404</Kicker>

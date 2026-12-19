@@ -4,12 +4,11 @@ import ChristmasOfferPopup from '../components/ChristmasOfferPopup.jsx'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import DoctorCard from '../components/DoctorCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
-import { Accent, LoopStrip, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
+import { Accent, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import HomeJsonLd from '../components/HomeJsonLd.jsx'
 import HospitalLogo from '../components/HospitalLogo.jsx'
 import Icon from '../components/Icon.jsx'
 import ImageLightbox from '../components/ImageLightbox.jsx'
-import OncologyIllustration from '../components/OncologyIllustration.jsx'
 import Seo from '../components/Seo.jsx'
 import { useHospitals } from '../data/hospitalApi.js'
 import { getFeaturedCourses, useOncologyCourses } from '../data/oncologyCourseApi.js'
@@ -34,19 +33,6 @@ const ribbonPath = 'M12 15a6 6 0 100-12 6 6 0 000 12z M8.2 13.9L7 22l5-3 5 3-1.2
 const bookPath = 'M4 19.5A2.5 2.5 0 016.5 17H20 M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z'
 const arrowPath = 'M5 12h14 M13 6l6 6-6 6'
 const backArrowPath = 'M19 12H5 M11 6l-6 6 6 6'
-
-const heroSeals = [
-  {
-    title: 'CPD Accredited',
-    subtitle: 'The CPD Standards Office',
-    look: 'left-0 top-6 bg-lilac-300 text-fern-950 sm:left-[4%] sm:top-16 lg:left-[10%]',
-  },
-  {
-    title: 'ACTD Aligned',
-    subtitle: 'American Council of Training & Development',
-    look: 'right-0 top-44 bg-coral-500 text-fern-950 [animation-delay:-5s] sm:right-[3%] sm:top-48 lg:right-[9%]',
-  },
-]
 
 // phoneFirst: on phones (below sm) these chips move to the top of the list.
 const heroTrust = [
@@ -265,124 +251,89 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-function HeroCollage() {
-  return (
-    <div className="relative mx-auto mt-14 h-[25rem] w-full max-w-5xl sm:h-[30rem] lg:h-[34rem]">
-      <div className="absolute bottom-0 left-1/2 aspect-[4/5] h-full -translate-x-1/2 overflow-hidden rounded-t-full bg-fern-900 motion-safe:animate-bloom">
-        <OncologyIllustration />
-        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cream-50 px-4 py-1.5 text-caption font-bold text-fern-900">
-          Biology · Staging · Treatment
-        </span>
-      </div>
-
-      {heroSeals.map((seal) => (
-        <div
-          key={seal.title}
-          className={`absolute ${seal.look} grid size-36 place-content-center rounded-[58%_42%_47%_53%/46%_56%_44%_54%] p-4 text-center motion-safe:animate-morph sm:size-52 sm:p-7`}
-        >
-          <span className="text-body font-semibold leading-tight sm:text-h4">{seal.title}</span>
-          <span className="mt-1 text-caption font-medium leading-snug sm:text-small">{seal.subtitle}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream-50 pt-14 md:pt-20">
+    <section className="relative isolate overflow-hidden bg-cream-50 py-10 md:py-16">
       {/* Soft background washes, kept light so the headline leads. */}
       <div aria-hidden="true" className="absolute -left-48 top-32 -z-10 size-[26rem] rounded-full bg-lilac-100/60" />
       <div aria-hidden="true" className="absolute -right-52 -top-28 -z-10 size-[28rem] rounded-full bg-coral-100/60" />
 
-      <div className="fern-frame text-center">
-        <p className="text-h5 font-semibold text-coral-700 motion-safe:animate-wipe-in">
-          Welcome to Medical Global Academy
-        </p>
-        <h1 className="mx-auto mt-6 max-w-6xl text-display font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
-          <span className="block">
-            Master{' '}
-            <Accent typing>Oncology.</Accent>
-          </span>{' '}
-          {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
-          <span className="block">
-            Lead with <Accent>Confidence.</Accent>
-          </span>
-        </h1>
-        <p className="mx-auto mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
-          Explore accredited oncology courses for doctors and oncology courses for medical professionals —
-          fellowships, PG Diplomas and certificate programs in cancer care, delivered through flexible online
-          oncology courses for doctors and hybrid formats so you can learn without stepping away from practice.
-        </p>
+      <div className="fern-frame grid items-stretch gap-10 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[minmax(36rem,1fr)_minmax(0,540px)] xl:gap-14">
+        {/* @container: the course-type bar goes side by side only when this column is wide enough for it. */}
+        <div className="@container min-w-0">
+          <h1 className="mt-6 text-display font-medium text-fern-950 lg:text-h1 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+            <span className="block">
+              Master{' '}
+              <Accent typing>Oncology.</Accent>
+            </span>{' '}
+            {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
+            <span className="block">
+              Lead with <Accent>Confidence.</Accent>
+            </span>
+          </h1>
+          <p className="mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
+            Explore accredited oncology courses for doctors and oncology courses for medical professionals —
+            fellowships, PG Diplomas and certificate programs in cancer care, delivered through flexible online
+            oncology courses for doctors and hybrid formats so you can learn without stepping away from practice.
+          </p>
 
-        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border border-fern-900/15 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(5_40_31/0.45)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] md:flex-row md:items-center md:justify-between md:rounded-full md:p-2 md:pl-6">
-          <nav aria-label="Browse courses by type" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
-            {courseTypeLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="rounded-full px-3 py-2 text-small font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-100"
+          <div className="mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border border-fern-900/15 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(5_40_31/0.45)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] @xl:flex-row @xl:items-center @xl:justify-between @xl:rounded-full @xl:p-2 @xl:pl-6">
+            <nav aria-label="Browse courses by type" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
+              {courseTypeLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="rounded-full px-3 py-2 text-small font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-100"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <PillLink to="/courses">Explore Courses</PillLink>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-2.5">
+            {heroTrust.map((item) => (
+              <li
+                key={item.label}
+                className={`inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white/80 px-4 py-2 text-small font-semibold text-fern-900 ${item.phoneFirst ? 'max-sm:-order-1' : ''}`}
               >
-                {link.label}
-              </Link>
+                <Icon path={item.icon} className="size-4 shrink-0" />
+                {item.label}
+              </li>
             ))}
-          </nav>
-          <PillLink to="/courses">Explore Courses</PillLink>
+          </ul>
         </div>
-        <ul className="mt-8 flex flex-wrap justify-center gap-2.5">
-          {heroTrust.map((item) => (
-            <li
-              key={item.label}
-              className={`inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white/80 px-4 py-2 text-small font-semibold text-fern-900 ${item.phoneFirst ? 'max-sm:-order-1' : ''}`}
-            >
-              <Icon path={item.icon} className="size-4 shrink-0" />
-              {item.label}
-            </li>
-          ))}
-        </ul>
 
-        <HeroCollage />
+        {/* The photo keeps its own 549:494 shape at every width: beside the text (lg up) it is centred against
+            the text column instead of being forced to that column's height, which cropped and zoomed it into
+            a tall strip. The WebP copies are the same photo, much lighter; browsers without WebP get the PNG.
+            TODO: the source is only 549px wide, so both WebP copies are upscaled. Replace it with a larger one. */}
+        <picture className="mx-auto block w-full max-w-xl motion-safe:animate-bloom motion-safe:[animation-delay:200ms] lg:max-w-none lg:self-center">
+          <source
+            type="image/webp"
+            srcSet="/hero-oncology-800.webp 800w, /hero-oncology-1200.webp 1200w"
+            sizes="(min-width: 1280px) 540px, (min-width: 1024px) 38vw, (min-width: 640px) 576px, calc(100vw - 2rem)"
+          />
+          <img
+            src="/oncology_research_awareness_549x494%20(1).png"
+            alt="A gloved doctor holding a magnifying glass over a cancer cell, beside a DNA strand, a pink awareness ribbon and a microscope"
+            width="549"
+            height="494"
+            fetchPriority="high"
+            className="aspect-[549/494] h-auto w-full rounded-[2rem] object-cover object-center shadow-paper"
+          />
+        </picture>
       </div>
     </section>
   )
 }
 
-function Tally({ end, suffix, start }) {
-  const [count, setCount] = useState(0)
-
-  useEffect(() => {
-    if (!start) return
-    const duration = prefersReducedMotion() ? 0 : 1800
-    let startTime = null
-    let frame
-
-    const tick = (time) => {
-      if (startTime === null) startTime = time
-      const progress = duration ? Math.min((time - startTime) / duration, 1) : 1
-      setCount(Math.round((1 - Math.pow(1 - progress, 3)) * end))
-      if (progress < 1) frame = requestAnimationFrame(tick)
-    }
-
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [start, end])
-
-  return (
-    <>
-      {count.toLocaleString('en-US')}
-      <span className="text-coral-300">{suffix}</span>
-    </>
-  )
-}
-
 function NumbersBand() {
-  const [ref, seen] = useSeenOnce(0.3)
-
   return (
     <section aria-label="Academy in numbers" className="bg-fern-900 text-cream-50">
       <div className="fern-frame">
         {/* dt before dd, as a description list needs; flex-col-reverse shows the figure on top. */}
-        <dl ref={ref} className="grid grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
             <div
               key={stat.label}
@@ -392,7 +343,8 @@ function NumbersBand() {
                 {stat.label}
               </dt>
               <dd className="text-stat font-medium tabular-nums text-cream-50">
-                <Tally end={stat.value} suffix={stat.suffix} start={seen} />
+                {stat.value.toLocaleString('en-US')}
+                <span className="text-coral-300">{stat.suffix}</span>
               </dd>
             </div>
           ))}
@@ -404,7 +356,7 @@ function NumbersBand() {
 
 function WhyBento() {
   return (
-    <section aria-labelledby="why-heading" className="bg-cream-50 py-20 md:py-28 lg:py-36">
+    <section aria-labelledby="why-heading" className="bg-cream-50 py-14 md:py-20">
       <div className="fern-frame">
         {/* One centred column, the same rhythm as the other MGA specialty sites: kicker and heading, the
             intro under them, then badges and the button. A side-by-side split left the short heading
@@ -437,17 +389,17 @@ function WhyBento() {
           </div>
         </Unveil>
 
-        {/* Six cards, one design: same soft cream card, border, icon and text colours. Even grid, equal
+        {/* Six cards, one design: same compact white card, border, icon and text colours. Even grid, equal
             heights per row (3 × 2 on desktop, 2 columns on tablet, 1 on phones). */}
         <div className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-5">
           {features.map((feature, index) => (
             <Unveil key={feature.title} effect="scale" delay={index * 70} className="h-full">
-              <article className="group/tile flex h-full flex-col rounded-[1.75rem] border border-cream-200 bg-cream-100 p-6 transition-[translate,box-shadow,border-color] duration-300 md:p-8 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
-                  <Icon path={feature.icon} className="size-6" />
+              <article className="group/tile flex h-full flex-col rounded-2xl border border-cream-200 bg-white p-5 shadow-card transition-[translate,box-shadow,border-color] duration-300 md:p-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[0.75rem] bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
+                  <Icon path={feature.icon} className="size-5" />
                 </span>
-                <h3 className="mt-6 text-h4 font-medium text-balance text-fern-950">{feature.title}</h3>
-                <p className="mt-3 leading-relaxed text-bark-600">{feature.description}</p>
+                <h3 className="mt-4 text-h5 font-medium text-balance text-fern-950">{feature.title}</h3>
+                <p className="mt-2 text-small leading-relaxed text-bark-600">{feature.description}</p>
               </article>
             </Unveil>
           ))}
@@ -457,8 +409,8 @@ function WhyBento() {
   )
 }
 
-// Tracks which ways the carousel can still scroll, and scrolls it by one card.
-function useCourseRail(itemCount) {
+// Tracks which ways a carousel can still scroll, and scrolls it by one card (Courses and Hospitals).
+function useHorizontalRail(itemCount) {
   const railRef = useRef(null)
   const [canScroll, setCanScroll] = useState({ back: false, forward: false })
 
@@ -571,7 +523,7 @@ const COURSE_AUTOPLAY_MS = 8000
 const PHONE_QUERY = '(max-width: 39.99rem)'
 
 // Phones only: moves the rail one card along every 8 seconds, back to the first card after the last.
-// The timer restarts whenever the rail moves (arrows, swipe, drag, keys, or autoplay itself), so a
+// The timer restarts whenever the rail moves (swipe, drag, keys, or autoplay itself), so a
 // manual change gives the new card its full 8 seconds, as with the testimonials. It waits while a
 // finger or mouse is down on the rail, while a mouse hovers it, and while it has keyboard focus.
 // Off for prefers-reduced-motion, and off at tablet/desktop widths.
@@ -716,7 +668,7 @@ function CourseCarousel() {
   // Below the fold: the list downloads after the page has loaded, so it does not delay the hero.
   const { status, courses } = useOncologyCourses({ afterLoad: true })
   const featured = getFeaturedCourses(courses)
-  const { railRef, canScroll, scrollRail, dragHandlers } = useCourseRail(status === 'ready' ? featured.length : 0)
+  const { railRef, dragHandlers } = useHorizontalRail(status === 'ready' ? featured.length : 0)
   useRailAutoplay(railRef, status === 'ready' && featured.length > 1)
 
   // The Courses page explains a failed load, so Home just leaves this section out.
@@ -725,7 +677,7 @@ function CourseCarousel() {
   const slideClass = 'w-[86%] shrink-0 snap-start sm:w-[58%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]'
 
   return (
-    <section aria-labelledby="courses-heading" className="rounded-t-[3rem] bg-cream-100 py-20 md:rounded-t-[5rem] md:py-28">
+    <section aria-labelledby="courses-heading" className="rounded-t-[3rem] bg-cream-100 pb-8 pt-14 md:rounded-t-[5rem] md:pb-10 md:pt-20">
       <div className="fern-frame">
         <div className="flex flex-col items-center gap-6">
           <Unveil effect="left" className="w-full">
@@ -737,21 +689,19 @@ function CourseCarousel() {
               for doctors such as Surgical Oncology, Hemato-Oncology and Medical Oncology fellowships.
             </p>
           </Unveil>
-          {status === 'ready' && (
-            <div className="flex gap-3">
-              <RailArrow label="Previous courses" path={backArrowPath} disabled={!canScroll.back} onClick={() => scrollRail(-1)} />
-              <RailArrow label="Next courses" path={arrowPath} disabled={!canScroll.forward} onClick={() => scrollRail(1)} />
-            </div>
-          )}
         </div>
 
+        {/* Scrolling clips at the padding edge, so the padding leaves room for the cards' shadows and the
+            negative margins cancel it out. scroll-pl matches pl, so cards still snap to the same place.
+            The mask fades the outer 12px, or the shadow of the next hidden card shows as a hard edge there;
+            it is off during keyboard focus because it would hide the focus outline. */}
         <ul
           ref={railRef}
           tabIndex={0}
           aria-label="Featured oncology courses, scroll sideways for more"
           aria-busy={status === 'loading'}
           {...(status === 'ready' ? dragHandlers : {})}
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto touch-pan-y pb-4 pr-2 pt-1 select-none"
+          className="no-scrollbar -ml-4 -mr-4 mt-8 flex snap-x snap-mandatory scroll-pl-4 gap-6 overflow-x-auto touch-pan-y pb-8 pl-4 pr-6 pt-5 select-none sm:-ml-6 sm:scroll-pl-6 sm:pl-6 sm:mask-[linear-gradient(to_right,transparent,black_12px,black_calc(100%-12px),transparent)] sm:focus-visible:mask-none"
         >
           {status === 'loading'
             ? Array.from({ length: 3 }, (_, index) => (
@@ -767,7 +717,7 @@ function CourseCarousel() {
         </ul>
 
         {status === 'ready' && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-2 flex justify-center">
             <PillLink to="/courses" variant="pill-fern">
               View All {courses.length} Courses
             </PillLink>
@@ -780,7 +730,7 @@ function CourseCarousel() {
 
 function PathwayTimeline() {
   return (
-    <section aria-labelledby="pathway-heading" className="bg-cream-100 pb-20 pt-8 md:pb-32">
+    <section aria-labelledby="pathway-heading" className="bg-cream-100 pb-14 pt-10 md:pb-24">
       <div className="fern-frame">
         <Unveil>
           <SectionTitle id="pathway-heading" kicker="Your Pathway" align="text-left lg:text-center">
@@ -907,7 +857,7 @@ function CredentialsStrip() {
   if (items.length === 0) return null
 
   return (
-    <section id="accreditation" aria-labelledby="accreditation-heading" className="overflow-hidden bg-lilac-100 py-20 md:py-28">
+    <section id="accreditation" aria-labelledby="accreditation-heading" className="overflow-hidden bg-lilac-100 py-14 md:py-20">
       <div className="fern-frame">
         <Unveil className="mx-auto max-w-3xl text-center">
           <SectionTitle id="accreditation-heading" kicker="Accreditation" align="text-center">
@@ -953,7 +903,7 @@ function CredentialsStrip() {
 
 function FacultyPortraits() {
   return (
-    <section aria-labelledby="faculty-heading" className="bg-cream-50 py-20 md:py-28">
+    <section aria-labelledby="faculty-heading" className="bg-cream-50 py-14 md:py-20">
       <div className="fern-frame">
         <SectionTitle id="faculty-heading" kicker="The people teaching you" align="text-center">
           Meet Our Faculty
@@ -972,89 +922,122 @@ function FacultyPortraits() {
   )
 }
 
-// A rounded rectangle, not a pill. The radii are in px because the fern theme turns the radius tokens
-// (rounded-sm, -md, -xl) into pills or large curves. Phones get 10px padding round the plate for a
-// slightly taller card; tablet and desktop 8px. The name stays on one line in the moving strip; in
-// the still, wrapped reduced-motion list a long name may wrap instead of running off a phone screen.
-const hospitalChipClass =
-  'inline-flex items-center gap-3 whitespace-nowrap text-balance rounded-[12px] border border-fern-900/10 bg-white py-2.5 pl-2.5 pr-4 motion-reduce:whitespace-normal sm:py-2 sm:pl-2 text-h6 font-medium text-fern-900'
+const hospitalCardClass =
+  'flex h-full flex-col items-center gap-3 rounded-2xl border border-cream-200 bg-white p-4 text-center shadow-card'
 
-// Every card starts with the same 80×40 plate, whatever the logo's shape. Its padding leaves
-// HospitalLogo's 68×32 logo area (LOGO_BOX there), so a wide logo is 68px across, a square one 32px tall.
-const hospitalPlateClass = 'grid h-10 w-20 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1'
+// Every card has the same 112×56 plate, whatever the logo's shape. Its padding leaves HospitalLogo's
+// 104×48 logo area (LOGO_BOX there). The radius is in px because the fern theme turns the radius
+// tokens (rounded-sm, -md, -xl) into pills or large curves.
+const hospitalPlateClass = 'grid h-14 w-28 shrink-0 place-items-center overflow-hidden rounded-[12px] p-1'
+
+// Three lines of room for every name, so all cards are the same height, the logos line up, and nothing
+// jumps when the skeleton is replaced. The few longer names are cut with an ellipsis (full name on hover).
+const hospitalNameClass = 'grid min-h-[3lh] w-full place-items-center text-h6 font-medium text-fern-900'
+
+// Two cards across on phones, up to five on wide screens. The minimum keeps the plate whole on the
+// narrowest phones.
+const hospitalSlideClass =
+  'w-[calc((100%-0.75rem)/2)] min-w-36 shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-[calc((100%-4rem)/5)]'
 
 // The plate shows the hospital's logo, or its initial when there is no logo or the image fails to
 // load (several logos are hot-linked from the hospitals' own sites). Until the logo is ready the
 // plate stays plain white: no placeholder effect to clear.
-function HospitalChip({ hospital }) {
+function HospitalCard({ hospital }) {
   const [logoFailed, setLogoFailed] = useState(false)
   const showLogo = hospital.logo && !logoFailed
 
   return (
-    <span className={hospitalChipClass}>
+    <div className={hospitalCardClass}>
       <span
         aria-hidden="true"
-        className={`${hospitalPlateClass} ${showLogo ? 'bg-white ring-1 ring-fern-900/15' : 'bg-fern-100 font-bold'}`}
+        className={`${hospitalPlateClass} ${showLogo ? 'bg-white' : 'bg-fern-100 text-h4 font-bold text-fern-900'}`}
       >
         {showLogo ? <HospitalLogo src={hospital.logo} onError={() => setLogoFailed(true)} /> : hospital.name[0]}
       </span>
-      {hospital.name}
-    </span>
-  )
-}
-
-// Same chips, empty, while the list loads, so the section keeps its height and nothing jumps.
-const SKELETON_NAME_WIDTHS = ['w-40', 'w-28', 'w-48', 'w-32', 'w-44', 'w-36', 'w-28', 'w-40']
-
-function HospitalStripSkeleton() {
-  return (
-    <div className="flex gap-2 overflow-hidden motion-safe:animate-pulse">
-      <span className="sr-only">Loading hospitals…</span>
-      {SKELETON_NAME_WIDTHS.map((width, index) => (
-        <span key={index} aria-hidden="true" className={`${hospitalChipClass} shrink-0`}>
-          <span className={`${hospitalPlateClass} bg-fern-100`} />
-          <span className={`h-3 rounded-full bg-fern-100 ${width}`} />
-        </span>
-      ))}
+      <span className={hospitalNameClass} title={hospital.name}>
+        <span className="line-clamp-3 text-balance">{hospital.name}</span>
+      </span>
     </div>
   )
 }
 
-// About 7s per hospital, so the strip moves at the same pace however many hospitals the API returns
-// (~45px/s, the pace of the other MGA specialty sites). LoopStrip's `seconds` is one full loop, which
-// moves the strip through three copies of the list (half of its six copies), hence the 3.
-const SECONDS_PER_HOSPITAL = 7
-const COPIES_PER_LOOP = 3
+// The same card, empty, while the list loads, so the section keeps its height and nothing jumps.
+function HospitalCardSkeleton() {
+  return (
+    <div aria-hidden="true" className={`${hospitalCardClass} motion-safe:animate-pulse`}>
+      <span className={`${hospitalPlateClass} bg-fern-100`} />
+      <span className={hospitalNameClass}>
+        <span className="h-3 w-24 rounded-full bg-fern-100" />
+      </span>
+    </div>
+  )
+}
 
-function HospitalStrip() {
+function HospitalCarousel() {
   // Fetched after the first render, so the rest of the page never waits for it.
   const { hospitals, loading: listLoading } = useHospitals()
-  // The logos are hot-linked from each hospital's site, some of them hundreds of KB, and every chip
-  // starts loading its logo as soon as it renders. So the chips render (and the logos download) only
-  // once the strip is about a screen away; until then it shows the skeleton.
+  // The logos are hot-linked from each hospital's site, some of them hundreds of KB, and every card
+  // starts loading its logo as soon as it renders. So the cards render (and the logos download) only
+  // once the section is about a screen away; until then it shows the skeleton.
   const [sectionRef, nearView] = useSeenOnce(0, '800px 0px')
   const loading = listLoading || !nearView
+  const { railRef, canScroll, scrollRail, dragHandlers } = useHorizontalRail(loading ? 0 : hospitals.length)
 
   return (
-    <section ref={sectionRef} aria-labelledby="hospitals-heading" aria-busy={loading} className="bg-cream-100 py-16 md:py-20">
-      <h2 id="hospitals-heading" className="text-center text-h3 font-medium text-fern-950">
-        Our Hospital Network
-      </h2>
-      {/* Full-width strip that keeps moving (pauses on hover), as on the other MGA specialty sites. No
-          fade, mask or blur at the edges: a card there is simply cut off by the screen edge. With
-          reduced motion it is a still, wrapped list instead (LoopStrip). */}
-      <div className="mt-10">
-        {loading ? (
-          <HospitalStripSkeleton />
-        ) : (
-          <LoopStrip
-            items={hospitals}
-            itemKey={(hospital) => hospital.name}
-            seconds={Math.round(hospitals.length * SECONDS_PER_HOSPITAL * COPIES_PER_LOOP)}
-            gapClass="gap-2 pr-2"
-            renderChip={(hospital) => <HospitalChip hospital={hospital} />}
-          />
-        )}
+    <section ref={sectionRef} aria-labelledby="hospitals-heading" className="bg-cream-100 py-12 md:py-16">
+      <div className="fern-frame">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-br from-cream-50 to-fern-50 px-4 py-10 sm:px-6 md:px-10 md:py-14">
+          {/* The Hero's soft background washes, sized for this card. */}
+          <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-64 rounded-full bg-lilac-100/60 md:size-80" />
+          <div aria-hidden="true" className="absolute -bottom-28 -right-24 -z-10 size-64 rounded-full bg-coral-100/60 md:size-80" />
+
+          <SectionTitle id="hospitals-heading" kicker="Our Partners" align="text-center">
+            Our <Accent>Hospital</Accent> Network
+          </SectionTitle>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lead leading-relaxed text-bark-600">
+            Learn from leading hospitals and healthcare institutions.
+          </p>
+
+          {loading && <p className="sr-only">Loading hospitals…</p>}
+          {/* Arrows either side of the rail; on phones they sit under it, so the cards get the full width.
+              The rail's py-8 is room for the card shadows, which it would otherwise cut off. */}
+          <div className="mt-2 grid grid-cols-2 items-center gap-x-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:-mb-4 sm:gap-x-4 md:mt-4">
+            <RailArrow
+              label="Previous hospitals"
+              path={backArrowPath}
+              disabled={loading || !canScroll.back}
+              onClick={() => scrollRail(-1)}
+              className="row-start-2 size-13 justify-self-end sm:col-start-1 sm:row-start-1"
+            />
+            <ul
+              ref={railRef}
+              tabIndex={0}
+              aria-label="Partner hospitals, scroll sideways for more"
+              aria-busy={loading}
+              {...(loading ? {} : dragHandlers)}
+              className="no-scrollbar col-span-2 row-start-1 flex snap-x snap-mandatory gap-3 overflow-x-auto touch-pan-y py-8 select-none sm:col-span-1 sm:col-start-2 sm:gap-4"
+            >
+              {loading
+                ? Array.from({ length: 5 }, (_, index) => (
+                    <li key={index} className={hospitalSlideClass}>
+                      <HospitalCardSkeleton />
+                    </li>
+                  ))
+                : hospitals.map((hospital) => (
+                    <li key={hospital.name} className={hospitalSlideClass}>
+                      <HospitalCard hospital={hospital} />
+                    </li>
+                  ))}
+            </ul>
+            <RailArrow
+              label="Next hospitals"
+              path={arrowPath}
+              disabled={loading || !canScroll.forward}
+              onClick={() => scrollRail(1)}
+              className="row-start-2 size-13 justify-self-start sm:col-start-3 sm:row-start-1"
+            />
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -1110,7 +1093,7 @@ function QuoteSlider() {
   const pad = (n) => String(n).padStart(2, '0')
 
   return (
-    <section aria-labelledby="testimonials-heading" className="bg-fern-50 py-20 md:py-28">
+    <section aria-labelledby="testimonials-heading" className="bg-fern-50 py-14 md:py-20">
       <div className="fern-frame">
         <div
           role="group"
@@ -1235,17 +1218,25 @@ function QuoteSlider() {
 
 function FaqPanel() {
   return (
-    <section aria-labelledby="faq-heading" className="bg-cream-50 py-20 md:py-28">
+    <section aria-labelledby="faq-heading" className="bg-cream-50 py-14 md:py-20">
       <div className="fern-frame grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="relative isolate lg:sticky lg:top-28 lg:self-start">
+          {/* Faded award ribbon behind the heading: decoration only, like the Hero's soft washes. */}
+          <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-12 -z-10 text-cream-200 opacity-70 lg:-left-24">
+            <Icon path={ribbonPath} className="size-64 -rotate-12 lg:size-80" strokeWidth={1} />
+          </div>
           <SectionTitle id="faq-heading" kicker="Good to know">
-            Frequently Asked Questions
+            {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
+            <span className="block">Frequently</span>{' '}
+            <span className="block">
+              <Accent>Asked Questions</Accent>
+            </span>
           </SectionTitle>
+          <p className="mt-6 max-w-md text-lead leading-relaxed text-bark-600">
+            Find quick answers to common queries about our oncology courses.
+          </p>
         </div>
-        {/* FaqSection drops its own top and bottom rules inside this frame. */}
-        <div className="rounded-[1.75rem] border border-cream-200 bg-white px-6 sm:px-10 [&>div]:max-w-none [&>div]:border-y-0">
-          <FaqSection faqs={homeFaqs} />
-        </div>
+        <FaqSection faqs={homeFaqs} variant="cards" />
       </div>
     </section>
   )
@@ -1253,21 +1244,21 @@ function FaqPanel() {
 
 function ClosingCard() {
   return (
-    <section aria-labelledby="cta-heading" className="bg-cream-50 pb-20 md:pb-28">
+    <section aria-labelledby="cta-heading" className="bg-cream-50 pb-14 md:pb-20">
       <div className="fern-frame">
         <Unveil effect="scale">
-          <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-linear-to-br from-fern-950 via-fern-800 to-fern-600 px-6 py-16 text-center text-cream-50 md:rounded-[4rem] md:px-16 md:py-24">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-br from-fern-950 via-fern-800 to-fern-600 px-6 py-12 text-center text-cream-50 md:rounded-[3rem] md:px-12 md:py-16">
             <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-coral-500/80" />
             <div aria-hidden="true" className="absolute -bottom-28 -left-16 -z-10 size-72 rounded-full bg-lilac-300/25" />
             <h2 id="cta-heading" className="mx-auto max-w-3xl text-h2 font-medium">
               Ready to Deepen Your Oncology Knowledge?
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lead leading-relaxed text-cream-50">
+            <p className="mx-auto mt-4 max-w-xl text-lead leading-relaxed text-cream-50">
               Compare courses, or send us your question and we'll help you find the right fit among our oncology
               courses online.
             </p>
             {/* Equal-width buttons: full width (capped) when stacked on phones, side by side from 640px. */}
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row [&>a]:w-full [&>a]:max-w-xs sm:[&>a]:w-56">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row [&>a]:w-full [&>a]:max-w-xs sm:[&>a]:w-56">
               <PillLink to="/courses">Explore Courses</PillLink>
               <PillLink to="/contact" variant="pill-line-light">
                 Contact Us
@@ -1302,7 +1293,8 @@ export default function Home({ onClaimOffer }) {
       <div className="cv-auto">
         <CourseCarousel />
       </div>
-      <div className="cv-auto">
+      {/* Same background as Courses above: the 2px overlap hides the hairline between the two, including at 125%/150% display scaling. */}
+      <div className="cv-auto -mt-0.5">
         <PathwayTimeline />
       </div>
       <div className="cv-auto">
@@ -1312,7 +1304,7 @@ export default function Home({ onClaimOffer }) {
         <FacultyPortraits />
       </div>
       <div className="cv-auto">
-        <HospitalStrip />
+        <HospitalCarousel />
       </div>
       <div className="cv-auto">
         <QuoteSlider />

@@ -1,13 +1,13 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Info } from 'lucide-react'
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { OfferBanner } from '../components/ChristmasOfferBanner.jsx'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import { SearchBox, TypeFilter } from '../components/CourseFilters.jsx'
 import CoursesJsonLd from '../components/CoursesJsonLd.jsx'
 import FaqSection from '../components/FaqSection.jsx'
-import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
+import { Accent, Kicker, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
 import { isOfferCourse } from '../config/christmasOffer.js'
@@ -32,12 +32,12 @@ const PAGE_SIZE = 10
 const phonePath =
   'M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z'
 
-function CounsellorLink({ variant = 'pill-line' }) {
+function ContactLink({ variant = 'pill-line' }) {
   return (
-    <a href={`tel:${site.counsellorPhone.replace(/\s/g, '')}`} className={variant}>
+    <Link to="/contact" className={variant}>
       <Icon path={phonePath} className="size-4" />
-      Talk to Counsellor
-    </a>
+      Contact Us
+    </Link>
   )
 }
 
@@ -201,7 +201,7 @@ export default function Courses({ typeSlug, onClaimOffer }) {
       />
       <CoursesJsonLd courses={visibleCourses.slice(0, displayedCount)} />
 
-      <section className="relative overflow-hidden rounded-b-[3rem] bg-coral-100 pb-16 pt-20 md:rounded-b-[5rem] md:pb-24 md:pt-28">
+      <section className="relative overflow-hidden rounded-b-[3rem] bg-coral-100 pb-16 pt-10 md:rounded-b-[5rem] md:pb-24 md:pt-16">
         <div
           aria-hidden="true"
           className="absolute -right-24 -top-32 hidden size-56 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-coral-300/60 motion-safe:animate-morph lg:block"
@@ -321,7 +321,7 @@ export default function Courses({ typeSlug, onClaimOffer }) {
                       <button type="button" onClick={retry} className="pill-coral">
                         Try again
                       </button>
-                      <CounsellorLink />
+                      <ContactLink />
                     </>
                   }
                 >
@@ -330,7 +330,7 @@ export default function Courses({ typeSlug, onClaimOffer }) {
               )}
 
               {ready && courses.length === 0 && (
-                <CourseNotice title="No oncology courses right now" actions={<CounsellorLink variant="pill-coral" />}>
+                <CourseNotice title="No oncology courses right now" actions={<ContactLink variant="pill-coral" />}>
                   Please check back soon, or talk to a counsellor about upcoming courses.
                 </CourseNotice>
               )}
@@ -418,10 +418,7 @@ export default function Courses({ typeSlug, onClaimOffer }) {
                 </p>
               </div>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0 lg:flex-col">
-                <CounsellorLink variant="pill-coral" />
-                <PillLink to="/contact" variant="pill-line-light">
-                  Contact Us
-                </PillLink>
+                <ContactLink variant="pill-coral" />
               </div>
             </div>
           </Unveil>

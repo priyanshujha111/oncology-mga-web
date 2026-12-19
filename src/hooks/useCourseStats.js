@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react'
 import { loadCourseList } from '../data/oncologyCourseApi.js'
 
-// Shown if the course API cannot be reached (counts from the live list in November 2026).
-export const FALLBACK_STATS = { total: 507, fellowship: 396, certificate: 47, pgDiploma: 64 }
+// Shown if the course API cannot be reached and no counts came with the page (counts from the live list
+// on 19 December 2026). Keep these in step with the live catalogue.
+export const FALLBACK_STATS = { total: 551, fellowship: 438, certificate: 49, pgDiploma: 64 }
 
-// Computed once per page load and shared by every component that uses the hook.
+// Computed once and shared by every component that uses the hook. Prerendered pages arrive with the counts
+// made at build time (see seedCourseStats), so every visit to a deployment shows the same numbers and the
+// browser never downloads the course list for them.
 let cachedStats = null
 
-function countCourses(list) {
+export function seedCourseStats(stats) {
+  cachedStats = stats
+}
+
+export function countCourses(list) {
   const countType = (type) => list.filter((course) => String(course.type ?? '').trim().toLowerCase() === type).length
   return {
     total: list.length,

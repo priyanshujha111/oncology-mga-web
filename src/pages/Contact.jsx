@@ -1,54 +1,19 @@
 import { useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import FaqSection from '../components/FaqSection.jsx'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import EnquiryForm from '../components/EnquiryForm.jsx'
-import { Accent, Kicker, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
+import { Accent, Kicker, PillLink, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
 import { typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
-import { oncologyFaqs } from '../data/oncologyFaqs.js'
 import { courseTypeLinks, site, socialLinks } from '../data/site.js'
 
-const counsellorHref = `tel:${site.counsellorPhone.replace(/\s/g, '')}`
-const [emailName, emailDomain] = site.contact.email.split('@')
 const phonePath =
   'M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z'
 
-const contactOptions = [
-  {
-    title: 'Talk to Counsellor',
-    line: 'For guidance on choosing a course.',
-    value: site.counsellorPhone,
-    href: counsellorHref,
-    icon: 'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1 M9.5 10a3 3 0 100-6 3 3 0 000 6z M21 19v-1a4 4 0 00-3-3.87 M16 4.13a3 3 0 010 5.74',
-    look: 'bg-lilac-100',
-    disc: 'bg-fern-900 text-cream-50',
-  },
-  {
-    title: 'Phone',
-    line: 'For questions about the academy.',
-    value: site.contact.phone,
-    href: `tel:${site.contact.phone.replace(/\s/g, '')}`,
-    icon: phonePath,
-    look: 'bg-coral-100',
-    disc: 'bg-coral-500 text-fern-950',
-  },
-  {
-    title: 'Email',
-    line: 'Write to our support team.',
-    // Break after the @ (not mid-word) when the card is narrow
-    value: (
-      <>
-        {emailName}@<wbr />
-        {emailDomain}
-      </>
-    ),
-    href: `mailto:${site.contact.email}`,
-    icon: 'M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z M3 7l9 6 9-6',
-    look: 'bg-cream-200',
-    disc: 'bg-fern-700 text-cream-50',
-  },
-]
+// Layout only scrolls up when the path changes, and the link below points to this same page.
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
 
 // Restates the page intro and the FAQ answers; no new claims.
 const enquiryTopics = [
@@ -75,41 +40,6 @@ const accreditationNumbers = [
   { label: 'CPD provider no.', value: 'PDCD1106' },
   { label: 'ACTD accreditation no.', value: 'GNA452N' },
 ]
-
-function ContactOptions() {
-  return (
-    <section aria-labelledby="details-heading" className="pt-14 md:pt-20">
-      <div className="fern-frame">
-        <h2 id="details-heading" className="sr-only">
-          Contact details
-        </h2>
-        <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
-          {contactOptions.map((option, index) => (
-            <li key={option.title} className="min-w-0">
-              <Unveil effect="scale" delay={index * 90} className="h-full">
-                <a
-                  href={option.href}
-                  className={`group/option flex h-full flex-col rounded-[2.5rem] p-7 transition-shadow duration-300 hover:shadow-stamp lg:p-9 ${option.look}`}
-                >
-                  <span
-                    className={`grid size-14 place-items-center rounded-full transition-transform duration-500 group-hover/option:rotate-[18deg] motion-reduce:transition-none ${option.disc}`}
-                  >
-                    <Icon path={option.icon} className="size-6" />
-                  </span>
-                  <span className="mt-8 text-h4 font-medium text-fern-950">{option.title}</span>
-                  <span className="mt-1 leading-relaxed text-bark-600">{option.line}</span>
-                  <span className="mt-4 font-bold text-fern-900 underline decoration-coral-500 [overflow-wrap:anywhere] decoration-2 underline-offset-4">
-                    {option.value}
-                  </span>
-                </a>
-              </Unveil>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
 
 function HelpColumn({ courses }) {
   const countByLabel = useMemo(() => {
@@ -201,8 +131,12 @@ function HelpColumn({ courses }) {
 
 export default function Contact() {
   const [searchParams] = useSearchParams()
+  const location = useLocation()
   const { courses } = useOncologyCourses()
-  const course = courses.find((item) => item.slug === searchParams.get('course'))
+  // Links pass the course as navigation state, so the URL stays a plain /contact. Old links with
+  // ?course= in the URL still work.
+  const courseSlug = location.state?.course || searchParams.get('course')
+  const course = courses.find((item) => item.slug === courseSlug)
 
   return (
     <>
@@ -213,7 +147,7 @@ export default function Contact() {
         robots="index, follow, max-image-preview:large"
       />
 
-      <section className="relative overflow-hidden rounded-b-[3rem] bg-fern-100 py-16 md:rounded-b-[5rem] md:py-24">
+      <section className="relative overflow-hidden rounded-b-[3rem] bg-fern-100 pb-16 pt-10 md:rounded-b-[5rem] md:pb-24 md:pt-16">
         <div
           aria-hidden="true"
           className="absolute -right-24 -top-32 hidden size-56 rounded-[58%_42%_47%_53%/46%_56%_44%_54%] bg-fern-300/60 motion-safe:animate-morph lg:block"
@@ -232,8 +166,6 @@ export default function Contact() {
           </p>
         </div>
       </section>
-
-      <ContactOptions />
 
       <div className="fern-frame grid gap-6 py-14 md:py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-8">
         <section aria-labelledby="form-heading" className="min-w-0 lg:sticky lg:top-28 lg:self-start">
@@ -266,17 +198,6 @@ export default function Contact() {
         <HelpColumn courses={courses} />
       </div>
 
-      <section aria-labelledby="contact-faq-heading" className="rounded-[3rem] bg-cream-100 py-20 md:rounded-[5rem] md:py-28">
-        <div className="fern-frame grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionTitle id="contact-faq-heading" kicker="Good to know">
-              Frequently Asked Questions
-            </SectionTitle>
-          </div>
-          <FaqSection faqs={oncologyFaqs} />
-        </div>
-      </section>
-
       <section aria-labelledby="contact-cta-heading" className="py-20 md:py-28">
         <div className="fern-frame">
           <Unveil effect="scale">
@@ -293,10 +214,10 @@ export default function Contact() {
               </div>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0 lg:flex-col">
                 <PillLink to="/courses">Explore Courses</PillLink>
-                <a href={counsellorHref} className="pill-line-light">
+                <Link to="/contact" onClick={scrollToTop} className="pill-line-light">
                   <Icon path={phonePath} className="size-4" />
-                  Talk to Counsellor
-                </a>
+                  Contact Us
+                </Link>
               </div>
             </div>
           </Unveil>

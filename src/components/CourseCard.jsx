@@ -27,9 +27,9 @@ export default function CourseCard({ course, onClaimOffer }) {
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
-    <article className="group/course @container h-full rounded-[2rem] border-2 border-cream-200 bg-white transition-[border-color,box-shadow] duration-300 hover:border-fern-900 hover:shadow-stamp">
+    <article className="group/course @container h-full rounded-[1rem] border border-cream-200 bg-white shadow-card transition-[translate,border-color,box-shadow] duration-300 hover:border-fern-900 hover:shadow-paper lg:hover:-translate-y-1 motion-reduce:transition-none">
       <div className="flex h-full flex-col p-2 @xl:flex-row">
-        <div className="relative aspect-[776/450] shrink-0 overflow-hidden rounded-[1.5rem] @xl:aspect-auto @xl:min-h-60 @xl:w-2/5">
+        <div className="relative aspect-[776/450] shrink-0 overflow-hidden rounded-[0.5rem] @xl:aspect-auto @xl:min-h-60 @xl:w-2/5">
           {course.image && !imageFailed ? (
             <img
               src={course.image}
@@ -82,7 +82,8 @@ export default function CourseCard({ course, onClaimOffer }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
-              to={`/contact?course=${course.slug}`}
+              to="/contact"
+              state={{ course: course.slug }}
               aria-label={`Enquire: ${course.title}`}
               className="flex-1 whitespace-nowrap rounded-full bg-coral-100 px-4 py-3 sm:px-6 text-center text-small font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50 group-hover/course:bg-coral-500 hover:group-hover/course:bg-fern-900 @xl:flex-none"
             >
@@ -104,9 +105,9 @@ export default function CourseCard({ course, onClaimOffer }) {
 
 export function CourseCardSkeleton() {
   return (
-    <div aria-hidden="true" className="@container h-full rounded-[2rem] border-2 border-cream-200 bg-white motion-safe:animate-pulse">
+    <div aria-hidden="true" className="@container h-full rounded-[1rem] border border-cream-200 bg-white shadow-card motion-safe:animate-pulse">
       <div className="flex h-full flex-col p-2 @xl:flex-row">
-        <div className="aspect-[776/450] shrink-0 rounded-[1.5rem] bg-cream-200 @xl:aspect-auto @xl:min-h-60 @xl:w-2/5" />
+        <div className="aspect-[776/450] shrink-0 rounded-[0.5rem] bg-cream-200 @xl:aspect-auto @xl:min-h-60 @xl:w-2/5" />
         <div className="flex flex-1 flex-col p-5 @xl:px-7 @xl:py-5">
           <div className="h-7 w-3/4 rounded-full bg-cream-200" />
           <div className="mt-4 flex-1 space-y-2.5">
