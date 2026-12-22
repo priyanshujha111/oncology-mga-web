@@ -409,8 +409,11 @@ function WhyBento() {
   )
 }
 
-// Tracks which ways a carousel can still scroll, and scrolls it by one card (Courses and Hospitals).
-function useHorizontalRail(itemCount) {
+// Tracks which ways a carousel can still scroll, and scrolls it on arrow clicks (Courses and Hospitals).
+// By default an arrow moves one card and stops at the ends. `byPage` moves by every card that fits in
+// view instead (5 on desktop, fewer on smaller screens); `loop` makes the arrows wrap from the last
+// card back to the first and from the first to the last.
+function useHorizontalRail(itemCount, { byPage = false, loop = false } = {}) {
   const railRef = useRef(null)
   const [canScroll, setCanScroll] = useState({ back: false, forward: false })
 
@@ -439,7 +442,16 @@ function useHorizontalRail(itemCount) {
 
   const scrollRail = (direction) => {
     const rail = railRef.current
-    rail.scrollBy({ left: direction * cardStep(rail), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    const behavior = prefersReducedMotion() ? 'auto' : 'smooth'
+    const step = cardStep(rail)
+    // Whole cards in view; the gap after the last one is added so a row that fits exactly counts in full.
+    const perPage = byPage
+      ? Math.max(1, Math.floor((rail.clientWidth + parseFloat(getComputedStyle(rail).columnGap)) / step + 0.05))
+      : 1
+    const maxScroll = rail.scrollWidth - rail.clientWidth
+    if (loop && direction > 0 && rail.scrollLeft >= maxScroll - 4) return rail.scrollTo({ left: 0, behavior })
+    if (loop && direction < 0 && rail.scrollLeft <= 4) return rail.scrollTo({ left: maxScroll, behavior })
+    rail.scrollBy({ left: direction * perPage * step, behavior })
   }
 
   // Swipe (touch) and click-and-drag (mouse) both move the rail under the pointer and, on release,
@@ -981,7 +993,12 @@ function HospitalCarousel() {
   // once the section is about a screen away; until then it shows the skeleton.
   const [sectionRef, nearView] = useSeenOnce(0, '800px 0px')
   const loading = listLoading || !nearView
-  const { railRef, canScroll, scrollRail, dragHandlers } = useHorizontalRail(loading ? 0 : hospitals.length)
+  const { railRef, canScroll, scrollRail, dragHandlers } = useHorizontalRail(loading ? 0 : hospitals.length, {
+    byPage: true,
+    loop: true,
+  })
+  // The arrows wrap around, so they are only off while loading or when every card already fits.
+  const arrowsOff = loading || !(canScroll.back || canScroll.forward)
 
   return (
     <section ref={sectionRef} aria-labelledby="hospitals-heading" className="bg-cream-100 py-12 md:py-16">
@@ -1005,7 +1022,7 @@ function HospitalCarousel() {
             <RailArrow
               label="Previous hospitals"
               path={backArrowPath}
-              disabled={loading || !canScroll.back}
+              disabled={arrowsOff}
               onClick={() => scrollRail(-1)}
               className="row-start-2 size-13 justify-self-end sm:col-start-1 sm:row-start-1"
             />
@@ -1032,7 +1049,7 @@ function HospitalCarousel() {
             <RailArrow
               label="Next hospitals"
               path={arrowPath}
-              disabled={loading || !canScroll.forward}
+              disabled={arrowsOff}
               onClick={() => scrollRail(1)}
               className="row-start-2 size-13 justify-self-start sm:col-start-3 sm:row-start-1"
             />
