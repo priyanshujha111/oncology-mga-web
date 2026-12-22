@@ -107,6 +107,13 @@
   --color-bark-900: #1c2a25;
   --color-bark-600: #4f5d57;
 
+  /* Home hero only: fern green + maroon headline, orange call to action, pale lavender ground. */
+  --color-maroon-700: #8e1b2e;
+  --color-ember-500: #f27a1a;
+  --color-ember-600: #d9650b;
+  --color-haze-50: #f7f6fc;
+  --color-navy-600: #46506a;
+
   --shadow-stamp: 7px 7px 0 #0a3f32;
   --shadow-stamp-coral: 7px 7px 0 #e85f40;
   --shadow-paper: 0 22px 40px -22px rgb(7 44 35 / 0.45);
@@ -379,6 +386,11 @@
 
 @utility pill-coral {
   @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-7 py-3.5 text-button font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50;
+}
+
+/* Home hero call to action. */
+@utility pill-ember {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember-500 px-7 py-3.5 text-button font-bold text-fern-950 transition-colors duration-300 hover:bg-fern-900 hover:text-cream-50;
 }
 
 @utility pill-fern {

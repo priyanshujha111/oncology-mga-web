@@ -36,11 +36,18 @@ const backArrowPath = 'M19 12H5 M11 6l-6 6 6 6'
 
 // phoneFirst: on phones (below sm) these chips move to the top of the list.
 const heroTrust = [
-  { label: 'CPD Accredited', icon: shieldCheckPath, phoneFirst: true },
-  { label: 'Specialist-led Faculty', icon: peoplePath },
+  {
+    label: 'CPD Accredited',
+    icon: shieldCheckPath,
+    phoneFirst: true,
+    href: 'https://directory.cpdstandards.com/providers/medical-global-academy/',
+  },
   { label: 'Online & Hybrid', icon: 'M3 5h18v11H3z M8 20h8 M12 16v4', phoneFirst: true },
-  { label: 'Case-based Learning', icon: clipboardPath },
 ]
+
+// The hero banner: the graphic sits on its right half and its left half fades to white, so it can
+// sit behind the text column and bleed off the right edge of the screen.
+const heroImage = '/WhatsApp%20Image%202026-12-21%20at%203.59.47%20PM.jpeg'
 
 // TODO: confirm the faculty, curriculum and guideline claims below with the academic team.
 const features = [
@@ -253,76 +260,120 @@ function prefersReducedMotion() {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream-50 py-10 md:py-16">
-      {/* Soft background washes, kept light so the headline leads. */}
-      <div aria-hidden="true" className="absolute -left-48 top-32 -z-10 size-[26rem] rounded-full bg-lilac-100/60" />
-      <div aria-hidden="true" className="absolute -right-52 -top-28 -z-10 size-[28rem] rounded-full bg-coral-100/60" />
+    <section className="relative isolate overflow-hidden bg-haze-50 pt-10 md:pt-16 xl:flex xl:items-center xl:py-8">
+      {/* One soft lavender wash bleeding in from the bottom-left corner: decoration only. */}
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-56 -left-56 -z-10 size-144 rounded-full bg-lilac-300/45 blur-3xl"
+      />
 
-      <div className="fern-frame grid items-stretch gap-10 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[minmax(36rem,1fr)_minmax(0,540px)] xl:gap-14">
+      <div className="fern-frame relative z-10 grid gap-10 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         {/* @container: the course-type bar goes side by side only when this column is wide enough for it. */}
         <div className="@container min-w-0">
-          <h1 className="mt-6 text-display font-medium text-fern-950 lg:text-h1 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
+          <h1 className="text-h1 leading-[1.14] font-bold text-fern-900 sm:text-display sm:leading-[1.14] lg:text-h1 lg:leading-[1.14] motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
             <span className="block">
               Master{' '}
-              <Accent typing>Oncology.</Accent>
+              <Accent tone="text-maroon-700" typing>
+                Oncology.
+              </Accent>
             </span>{' '}
             {/* The space keeps the two lines apart in the heading's text (search results, screen readers). */}
             <span className="block">
-              Lead with <Accent>Confidence.</Accent>
+              Lead{' '}
+              <span className="relative inline-block">
+                with
+                {/* Orange swoosh under "with". */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 14"
+                  preserveAspectRatio="none"
+                  className="absolute bottom-[-0.1em] left-0 h-[0.2em] w-full text-ember-500"
+                >
+                  <path
+                    d="M3 10 C 28 3, 62 2, 97 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </span>{' '}
+              <Accent tone="text-maroon-700">Confidence.</Accent>
             </span>
           </h1>
-          <p className="mt-7 max-w-2xl text-lead leading-relaxed text-bark-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
-            Explore accredited oncology courses for doctors and oncology courses for medical professionals —
-            fellowships, PG Diplomas and certificate programs in cancer care, delivered through flexible online
-            oncology courses for doctors and hybrid formats so you can learn without stepping away from practice.
+          <p className="mt-7 max-w-xl text-lead leading-relaxed text-navy-600 motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]">
+            Explore accredited oncology courses for doctors and medical professionals — fellowships, PG Diplomas and
+            certificate programs in cancer care, delivered online and in hybrid formats so you can learn without
+            stepping away from practice.
           </p>
 
-          <div className="mt-10 flex max-w-3xl flex-col gap-3 rounded-[2rem] border border-fern-900/15 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(5_40_31/0.45)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] @xl:flex-row @xl:items-center @xl:justify-between @xl:rounded-full @xl:p-2 @xl:pl-6">
+          <div className="mt-10 flex max-w-2xl flex-col gap-3 rounded-4xl border border-fern-900/10 bg-white p-3 shadow-[0_20px_44px_-26px_rgb(23_27_60/0.35)] motion-safe:animate-bloom motion-safe:[animation-delay:320ms] @lg:flex-row @lg:items-center @lg:justify-between @lg:rounded-full @lg:p-2 @lg:pl-5">
             <nav aria-label="Browse courses by type" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
               {courseTypeLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="rounded-full px-3 py-2 text-small font-bold text-fern-900 transition-colors duration-300 hover:bg-fern-100"
+                  className="rounded-full px-3 py-2 text-small font-semibold text-navy-600 transition-colors duration-300 hover:bg-haze-50 hover:text-fern-900"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <PillLink to="/courses">Explore Courses</PillLink>
+            <PillLink to="/courses" variant="pill-ember">
+              Explore Courses
+            </PillLink>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-2.5">
-            {heroTrust.map((item) => (
-              <li
-                key={item.label}
-                className={`inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white/80 px-4 py-2 text-small font-semibold text-fern-900 ${item.phoneFirst ? 'max-sm:-order-1' : ''}`}
-              >
-                <Icon path={item.icon} className="size-4 shrink-0" />
-                {item.label}
-              </li>
-            ))}
+          <ul className="mt-8 flex max-w-2xl flex-wrap gap-2.5">
+            {heroTrust.map((item) => {
+              const pill =
+                'inline-flex items-center gap-2 rounded-full border border-fern-900/10 bg-white px-4 py-2 text-small font-semibold text-fern-900 shadow-[0_6px_16px_-10px_rgb(23_27_60/0.35)]'
+              const content = (
+                <>
+                  <Icon path={item.icon} className="size-4 shrink-0 text-ember-500" strokeWidth={2} />
+                  {item.label}
+                </>
+              )
+              return (
+                <li key={item.label} className={item.phoneFirst ? 'max-sm:-order-1' : ''}>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${pill} transition-colors duration-300 hover:border-ember-500/40 hover:text-maroon-700`}
+                    >
+                      {content}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <span className={pill}>{content}</span>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </div>
+        {/* Empty right column on xl+: the banner image below sits behind it and bleeds off the screen edge. */}
+        <div aria-hidden="true" className="hidden xl:block" />
+      </div>
 
-        {/* The photo keeps its own 549:494 shape at every width: beside the text (lg up) it is centred against
-            the text column instead of being forced to that column's height, which cropped and zoomed it into
-            a tall strip. The WebP copies are the same photo, much lighter; browsers without WebP get the PNG.
-            TODO: the source is only 549px wide, so both WebP copies are upscaled. Replace it with a larger one. */}
-        <picture className="mx-auto block w-full max-w-xl motion-safe:animate-bloom motion-safe:[animation-delay:200ms] lg:max-w-none lg:self-center">
-          <source
-            type="image/webp"
-            srcSet="/hero-oncology-800.webp 800w, /hero-oncology-1200.webp 1200w"
-            sizes="(min-width: 1280px) 540px, (min-width: 1024px) 38vw, (min-width: 640px) 576px, calc(100vw - 2rem)"
-          />
-          <img
-            src="/oncology_research_awareness_549x494%20(1).png"
-            alt="A gloved doctor holding a magnifying glass over a cancer cell, beside a DNA strand, a pink awareness ribbon and a microscope"
-            width="549"
-            height="494"
-            fetchPriority="high"
-            className="aspect-[549/494] h-auto w-full rounded-[2rem] object-cover object-center shadow-paper"
-          />
-        </picture>
+      {/* The banner is 1600×645: the graphic (DNA, cell, microscope, test tubes, ribbon) fills its right half,
+          x 800–1600, and its left half is a blank fade. The image is always right-anchored and its box is never
+          narrower than that 800:645 graphic, so object-cover only ever trims the blank half: nothing on the
+          right, top or bottom of the graphic is cut and its proportions are kept.
+          Below xl: a full-width strip under the text (phones show exactly the graphic half).
+          xl up: pinned to the right edge at the hero's full height, its width taken from that height at
+          800:645; the faded left edge is masked into the page background. */}
+      <div className="mt-10 motion-safe:animate-bloom motion-safe:[animation-delay:200ms] xl:absolute xl:inset-y-0 xl:right-0 xl:mt-0">
+        <img
+          src={heroImage}
+          alt="A cancer cell under a targeting reticle beside a DNA double helix, a pink awareness ribbon, a microscope and test tubes"
+          width="1600"
+          height="645"
+          fetchPriority="high"
+          className="aspect-[800/645] w-full object-cover object-right sm:aspect-[1000/645] md:aspect-[1200/645] xl:aspect-[800/645] xl:h-full xl:w-auto xl:max-w-none xl:[mask-image:linear-gradient(to_right,transparent,black_12%)]"
+        />
       </div>
     </section>
   )
