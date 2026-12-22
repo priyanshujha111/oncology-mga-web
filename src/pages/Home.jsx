@@ -356,22 +356,22 @@ function NumbersBand() {
 
 function WhyBento() {
   return (
-    <section aria-labelledby="why-heading" className="bg-cream-50 py-14 md:py-20">
+    <section aria-labelledby="why-heading" className="bg-cream-50 py-10 md:py-14">
       <div className="fern-frame">
         {/* One centred column, the same rhythm as the other MGA specialty sites: kicker and heading, the
             intro under them, then badges and the button. A side-by-side split left the short heading
             sitting low in a mostly empty column. */}
-        <Unveil className="mx-auto max-w-3xl text-center">
+        <Unveil className="mx-auto max-w-2xl text-center">
           <SectionTitle id="why-heading" kicker="Why Choose Us" align="text-center">
             Learn Oncology the Way <Accent>Specialists Teach It</Accent>
           </SectionTitle>
-          <p className="mx-auto mt-6 max-w-2xl text-lead leading-relaxed text-bark-600">
+          <p className="mx-auto mt-4 max-w-xl text-lead leading-relaxed text-bark-600">
             Medical Global Academy's oncology specialist courses are built for doctors who want real clinical
             confidence in cancer care, not just theory. As one of the more comprehensive oncology professional
             development courses available to MBBS graduates, our programs pair specialist-led teaching with
             tumour-board-style case discussions across diagnosis, staging and treatment planning.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <ul aria-label="Accreditations" className="flex flex-wrap justify-center gap-2">
               {['CPD', 'ACTD'].map((badge) => (
                 <li
@@ -389,21 +389,28 @@ function WhyBento() {
           </div>
         </Unveil>
 
-        {/* Six cards, one design: same compact white card, border, icon and text colours. Even grid, equal
-            heights per row (3 × 2 on desktop, 2 columns on tablet, 1 on phones). */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-5">
-          {features.map((feature, index) => (
-            <Unveil key={feature.title} effect="scale" delay={index * 70} className="h-full">
-              <article className="group/tile flex h-full flex-col rounded-2xl border border-cream-200 bg-white p-5 shadow-card transition-[translate,box-shadow,border-color] duration-300 md:p-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
-                <span className="grid size-10 shrink-0 place-items-center rounded-[0.75rem] bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
-                  <Icon path={feature.icon} className="size-5" />
-                </span>
-                <h3 className="mt-4 text-h5 font-medium text-balance text-fern-950">{feature.title}</h3>
-                <p className="mt-2 text-small leading-relaxed text-bark-600">{feature.description}</p>
+        {/* Six cards, one design: same white card, border, shadow, padding, icon and text colours, and no
+            per-card hover highlight. Even grid; grid rows stretch every card to the tallest in its row (3 × 2
+            on desktop, 2 columns on tablet, 1 on phones). The grid reveals as one block, so the cards never
+            sit at different sizes mid-animation. */}
+        <Unveil className="mt-10 md:mt-12">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {features.map((feature) => (
+              <article
+                key={feature.title}
+                className="group/tile flex h-full flex-col rounded-2xl border border-cream-200 bg-white p-5 shadow-card md:p-6"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/tile:-rotate-6 motion-reduce:transition-none">
+                    <Icon path={feature.icon} className="size-5" />
+                  </span>
+                  <h3 className="text-h5 font-medium text-balance text-fern-950">{feature.title}</h3>
+                </div>
+                <p className="mt-3 text-small leading-relaxed text-bark-600">{feature.description}</p>
               </article>
-            </Unveil>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Unveil>
       </div>
     </section>
   )
