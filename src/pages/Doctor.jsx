@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import DoctorCard from '../components/DoctorCard.jsx'
+import { FacultyCard } from '../components/DoctorCard.jsx'
 import { Accent, Kicker, PillLink, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
@@ -187,7 +187,7 @@ export default function Doctor() {
                   style={{ animationDelay: `${index * CARD_STAGGER_MS}ms` }}
                   className="motion-safe:animate-wipe-in"
                 >
-                  <DoctorCard doctor={doctor} />
+                  <FacultyCard doctor={doctor} headingLevel="h2" />
                 </li>
               ))}
             </ul>

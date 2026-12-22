@@ -39,20 +39,29 @@ export default function ValuesSection() {
           </SectionTitle>
         </Unveil>
 
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-5">
+        {/* auto-rows-fr: every card is as tall as the tallest, across rows too (2 × 2 on tablets, one per row
+            on phones), not just within a row. */}
+        {/* Four across from lg (2 × 2 from sm, one per row on phones). Known limit, chosen on purpose: between
+            1024 and 1279px a quarter-width card (149px inside its padding at 1024px) is narrower than the icon,
+            number and a heading like "Accessibility" in one row (~196px), so the longer headings run past the
+            card edge there. From 1280px up the row fits. */}
+        <ol className="mt-12 grid auto-rows-fr gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-5">
           {values.map((value, index) => (
             <li key={value.title}>
               <Unveil effect="scale" delay={index * 90} className="h-full">
-                <div className="group/value flex h-full flex-col rounded-[2rem] bg-white p-7 transition-shadow duration-300 hover:shadow-stamp lg:p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="grid size-12 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/value:rotate-[18deg] motion-reduce:transition-none md:size-14">
-                      <Icon path={value.icon} className="size-6" />
+                {/* No hover shadow: it drew a dark offset edge on whichever card the mouse was over, so one card
+                    looked different from the rest. The icon still turns on hover. */}
+                <div className="group/value flex h-full flex-col rounded-[2rem] bg-white p-7 lg:p-8">
+                  {/* Icon, number and heading in one row, centred together (flex items-center gap-3). */}
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-fern-900 text-cream-50 transition-transform duration-500 group-hover/value:rotate-[18deg] motion-reduce:transition-none">
+                      <Icon path={value.icon} className="size-5" />
                     </span>
-                    <span aria-hidden="true" className="text-h2 font-medium tabular-nums text-coral-500">
+                    <span aria-hidden="true" className="shrink-0 text-h4 font-medium tabular-nums text-coral-500">
                       {String(index + 1).padStart(2, '0')}
                     </span>
+                    <h3 className="text-h5 font-medium text-fern-950">{value.title}</h3>
                   </div>
-                  <h3 className="mt-8 text-h4 font-medium text-fern-950">{value.title}</h3>
                   <p className="mt-3 text-body leading-relaxed text-bark-600">{value.description}</p>
                 </div>
               </Unveil>

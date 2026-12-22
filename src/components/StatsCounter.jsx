@@ -12,31 +12,43 @@ const CARDS = [
 const cardClass =
   'relative h-full overflow-hidden rounded-[1.5rem] border border-cream-50/10 bg-cream-50/5 p-4 backdrop-blur-md sm:p-6'
 
+// Icon badge and number side by side in one row, centred together, label below across the card. A
+// two-column grid rather than a wrapper around the badge and number, so dd and dt stay direct children of
+// the card (valid <dl> markup). On phones the badge and gap are a little smaller so "552+" fits in a
+// 320px-wide screen's half-width card.
+const rowClass = 'grid grid-cols-[auto_minmax(0,1fr)] content-start items-center gap-x-2 sm:gap-x-3'
+const badgeClass = 'grid size-8 place-items-center rounded-[0.75rem] sm:size-10'
+
 // The number is plain text, shown as it is from the first render.
 function StatCard({ label, Icon, value }) {
   return (
     <div
-      className={`group/stat transition-[border-color,box-shadow] duration-300 hover:border-fern-300/40 hover:shadow-[0_0_20px_rgb(142_208_180/0.12)] ${cardClass}`}
+      className={`group/stat ${rowClass} transition-[border-color,box-shadow] duration-300 hover:border-fern-300/40 hover:shadow-[0_0_20px_rgb(142_208_180/0.12)] ${cardClass}`}
     >
-      <span className="grid size-10 place-items-center rounded-[0.75rem] bg-fern-300/10 text-fern-300 transition-colors duration-300 group-hover/stat:bg-fern-300/20">
-        <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+      <span
+        className={`${badgeClass} bg-fern-300/10 text-fern-300 transition-colors duration-300 group-hover/stat:bg-fern-300/20`}
+      >
+        <Icon size={22} strokeWidth={1.8} aria-hidden="true" className="size-4.5 sm:size-[22px]" />
       </span>
-      <dd className="mt-4 text-stat font-medium tabular-nums">
+      <dd className="text-stat font-medium tabular-nums">
         <span className="bg-linear-to-br from-fern-300 to-fern-100 bg-clip-text text-transparent">
           {value.toLocaleString('en-IN')}+
         </span>
       </dd>
-      <dt className="mt-2 text-caption font-semibold uppercase tracking-[0.14em] text-fern-100 sm:text-small">{label}</dt>
+      <dt className="col-span-2 mt-3 text-caption font-semibold uppercase tracking-[0.14em] text-fern-100 sm:text-small">
+        {label}
+      </dt>
     </div>
   )
 }
 
 function SkeletonCard() {
   return (
-    <div aria-hidden="true" className={cardClass}>
-      <span className="block size-10 rounded-[0.75rem] bg-cream-50/10" />
-      <span className="mt-4 block h-10 w-3/4 rounded-xl bg-cream-50/10 sm:h-12 lg:h-14" />
-      <span className="mt-2 block h-3.5 w-1/2 rounded-full bg-cream-50/10" />
+    // Same row layout as StatCard, so nothing jumps when the numbers arrive.
+    <div aria-hidden="true" className={`${rowClass} ${cardClass}`}>
+      <span className={`${badgeClass} bg-cream-50/10`} />
+      <span className="block h-8 w-3/4 rounded-xl bg-cream-50/10 sm:h-9" />
+      <span className="col-span-2 mt-3 block h-3.5 w-1/2 rounded-full bg-cream-50/10" />
       <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-cream-50/10 to-transparent motion-safe:animate-shimmer" />
     </div>
   )

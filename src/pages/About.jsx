@@ -278,8 +278,11 @@ function StoryIntro() {
             <strong className="font-bold text-fern-900">200+ doctors</strong>. Our fellowships and diplomas are{' '}
             <strong className="font-bold text-fern-900">CPD &amp; ACTD accredited</strong>.
           </p>
+          {/* Badge pills and the courses button share one row; the button sits outside the list, since it
+              isn't an accreditation. */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
           {/* TODO: replace with the real CPD and ACTD badge artwork. */}
-          <ul aria-label="Accreditations" className="mt-6 flex flex-wrap gap-3">
+          <ul aria-label="Accreditations" className="flex flex-wrap gap-3">
             {[
               { badge: 'CPD badge', verify: 'https://directory.cpdstandards.com/providers/medical-global-academy/', body: 'CPD' },
               { badge: 'ACTD badge', verify: 'https://www.actd.us/medicalglobalacademy/', body: 'ACTD' },
@@ -294,18 +297,11 @@ function StoryIntro() {
                 >
                   {badge}
                 </a>
-                <a
-                  href={verify}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Verify ${body} accreditation (opens in a new tab)`}
-                  className="text-xs text-bark-600/70 underline underline-offset-2 transition-colors hover:text-fern-900"
-                >
-                  Verify
-                </a>
               </li>
             ))}
           </ul>
+          <PillLink to="/courses">Our Courses</PillLink>
+          </div>
         </div>
 
         {/* Above the fold, so it loads eagerly: lazy-loading it would delay the page's largest paint (LCP). */}
@@ -333,17 +329,15 @@ function StoryIntro() {
       <p className="mt-10 text-center text-h5 font-semibold text-coral-700 md:mt-12">
         Join 200+ doctors advancing their careers with MGA.
       </p>
-      {/* Kept from the old "What we offer" block until it's decided whether the hero still needs it. */}
-      <div className="mt-6 text-center">
-        <PillLink to="/courses">Our Courses</PillLink>
-      </div>
     </div>
   )
 }
 
 // 4. Institution stats: five tiles, icon beside the number and label. Every card is the same width and
-// height at each size: 3 + 2 on desktop, 2 + 2 + 1 on tablets (the short last row centred), one per row on
-// phones. Five in one row would leave too little room beside the icon for a word like SPECIALIZATIONS.
+// height at each size: all five in one row on wide desktops (xl), 3 + 2 on smaller laptops (lg), 2 + 2 + 1
+// on tablets (the short last row centred), one per row on phones. The single row uses a smaller icon,
+// number, label and padding so a word like SPECIALIZATIONS still fits beside the icon; below xl the cards
+// are too narrow for that, so they keep the 3 + 2 layout.
 function InstitutionStats() {
   return (
     <section aria-label="Academy in numbers" className="py-12 md:py-20">
@@ -352,22 +346,22 @@ function InstitutionStats() {
         {/* Each card spans 2 tracks of a 4-track (tablet) or 6-track (desktop) grid, so a short last row can
             start one track in and sit centred at the same card width. auto-rows-fr makes every row as tall
             as the tallest. */}
-        <dl className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
+        <dl className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-5 xl:gap-3">
           {stats.map((stat, index) => (
             <Unveil
               key={stat.label}
               effect="scale"
               delay={index * 80}
-              className={`sm:col-span-2 ${index === 3 ? 'lg:col-start-2' : ''} ${index === 4 ? 'sm:col-start-2 lg:col-start-auto' : ''}`}
+              className={`sm:col-span-2 xl:col-span-1 ${index === 3 ? 'lg:col-start-2 xl:col-start-auto' : ''} ${index === 4 ? 'sm:col-start-2 lg:col-start-auto' : ''}`}
             >
               {/* Icon on the left, number and label stacked beside it, centred together as a row. A two-column
                   grid (the icon spans both rows) rather than a wrapper, so dd and dt stay direct children. */}
-              <div className="grid h-full grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-3 rounded-[2rem] border border-cream-200 bg-white px-4 py-5 text-left shadow-card transition-[translate,box-shadow,border-color] duration-300 sm:gap-x-4 sm:px-5 sm:py-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
-                <span className="row-span-2 grid size-10 place-items-center rounded-full bg-coral-100 text-coral-700">
-                  <Icon path={stat.icon} className="size-5" />
+              <div className="grid h-full grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-3 rounded-[2rem] border border-cream-200 bg-white px-4 py-5 text-left shadow-card transition-[translate,box-shadow,border-color] duration-300 sm:gap-x-4 sm:px-5 sm:py-6 xl:gap-x-2.5 xl:px-3 xl:py-4 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+                <span className="row-span-2 grid size-10 place-items-center rounded-full bg-coral-100 text-coral-700 xl:size-8">
+                  <Icon path={stat.icon} className="size-5 xl:size-4" />
                 </span>
-                <dd className="text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
-                <dt className="mt-1.5 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small">
+                <dd className="text-stat font-medium tabular-nums text-fern-900 xl:text-h3">{stat.value}</dd>
+                <dt className="mt-1.5 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small xl:mt-1 xl:text-caption xl:tracking-[0.08em]">
                   {stat.label}
                 </dt>
               </div>

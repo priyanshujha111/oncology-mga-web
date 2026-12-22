@@ -1,8 +1,9 @@
+import { GraduationCap } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ChristmasOfferPopup from '../components/ChristmasOfferPopup.jsx'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
-import DoctorCard from '../components/DoctorCard.jsx'
+import { FacultyCard } from '../components/DoctorCard.jsx'
 import FaqSection from '../components/FaqSection.jsx'
 import { Accent, PillLink, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import HomeJsonLd from '../components/HomeJsonLd.jsx'
@@ -480,10 +481,10 @@ function useHorizontalRail(itemCount, { byPage = false, loop = false } = {}) {
     if (!rail) return
 
     const measure = () => {
-      setCanScroll({
-        back: rail.scrollLeft > 4,
-        forward: rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4,
-      })
+      const back = rail.scrollLeft > 4
+      const forward = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4
+      // Only re-render when this changes: the hospital rail now scrolls on every frame.
+      setCanScroll((prev) => (prev.back === back && prev.forward === forward ? prev : { back, forward }))
     }
 
     // The observer also fires once on start, which sets the first state.
@@ -592,24 +593,34 @@ const COURSE_AUTOPLAY_MS = 8000
 // Below Tailwind's sm breakpoint: the widths where the rail shows one card at a time.
 const PHONE_QUERY = '(max-width: 39.99rem)'
 
-// Phones only: moves the rail one card along every 8 seconds, back to the first card after the last.
-// The timer restarts whenever the rail moves (swipe, drag, keys, or autoplay itself), so a
-// manual change gives the new card its full 8 seconds, as with the testimonials. It waits while a
-// finger or mouse is down on the rail, while a mouse hovers it, and while it has keyboard focus.
-// Off for prefers-reduced-motion, and off at tablet/desktop widths.
-function useRailAutoplay(railRef, enabled) {
+// By default (the courses rail): phones only, moves the rail one card along every 8 seconds, back to
+// the first card after the last. The timer restarts whenever the rail moves (swipe, drag, keys, or
+// autoplay itself), so a manual change gives the new card its full interval, as with the testimonials.
+// It waits while a finger or mouse is down, while a mouse hovers, and while there is keyboard focus,
+// and starts again `resumeMs` after that ends. Off for prefers-reduced-motion.
+// Options: `intervalMs`; `resumeMs` (defaults to the interval); `phoneOnly: false` to run at every
+// width; `advanceRef`, a ref to the function that moves the rail on (default: one card, wrapping); and
+// `areaRef`, the element whose hover, press and focus pause it (default: the rail), e.g. one that also
+// holds the arrows.
+function useRailAutoplay(railRef, enabled, { intervalMs = COURSE_AUTOPLAY_MS, resumeMs, phoneOnly = true, advanceRef, areaRef } = {}) {
   useEffect(() => {
     const rail = railRef.current
-    if (!enabled || !rail) return
+    const area = areaRef?.current ?? rail
+    if (!enabled || !rail || !area) return
 
-    const phone = window.matchMedia(PHONE_QUERY)
+    const phone = phoneOnly ? window.matchMedia(PHONE_QUERY) : null
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const resumeDelay = resumeMs ?? intervalMs
     let timer
     let pressed = false
     let hovered = false
     let keyboardFocus = false
 
     const advance = () => {
+      if (advanceRef?.current) {
+        advanceRef.current()
+        return
+      }
       const maxScroll = rail.scrollWidth - rail.clientWidth
       if (rail.scrollLeft >= maxScroll - 4) {
         rail.scrollTo({ left: 0, behavior: 'smooth' })
@@ -619,25 +630,28 @@ function useRailAutoplay(railRef, enabled) {
       }
     }
 
-    const restart = () => {
+    const restart = (delay = intervalMs) => {
       clearTimeout(timer)
-      if (!phone.matches || reducedMotion.matches || pressed || hovered || keyboardFocus) return
-      timer = setTimeout(advance, COURSE_AUTOPLAY_MS)
+      if ((phone && !phone.matches) || reducedMotion.matches || pressed || hovered || keyboardFocus) return
+      timer = setTimeout(advance, delay)
     }
+    const resume = () => restart(resumeDelay)
 
+    // Pointer and focus events come from the area; scrolling only from the rail. (When the area is the
+    // rail itself, both sets go on the same element.)
+    const railListeners = { scroll: () => restart() }
     const listeners = {
-      scroll: restart,
       pointerdown: () => {
         pressed = true
         restart()
       },
       pointerup: () => {
         pressed = false
-        restart()
+        resume()
       },
       pointercancel: () => {
         pressed = false
-        restart()
+        resume()
       },
       // Mouse only: on touch screens a tap would count as a hover that never ends.
       pointerenter: (event) => {
@@ -648,32 +662,37 @@ function useRailAutoplay(railRef, enabled) {
       pointerleave: (event) => {
         if (event.pointerType !== 'mouse') return
         hovered = false
-        restart()
+        resume()
       },
       // Keyboard focus only, for the same reason: tapping a card would otherwise stop autoplay for good.
       focusin: (event) => {
         keyboardFocus = event.target.matches(':focus-visible')
-        restart()
+        // A tap or click also focuses the rail; that must not push the resume back to a full interval.
+        if (keyboardFocus) restart()
+        else resume()
       },
       focusout: (event) => {
-        if (rail.contains(event.relatedTarget)) return
+        if (area.contains(event.relatedTarget)) return
         keyboardFocus = false
-        restart()
+        resume()
       },
     }
 
-    for (const [name, listener] of Object.entries(listeners)) rail.addEventListener(name, listener, { passive: true })
-    phone.addEventListener('change', restart)
-    reducedMotion.addEventListener('change', restart)
+    const onMediaChange = () => restart()
+    for (const [name, listener] of Object.entries(railListeners)) rail.addEventListener(name, listener, { passive: true })
+    for (const [name, listener] of Object.entries(listeners)) area.addEventListener(name, listener, { passive: true })
+    phone?.addEventListener('change', onMediaChange)
+    reducedMotion.addEventListener('change', onMediaChange)
     restart()
 
     return () => {
       clearTimeout(timer)
-      for (const [name, listener] of Object.entries(listeners)) rail.removeEventListener(name, listener)
-      phone.removeEventListener('change', restart)
-      reducedMotion.removeEventListener('change', restart)
+      for (const [name, listener] of Object.entries(railListeners)) rail.removeEventListener(name, listener)
+      for (const [name, listener] of Object.entries(listeners)) area.removeEventListener(name, listener)
+      phone?.removeEventListener('change', onMediaChange)
+      reducedMotion.removeEventListener('change', onMediaChange)
     }
-  }, [railRef, enabled])
+  }, [railRef, enabled, intervalMs, resumeMs, phoneOnly, advanceRef, areaRef])
 }
 
 // A drag has to travel this far before it counts as a swipe; anything shorter springs back.
@@ -971,22 +990,75 @@ function CredentialsStrip() {
   )
 }
 
+// A small square of dots for the faculty section's far corners (wider screens only).
+function DotGrid({ className }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 120 120"
+      className={`pointer-events-none absolute hidden size-28 fill-fern-900/12 md:block ${className}`}
+    >
+      {Array.from({ length: 36 }, (_, index) => (
+        <circle key={index} cx={10 + (index % 6) * 20} cy={10 + Math.floor(index / 6) * 20} r="2" />
+      ))}
+    </svg>
+  )
+}
+
+// A hairline across the bottom of the faculty section with one heartbeat blip in the middle.
+function PulseDivider() {
+  return (
+    <div aria-hidden="true" className="mt-14 flex items-center md:mt-16">
+      <span className="h-px flex-1 bg-cream-200" />
+      <svg
+        viewBox="0 0 120 32"
+        className="h-8 w-28 shrink-0 fill-none stroke-coral-500"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M0 16h34l6-8 7 18 8-24 7 22 5-8h53" />
+      </svg>
+      <span className="h-px flex-1 bg-cream-200" />
+    </div>
+  )
+}
+
+// "Meet Our Faculty", in the site's fern and coral on the cream ground.
 function FacultyPortraits() {
   return (
-    <section aria-labelledby="faculty-heading" className="bg-cream-50 py-14 md:py-20">
-      <div className="fern-frame">
-        <SectionTitle id="faculty-heading" kicker="The people teaching you" align="text-center">
-          Meet Our Faculty
-        </SectionTitle>
+    <section aria-labelledby="faculty-heading" className="relative overflow-hidden bg-cream-50 py-14 md:py-20">
+      <DotGrid className="left-6 top-8" />
+      <DotGrid className="bottom-8 right-6" />
+      <div className="fern-frame relative">
+        <div className="mx-auto max-w-2xl text-center">
+          {/* The pill and "Faculty" are one heading, read as "Meet our Faculty". */}
+          <h2 id="faculty-heading">
+            <span className="flex items-center justify-center gap-3">
+              <span aria-hidden="true" className="h-px w-10 bg-coral-500 sm:w-14" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-fern-100 px-4 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-fern-950">
+                <GraduationCap aria-hidden="true" strokeWidth={1.75} className="size-4" />
+                Meet our
+              </span>
+              <span aria-hidden="true" className="h-px w-10 bg-coral-500 sm:w-14" />
+            </span>
+            <span className="mt-4 block text-h2 font-bold text-fern-950">Faculty</span>
+            <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-12 rounded-full bg-coral-500" />
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-balance text-lead leading-relaxed text-bark-600">
+            Learn from experienced oncology specialists who are committed to your success.
+          </p>
+        </div>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {oncologyDoctors.map((doctor) => (
             <li key={doctor.name}>
               <Unveil className="h-full">
-                <DoctorCard doctor={doctor} headingLevel="h3" />
+                <FacultyCard doctor={doctor} headingLevel="h3" />
               </Unveil>
             </li>
           ))}
         </ul>
+        <PulseDivider />
       </div>
     </section>
   )
@@ -1043,6 +1115,125 @@ function HospitalCardSkeleton() {
   )
 }
 
+// Hospital rail: drifts left at a steady pace, with no stops. The list is rendered twice, and once the
+// first copy has scrolled past, the rail moves back by its width. The copies are identical, so the loop
+// has no visible seam. It pauses while a mouse is over the carousel (arrows included), while it is
+// pressed, while it has keyboard focus and while it is off screen. It starts again RESUME_MS after a
+// hover, press or focus ends, from wherever the arrows or a drag left it. Off for prefers-reduced-motion.
+const HOSPITAL_SPEED_PX_PER_S = 40
+const HOSPITAL_RESUME_MS = 2000
+
+function useRailMarquee(railRef, areaRef, enabled, { speed = HOSPITAL_SPEED_PX_PER_S, resumeMs = HOSPITAL_RESUME_MS } = {}) {
+  useEffect(() => {
+    const rail = railRef.current
+    const area = areaRef.current
+    if (!enabled || !rail || !area) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let resumeTimer
+    let last = 0
+    let pos = 0 // kept as a float: browsers may round scrollLeft, which would stall slow speeds
+    let pressed = false
+    let hovered = false
+    let keyboardFocus = false
+    let onScreen = true
+
+    // The width of one copy of the list: from its first card to the first card of the second copy.
+    const loopWidth = () => {
+      const copyStart = rail.children[rail.children.length / 2]
+      return copyStart ? copyStart.offsetLeft - rail.firstElementChild.offsetLeft : 0
+    }
+
+    const tick = (now) => {
+      const dt = Math.min(now - last, 100) / 1000 // after a stall, don't leap ahead
+      last = now
+      const width = loopWidth()
+      pos += speed * dt
+      if (pos >= width) pos -= width
+      rail.scrollLeft = pos
+      frame = requestAnimationFrame(tick)
+    }
+
+    const canRun = () =>
+      !reducedMotion.matches && !pressed && !hovered && !keyboardFocus && onScreen && loopWidth() > rail.clientWidth
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+    }
+    const start = () => {
+      if (frame || !canRun()) return
+      // Start from wherever the arrows or a drag left the rail (the second copy maps back onto the first).
+      pos = rail.scrollLeft % loopWidth()
+      // Mandatory snapping would pull each small step back to a card edge.
+      rail.style.scrollSnapType = 'none'
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
+    const update = (delay = 0) => {
+      clearTimeout(resumeTimer)
+      if (!canRun()) return stop()
+      if (!frame) resumeTimer = setTimeout(start, delay)
+    }
+    const resume = () => update(resumeMs)
+
+    const listeners = {
+      pointerdown: () => {
+        pressed = true
+        update()
+      },
+      pointerup: () => {
+        pressed = false
+        resume()
+      },
+      pointercancel: () => {
+        pressed = false
+        resume()
+      },
+      // Mouse only: on touch screens a tap would count as a hover that never ends.
+      pointerenter: (event) => {
+        if (event.pointerType !== 'mouse') return
+        hovered = true
+        update()
+      },
+      pointerleave: (event) => {
+        if (event.pointerType !== 'mouse') return
+        hovered = false
+        resume()
+      },
+      // Keyboard focus only, so tapping a card doesn't stop it for good.
+      focusin: (event) => {
+        keyboardFocus = event.target.matches(':focus-visible')
+        if (keyboardFocus) update()
+        else resume()
+      },
+      focusout: (event) => {
+        if (area.contains(event.relatedTarget)) return
+        keyboardFocus = false
+        resume()
+      },
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      update()
+    })
+    const onMotionChange = () => update()
+
+    for (const [name, listener] of Object.entries(listeners)) area.addEventListener(name, listener, { passive: true })
+    reducedMotion.addEventListener('change', onMotionChange)
+    visibility.observe(rail)
+
+    return () => {
+      stop()
+      clearTimeout(resumeTimer)
+      for (const [name, listener] of Object.entries(listeners)) area.removeEventListener(name, listener)
+      reducedMotion.removeEventListener('change', onMotionChange)
+      visibility.disconnect()
+      rail.style.scrollSnapType = ''
+    }
+  }, [railRef, areaRef, enabled, speed, resumeMs])
+}
+
 function HospitalCarousel() {
   // Fetched after the first render, so the rest of the page never waits for it.
   const { hospitals, loading: listLoading } = useHospitals()
@@ -1058,11 +1249,17 @@ function HospitalCarousel() {
   // The arrows wrap around, so they are only off while loading or when every card already fits.
   const arrowsOff = loading || !(canScroll.back || canScroll.forward)
 
+  // Continuous drift; see useRailMarquee. The carousel area (arrows included) pauses it on hover.
+  const carouselRef = useRef(null)
+  useRailMarquee(railRef, carouselRef, !arrowsOff)
+
   return (
     <section ref={sectionRef} aria-labelledby="hospitals-heading" className="bg-cream-100 py-12 md:py-16">
-      <div className="fern-frame">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-to-br from-cream-50 to-fern-50 px-4 py-10 sm:px-6 md:px-10 md:py-14">
-          {/* The Hero's soft background washes, sized for this card. */}
+      {/* Edge to edge, with square corners since it meets the screen edges: the gradient band spans the
+          full width; only its content is held to a readable width. */}
+      <div className="relative isolate overflow-hidden bg-linear-to-br from-cream-50 to-fern-50 py-10 md:py-14">
+        <div className="mx-auto w-full max-w-[100rem] px-4 sm:px-8 lg:px-12">
+          {/* The Hero's soft background washes, positioned against the full-width band. */}
           <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-64 rounded-full bg-lilac-100/60 md:size-80" />
           <div aria-hidden="true" className="absolute -bottom-28 -right-24 -z-10 size-64 rounded-full bg-coral-100/60 md:size-80" />
 
@@ -1075,8 +1272,12 @@ function HospitalCarousel() {
 
           {loading && <p className="sr-only">Loading hospitals…</p>}
           {/* Arrows either side of the rail; on phones they sit under it, so the cards get the full width.
-              The rail's py-8 is room for the card shadows, which it would otherwise cut off. */}
-          <div className="mt-2 grid grid-cols-2 items-center gap-x-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:-mb-4 sm:gap-x-4 md:mt-4">
+              The rail's py-8 is room for the card shadows, which it would otherwise cut off. Its ends fade
+              out (mask, --fade wide) so the drifting cards don't end in a hard crop. */}
+          <div
+            ref={carouselRef}
+            className="mt-2 grid grid-cols-2 items-center gap-x-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:-mb-4 sm:gap-x-4 md:mt-4"
+          >
             <RailArrow
               label="Previous hospitals"
               path={backArrowPath}
@@ -1090,7 +1291,7 @@ function HospitalCarousel() {
               aria-label="Partner hospitals, scroll sideways for more"
               aria-busy={loading}
               {...(loading ? {} : dragHandlers)}
-              className="no-scrollbar col-span-2 row-start-1 flex snap-x snap-mandatory gap-3 overflow-x-auto touch-pan-y py-8 select-none sm:col-span-1 sm:col-start-2 sm:gap-4"
+              className="no-scrollbar col-span-2 row-start-1 flex snap-x snap-mandatory gap-3 overflow-x-auto touch-pan-y py-8 select-none [--fade:1.5rem] mask-[linear-gradient(to_right,transparent,black_var(--fade),black_calc(100%-var(--fade)),transparent)] sm:col-span-1 sm:col-start-2 sm:gap-4 sm:[--fade:3rem]"
             >
               {loading
                 ? Array.from({ length: 5 }, (_, index) => (
@@ -1098,11 +1299,20 @@ function HospitalCarousel() {
                       <HospitalCardSkeleton />
                     </li>
                   ))
-                : hospitals.map((hospital) => (
-                    <li key={hospital.name} className={hospitalSlideClass}>
-                      <HospitalCard hospital={hospital} />
-                    </li>
-                  ))}
+                : // Twice over, for the seamless loop; screen readers and the keyboard skip the copy.
+                  [...hospitals, ...hospitals].map((hospital, index) => {
+                    const copy = index >= hospitals.length
+                    return (
+                      <li
+                        key={`${copy ? 'copy:' : ''}${hospital.name}`}
+                        aria-hidden={copy || undefined}
+                        inert={copy || undefined}
+                        className={hospitalSlideClass}
+                      >
+                        <HospitalCard hospital={hospital} />
+                      </li>
+                    )
+                  })}
             </ul>
             <RailArrow
               label="Next hospitals"

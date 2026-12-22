@@ -28,3 +28,24 @@ export default function DoctorCard({ doctor, headingLevel: Heading = 'h2' }) {
     </article>
   )
 }
+
+// The "Meet Our Faculty" card (Home page and Doctors page), in the site's fern and coral: the initials
+// in a pale fern circle with a thin coral ring (no photos), the name, "Designation, Department", and a
+// short coral rule to close it.
+export function FacultyCard({ doctor, headingLevel: Heading = 'h3' }) {
+  const role = [doctor.designation, doctor.department].filter(Boolean).join(', ')
+
+  return (
+    <article className="flex h-full flex-col items-center rounded-2xl bg-white px-6 pb-9 pt-10 text-center shadow-[0_1px_3px_rgb(10_63_50/0.06),0_14px_32px_-14px_rgb(10_63_50/0.2)]">
+      <div aria-hidden="true" className="size-24 rounded-full border-2 border-coral-500 bg-white p-1">
+        <div className="grid size-full place-items-center rounded-full bg-fern-50 text-h3 font-bold text-fern-950">
+          {initials(doctor.name)}
+        </div>
+      </div>
+
+      <Heading className="mt-5 text-h5 font-bold text-fern-950">{doctor.name}</Heading>
+      {role && <p className="mt-1.5 text-balance text-small leading-relaxed text-bark-600">{role}</p>}
+      <span aria-hidden="true" className="mt-5 h-0.5 w-10 rounded-full bg-coral-500" />
+    </article>
+  )
+}
