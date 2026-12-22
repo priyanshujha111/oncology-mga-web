@@ -38,29 +38,6 @@ const stats = [
   },
 ]
 
-// Hero "What we offer" items. Each line restates the hero copy; no new claims.
-const offerings = [
-  {
-    title: 'PG Diplomas',
-    // The course-type listing pages, as in courseTypeLinks (data/site.js).
-    to: '/courses/pg-diploma',
-    line: 'Built for the professional development of healthcare practitioners.',
-    icon: 'M12 3L2 8l10 5 10-5-10-5z M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5',
-  },
-  {
-    title: 'Fellowships',
-    to: '/courses/fellowship',
-    line: 'Flexible learning with attending and non-attending classes.',
-    icon: 'M12 15a4 4 0 100-8 4 4 0 000 8z M9 14.5L8 21l4-2 4 2-1-6.5',
-  },
-  {
-    title: 'Certificates',
-    to: '/courses/certificate',
-    line: 'Pursue your education at your convenience, without compromising on quality.',
-    icon: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5',
-  },
-]
-
 // The credibility badges under the Who We Are card.
 const CHECK_ICON = 'M5 12.5l4.5 4.5L19 7.5'
 const recognitions = [
@@ -263,157 +240,133 @@ const steps = [
   { title: 'Get certified', line: 'Complete your program and receive your certification.' },
 ]
 
-// Double helix on a 1200x80 grid: two opposite waves joined by rungs. Built once at load.
-const helixY = (x, flip) => (40 + 26 * flip * Math.sin((x / 200) * Math.PI * 2)).toFixed(1)
-const helixPoints = Array.from({ length: 121 }, (_, index) => index * 10)
-const helixStrand = (flip) =>
-  helixPoints.map((x, index) => `${index === 0 ? 'M' : 'L'}${x} ${helixY(x, flip)}`).join(' ')
-const helixRungs = helixPoints
-  .filter((x) => x % 20 === 0)
-  .map((x) => `M${x} ${helixY(x, 1)} L${x} ${helixY(x, -1)}`)
-  .join(' ')
+// The hero's two short cards under the text and photo columns.
+const heroCards = [
+  {
+    title: "What You'll Study",
+    body: (
+      <>
+        150+ programs —{' '}
+        <strong className="font-bold text-fern-900">PG Diplomas, Fellowships &amp; Certificates</strong> — across
+        Cardiology, Oncology, Surgery, Medicine and 10+ other specialties.
+      </>
+    ),
+  },
+  {
+    title: 'How You Learn',
+    body: 'Attending and non-attending class options let you study around a demanding clinical schedule, without compromising quality.',
+  },
+]
 
-// slice keeps the helix undistorted; narrow screens show the middle part
-function HelixRibbon({ className = '' }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1200 80"
-      preserveAspectRatio="xMidYMid slice"
-      className={className}
-      fill="none"
-      strokeLinecap="round"
-    >
-      <path d={helixRungs} className="stroke-fern-300" strokeOpacity="0.6" strokeWidth="1.5" />
-      <path d={helixStrand(-1)} className="stroke-fern-600" strokeWidth="2.5" />
-      <path d={helixStrand(1)} className="stroke-coral-500" strokeWidth="2.5" />
-    </svg>
-  )
-}
-
-// 1. Hero: heading, lead and the three story cards (the first one tall on large screens)
+// 1. Hero, in the site's fern green and coral: text and two accreditation pills beside a photo panel (stacked on
+// phones, photo second), then two short cards and a closing line. Above the fold, so it wipes in with
+// a CSS animation on first paint instead of waiting for <Unveil>'s scroll check, which held back the
+// page's largest paint (LCP).
+// TODO: verify the "200+ doctors", "150+ programs" and "10+ other specialties" figures (same as the stats).
 function StoryIntro() {
   return (
     <div className="fern-frame">
-      <div className="text-center">
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <div className="motion-safe:animate-wipe-in">
-          <Kicker>About Us</Kicker>
-        </div>
-        <h1 className="mx-auto mt-4 text-h1 font-medium text-fern-950 motion-safe:animate-wipe-in motion-safe:[animation-delay:120ms]">
-          <span className="block">About Medical</span>
-          <Accent>Global Academy</Accent>
-        </h1>
-      </div>
-
-      {/* TODO: verify the "200 doctors" and "150 programs" figures in this story (same as the stats). */}
-      {/* The first paragraph is the lead; the other three sit in cards so the story doesn't read as one wall of text. */}
-      {/* Above the fold, so this wipes in with the heading on first paint (a CSS animation) instead of
-          waiting for <Unveil>'s scroll check: that wait held back the page's largest paint (LCP). */}
-      <div className="mx-auto mt-10 max-w-5xl motion-safe:animate-wipe-in motion-safe:[animation-delay:360ms] md:mt-14">
-        <p className="mx-auto max-w-3xl text-center text-lead leading-relaxed text-fern-950">
-          Medical Global Academy is a leading platform for medical education in India, trusted by more than 200
-          doctors and recognized for its commitment to excellence in healthcare training. Our courses are{' '}
-          <strong className="font-bold text-fern-900">CPD &amp; ACTD accredited</strong>, ensuring high standards and
-          credibility.
-        </p>
-        <div className="mt-10 grid gap-4 text-body leading-relaxed text-bark-600 lg:grid-cols-2 lg:[&>p:first-child]:row-span-2 [&>p]:rounded-[2rem] [&>p]:bg-white [&>p]:p-6 md:[&>p]:p-7">
-          <p>
-            We offer a diverse range of programs, including{' '}
-            <strong className="font-bold text-fern-900">PG Diplomas</strong>,{' '}
-            <strong className="font-bold text-fern-900">Fellowships</strong>, and{' '}
-            <strong className="font-bold text-fern-900">Certificates</strong>, designed to meet the professional
-            development needs of healthcare practitioners. Our extensive course catalog spans over 150 programs
-            covering specialties such as Surgery, Neurology, Cardiology, Medicine, Oncology, Nephrology, Orthopedics,
-            Obstetrics &amp; Gynecology, and many more. Whether you are seeking to enhance your expertise in a
-            specific field or broaden your medical knowledge, Medical Global Academy has a course tailored to your
-            goals.
+          <p className="text-small font-bold uppercase tracking-[0.18em] text-coral-700">About Us</p>
+          <h1 className="mt-4 text-h1 font-bold text-fern-950">
+            <span className="block">About Medical</span>
+            <Accent>Global Academy</Accent>
+          </h1>
+          <p className="mt-6 max-w-xl text-lead leading-relaxed text-bark-600">
+            A leading platform for medical education in India, trusted by{' '}
+            <strong className="font-bold text-fern-900">200+ doctors</strong>. Our fellowships and diplomas are{' '}
+            <strong className="font-bold text-fern-900">CPD &amp; ACTD accredited</strong>.
           </p>
-          <p>
-            Understanding the demanding schedules of medical professionals, we provide{' '}
-            <strong className="font-bold text-fern-900">flexible learning</strong> options with both attending and
-            non-attending classes. This ensures that you can pursue your education at your convenience without
-            compromising on quality.
-          </p>
-          <p>
-            At Medical Global Academy, we are committed to empowering healthcare professionals with the knowledge and
-            skills needed to excel in their careers and contribute to improved patient outcomes. Join us to advance
-            your medical journey with courses designed to inspire growth, innovation, and excellence in healthcare.
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// 2. What We Offer: one icon card per course type, each opening its listing page
-function WhatWeOffer() {
-  return (
-    <div className="fern-frame">
-      <div className="mx-auto mt-16 max-w-5xl md:mt-20">
-        {/* A kicker-style label for the list below, not a section title, so it is not an <h2>. */}
-        <p id="offer-label" className="text-center text-h5 font-semibold text-coral-700">
-          What we offer
-        </p>
-        <ul aria-labelledby="offer-label" className="mt-6 grid gap-4 lg:grid-cols-3">
-          {offerings.map((item, index) => (
-            <li key={item.title}>
-              <Unveil effect="scale" delay={index * 90} className="h-full">
-                <Link
-                  to={item.to}
-                  className="group/offer flex h-full items-center gap-4 rounded-[2rem] bg-white py-4 pl-4 pr-6 shadow-card transition-colors duration-300 hover:bg-fern-900"
+          {/* TODO: replace with the real CPD and ACTD badge artwork. */}
+          <ul aria-label="Accreditations" className="mt-6 flex flex-wrap gap-3">
+            {[
+              { badge: 'CPD badge', verify: 'https://directory.cpdstandards.com/providers/medical-global-academy/', body: 'CPD' },
+              { badge: 'ACTD badge', verify: 'https://www.actd.us/medicalglobalacademy/', body: 'ACTD' },
+            ].map(({ badge, verify, body }) => (
+              <li key={badge} className="flex items-center gap-2">
+                <a
+                  href={verify}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${body} accreditation (opens in a new tab)`}
+                  className="rounded-full border border-fern-900/20 px-4 py-1.5 text-small font-medium text-bark-600 transition-colors hover:border-fern-900/40 hover:text-fern-900"
                 >
-                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-coral-500 text-fern-950">
-                    <Icon path={item.icon} className="size-6" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-h4 font-medium text-fern-950 transition-colors duration-300 group-hover/offer:text-cream-50">
-                      {item.title}
-                    </span>
-                    <span className="mt-0.5 block text-small leading-snug text-bark-600 transition-colors duration-300 group-hover/offer:text-fern-100">
-                      {item.line}
-                    </span>
-                  </span>
-                </Link>
-              </Unveil>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10 text-center">
-          <PillLink to="/courses">Explore Courses</PillLink>
+                  {badge}
+                </a>
+                <a
+                  href={verify}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Verify ${body} accreditation (opens in a new tab)`}
+                  className="text-xs text-bark-600/70 underline underline-offset-2 transition-colors hover:text-fern-900"
+                >
+                  Verify
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {/* Above the fold, so it loads eagerly: lazy-loading it would delay the page's largest paint (LCP). */}
+        <img
+          src="/about-page.jpeg"
+          alt="About Medical Global Academy"
+          width="1600"
+          height="898"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[4/3] w-full rounded-2xl bg-fern-100 object-cover motion-safe:animate-wipe-in motion-safe:[animation-delay:240ms]"
+        />
+      </div>
+
+      <div className="mt-10 grid gap-4 motion-safe:animate-wipe-in motion-safe:[animation-delay:360ms] md:mt-14 md:grid-cols-2 md:gap-5">
+        {heroCards.map((card) => (
+          <article key={card.title} className="rounded-2xl bg-white p-6 shadow-card md:p-7">
+            <h2 className="text-h4 font-bold text-fern-950">{card.title}</h2>
+            <p className="mt-2 text-body leading-relaxed text-bark-600">{card.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <p className="mt-10 text-center text-h5 font-semibold text-coral-700 md:mt-12">
+        Join 200+ doctors advancing their careers with MGA.
+      </p>
+      {/* Kept from the old "What we offer" block until it's decided whether the hero still needs it. */}
+      <div className="mt-6 text-center">
+        <PillLink to="/courses">Our Courses</PillLink>
       </div>
     </div>
   )
 }
 
-// 3. Double-helix ribbon closing the hero panel (the specialty pill row was removed)
-function HelixDivider() {
-  return (
-    <div className="mt-14 pb-12 md:mt-20 md:pb-16">
-      <HelixRibbon className="h-16 w-full md:h-20" />
-    </div>
-  )
-}
-
-// 4. Institution stats: five tiles (the fifth spans both columns on phones)
+// 4. Institution stats: five tiles, icon beside the number and label. Every card is the same width and
+// height at each size: 3 + 2 on desktop, 2 + 2 + 1 on tablets (the short last row centred), one per row on
+// phones. Five in one row would leave too little room beside the icon for a word like SPECIALIZATIONS.
 function InstitutionStats() {
   return (
     <section aria-label="Academy in numbers" className="py-12 md:py-20">
       <div className="fern-frame">
         {/* TODO: verify these company numbers before launch. */}
-        <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        {/* Each card spans 2 tracks of a 4-track (tablet) or 6-track (desktop) grid, so a short last row can
+            start one track in and sit centred at the same card width. auto-rows-fr makes every row as tall
+            as the tallest. */}
+        <dl className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
           {stats.map((stat, index) => (
             <Unveil
               key={stat.label}
               effect="scale"
               delay={index * 80}
-              className="last:col-span-2 lg:last:col-span-1"
+              className={`sm:col-span-2 ${index === 3 ? 'lg:col-start-2' : ''} ${index === 4 ? 'sm:col-start-2 lg:col-start-auto' : ''}`}
             >
-              <div className="flex h-full flex-col items-center rounded-[2rem] border border-cream-200 bg-white px-3 py-6 text-center shadow-card transition-[translate,box-shadow,border-color] duration-300 sm:py-7 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
-                <span className="grid size-10 place-items-center rounded-full bg-coral-100 text-coral-700">
+              {/* Icon on the left, number and label stacked beside it, centred together as a row. A two-column
+                  grid (the icon spans both rows) rather than a wrapper, so dd and dt stay direct children. */}
+              <div className="grid h-full grid-cols-[auto_minmax(0,1fr)] content-center items-center gap-x-3 rounded-[2rem] border border-cream-200 bg-white px-4 py-5 text-left shadow-card transition-[translate,box-shadow,border-color] duration-300 sm:gap-x-4 sm:px-5 sm:py-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
+                <span className="row-span-2 grid size-10 place-items-center rounded-full bg-coral-100 text-coral-700">
                   <Icon path={stat.icon} className="size-5" />
                 </span>
-                <dd className="mt-3 text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
+                <dd className="text-stat font-medium tabular-nums text-fern-900">{stat.value}</dd>
                 <dt className="mt-1.5 text-caption font-bold uppercase tracking-[0.16em] text-bark-600 sm:text-small">
                   {stat.label}
                 </dt>
@@ -556,11 +509,14 @@ function SpecializationGrid() {
         <li key={item.title}>
           <Unveil effect="scale" delay={(index % 3) * 90} className="h-full">
             <div className="group/area flex h-full flex-col rounded-[1.5rem] border border-cream-200 bg-white p-5 shadow-card transition-[translate,box-shadow,border-color] duration-300 lg:p-6 lg:hover:-translate-y-1 lg:hover:border-fern-300 lg:hover:shadow-paper motion-reduce:transition-none">
-              <span className="grid size-10 place-items-center rounded-full bg-fern-100 text-fern-900 transition-colors duration-300 group-hover/area:bg-coral-500 group-hover/area:text-fern-950">
-                <Icon path={item.icon} className="size-5" />
-              </span>
-              <h3 className="mt-4 text-h5 font-medium text-fern-950">{item.title}</h3>
-              <p className="mt-2 flex-1 text-small leading-relaxed text-bark-600">{item.line}</p>
+              {/* Icon and heading in one row; description and link below */}
+              <div className="flex items-center gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-fern-100 text-fern-900 transition-colors duration-300 group-hover/area:bg-coral-500 group-hover/area:text-fern-950">
+                  <Icon path={item.icon} className="size-5" />
+                </span>
+                <h3 className="text-h5 font-medium text-fern-950">{item.title}</h3>
+              </div>
+              <p className="mt-3 flex-1 text-small leading-relaxed text-bark-600">{item.line}</p>
               <Link
                 to={item.to}
                 className="group/more mt-4 inline-flex items-center gap-2 self-start text-button font-bold text-coral-700 hover:text-fern-900"
@@ -626,11 +582,9 @@ export default function About() {
       />
       <AboutJsonLd />
 
-      {/* 1–3: hero, what we offer and the helix ribbon share the soft green panel */}
-      <section className="overflow-hidden rounded-b-[3rem] bg-fern-50 pt-10 md:rounded-b-[5rem] md:pt-16">
+      {/* 1: the hero, on the soft green panel */}
+      <section className="overflow-hidden rounded-b-[3rem] bg-fern-50 pb-12 pt-10 md:rounded-b-[5rem] md:pb-16 md:pt-16">
         <StoryIntro />
-        <WhatWeOffer />
-        <HelixDivider />
       </section>
 
       <InstitutionStats />
@@ -759,15 +713,19 @@ export default function About() {
               <li key={mode.label}>
                 <Unveil effect="scale" delay={index * 90} className="h-full">
                   <div
-                    className={`group/mode flex h-full flex-col rounded-[1.75rem] border border-cream-200/60 p-6 shadow-card transition-shadow duration-300 hover:shadow-stamp lg:p-7 ${mode.tint}`}
+                    className={`group/mode flex h-full flex-col rounded-[1.75rem] border border-cream-200/60 p-6 shadow-card transition-shadow duration-300 lg:p-7 ${mode.tint}`}
                   >
-                    <span
-                      className={`grid size-11 place-items-center rounded-full transition-transform duration-500 group-hover/mode:rotate-[18deg] motion-reduce:transition-none ${mode.disc}`}
-                    >
-                      <Icon path={mode.icon} className="size-5" strokeWidth={1.5} />
-                    </span>
-                    <h3 className="mt-4 text-h4 font-medium text-fern-950">{mode.label}</h3>
-                    <p className="mt-2 flex-1 text-small leading-relaxed text-bark-600">{mode.line}</p>
+                    {/* Icon and heading in one row; description below. The heading is a step smaller from
+                        768px to 1279px, where three cards sit side by side in a narrower space. */}
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover/mode:rotate-[18deg] motion-reduce:transition-none ${mode.disc}`}
+                      >
+                        <Icon path={mode.icon} className="size-5" strokeWidth={1.5} />
+                      </span>
+                      <h3 className="text-h4 font-medium text-fern-950 md:text-h5 xl:text-h4">{mode.label}</h3>
+                    </div>
+                    <p className="mt-3 flex-1 text-small leading-relaxed text-bark-600">{mode.line}</p>
                   </div>
                 </Unveil>
               </li>
@@ -789,21 +747,26 @@ export default function About() {
               {/* TODO: confirm the oncology mission and vision wording with the academic team. */}
               <div className="mx-auto mt-8 grid max-w-4xl gap-3 text-left md:grid-cols-2">
                 <div className="rounded-[1.5rem] border border-cream-50/15 bg-fern-950/30 p-5 md:p-6">
-                  <span className="grid size-10 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
-                    <Icon path={MISSION_ICON} className="size-5" />
-                  </span>
-                  <h3 className="mt-4 text-h5 font-medium text-coral-300">Our Mission</h3>
-                  <p className="mt-2 text-body leading-relaxed text-cream-50">
+                  {/* Icon and heading in one row; description below */}
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
+                      <Icon path={MISSION_ICON} className="size-5" />
+                    </span>
+                    <h3 className="text-h5 font-medium text-coral-300">Our Mission</h3>
+                  </div>
+                  <p className="mt-3 text-body leading-relaxed text-cream-50">
                     Our mission is to equip healthcare professionals with the oncology knowledge, clinical judgement and
                     confidence they need to deliver better care for every patient they treat.
                   </p>
                 </div>
                 <div className="rounded-[1.5rem] border border-cream-50/15 bg-fern-950/30 p-5 md:p-6">
-                  <span className="grid size-10 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
-                    <Icon path={VISION_ICON} className="size-5" />
-                  </span>
-                  <h3 className="mt-4 text-h5 font-medium text-coral-300">Our Vision</h3>
-                  <p className="mt-2 text-body leading-relaxed text-cream-50">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cream-50/10 text-coral-300 ring-1 ring-cream-50/15">
+                      <Icon path={VISION_ICON} className="size-5" />
+                    </span>
+                    <h3 className="text-h5 font-medium text-coral-300">Our Vision</h3>
+                  </div>
+                  <p className="mt-3 text-body leading-relaxed text-cream-50">
                     To be a trusted name in oncology education, helping every doctor diagnose and treat cancer with
                     confidence.
                   </p>
