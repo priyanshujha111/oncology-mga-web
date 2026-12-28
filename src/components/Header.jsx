@@ -8,7 +8,7 @@ const SCROLL_THRESHOLD = 12
 // The enquiry modal opens once per browser session on its own, 10s after the visitor arrives.
 // Any opening (auto or a button) sets the flag, so it never auto-opens again that session.
 const AUTO_ENQUIRY_DELAY_MS = 10_000
-// If another dialog (sign-in, image lightbox, Christmas offer) is open at that moment, wait and try again.
+// If another dialog (sign-in, image lightbox) is open at that moment, wait and try again.
 const OPEN_DIALOG = 'dialog[open], [aria-modal="true"]'
 const AUTO_ENQUIRY_RETRY_MS = 3_000
 // The Contact page already shows the same form inline, so it never auto-opens there.

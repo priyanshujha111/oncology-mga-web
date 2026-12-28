@@ -2,7 +2,6 @@ import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Info } from 'lucide-react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { OfferBanner } from '../components/ChristmasOfferBanner.jsx'
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard.jsx'
 import { SearchBox, TypeFilter } from '../components/CourseFilters.jsx'
 import CoursesJsonLd from '../components/CoursesJsonLd.jsx'
@@ -10,7 +9,6 @@ import FaqSection from '../components/FaqSection.jsx'
 import { Accent, Kicker, SectionTitle, Unveil } from '../components/FernKit.jsx'
 import Icon from '../components/Icon.jsx'
 import Seo from '../components/Seo.jsx'
-import { isOfferCourse } from '../config/christmasOffer.js'
 import { DISCLAIMER_BODY, DISCLAIMER_LABEL } from '../constants/disclaimer.js'
 import {
   COURSE_TYPE_SLUGS,
@@ -22,7 +20,6 @@ import {
 import { getCourseTypes, typeLabel, useOncologyCourses } from '../data/oncologyCourseApi.js'
 import { oncologyFaqs } from '../data/oncologyFaqs.js'
 import { SITE_URL, site } from '../data/site.js'
-import useOfferActive from '../hooks/useOfferActive.js'
 
 const ALL = 'All'
 const CARD_STAGGER_MS = 70
@@ -77,9 +74,7 @@ function FilterChip({ label, removeLabel, onRemove }) {
 }
 
 // `typeSlug` is set on the type pages (/courses/fellowship …, see App.jsx) and absent on /courses.
-// onClaimOffer opens the enquiry modal (in App.jsx) with the Christmas offer attached.
-export default function Courses({ typeSlug, onClaimOffer }) {
-  const offerActive = useOfferActive()
+export default function Courses({ typeSlug }) {
   const { status, courses, retry } = useOncologyCourses()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
@@ -240,11 +235,6 @@ export default function Courses({ typeSlug, onClaimOffer }) {
               <strong className="font-bold text-fern-900">{DISCLAIMER_LABEL}</strong> {DISCLAIMER_BODY}
             </span>
           </p>
-          {offerActive && (
-            <div className="mt-4">
-              <OfferBanner onClaim={onClaimOffer} />
-            </div>
-          )}
         </div>
 
         <div className={`fern-frame ${showFilters ? 'lg:grid lg:grid-cols-[17.5rem_1fr] lg:gap-10 xl:gap-14' : ''}`}>
@@ -362,10 +352,7 @@ export default function Courses({ typeSlug, onClaimOffer }) {
                       }}
                       className={`motion-safe:animate-wipe-in ${index >= shownCount ? 'hidden' : ''}`}
                     >
-                      <CourseCard
-                        course={course}
-                        onClaimOffer={offerActive && isOfferCourse(course) ? onClaimOffer : undefined}
-                      />
+                      <CourseCard course={course} />
                     </li>
                   ))}
                 </ul>
